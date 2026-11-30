@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>문제 변형기 v1.6</title>
+  <title>문제 변형기 v1.8</title>
 
   <!-- Fonts: Inter & Noto Sans KR -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -95,7 +95,7 @@
         <span>Gemini 3.8 Flash · 수학·과학 문제 변형 스튜디오</span>
       </div>
       <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-        문제 변형기 <span class="align-middle text-sm sm:text-base font-bold text-indigo-600 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-full">v1.6</span>
+        문제 변형기 <span class="align-middle text-sm sm:text-base font-bold text-indigo-600 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-full">v1.8</span>
       </h1>
       <p class="text-slate-600 mt-2 text-sm sm:text-base max-w-xl mx-auto">
         문제 이미지를 올리고 과목·난이도를 고르면 AI가 원본 문제를 분석해 맞춤형 변형 문제와 풀이를 만들어 줍니다.
@@ -278,7 +278,16 @@
             <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
           </svg>
           <span id="generateBtnText">변형 문제 생성하기</span>
+          <span id="generateModelLabel" class="hidden text-[11px] font-semibold bg-white/20 px-2 py-0.5 rounded-full whitespace-nowrap"></span>
         </button>
+        <button
+          type="button"
+          id="generateTripleBtn"
+          class="w-full mt-2 text-sm font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 disabled:opacity-60 border border-indigo-200 py-2.5 rounded-xl transition cursor-pointer"
+        >
+          3문제 동시에 만들기
+        </button>
+        <p class="text-[11px] text-slate-500 mt-1.5 text-center">3문제 동시에는 요청 3회를 사용해요 (무료 한도 소모)</p>
       </div>
 
       <!-- 명확한 오류 안내 박스 -->
@@ -339,6 +348,13 @@
 
       <!-- 변형 문제 카드 목록 -->
       <div id="problemsList" class="space-y-4"></div>
+      <button
+        type="button"
+        id="addMoreBtn"
+        class="no-print hidden w-full mt-4 text-sm font-semibold text-indigo-700 bg-white hover:bg-indigo-50 disabled:opacity-60 border-2 border-dashed border-indigo-300 py-3 rounded-xl transition cursor-pointer"
+      >
+        한 문제 더 만들기
+      </button>
     </section>
 
   </div>
@@ -374,6 +390,9 @@
       const generateBtn = document.getElementById('generateBtn');
       const generateSpinner = document.getElementById('generateSpinner');
       const generateBtnText = document.getElementById('generateBtnText');
+      const generateModelLabel = document.getElementById('generateModelLabel');
+      const generateTripleBtn = document.getElementById('generateTripleBtn');
+      const addMoreBtn = document.getElementById('addMoreBtn');
 
       const errorAlertBox = document.getElementById('errorAlertBox');
       const errorMessageText = document.getElementById('errorMessageText');
@@ -660,14 +679,36 @@
         generateBtnText.textContent = loading
           ? 'AI가 원본 문제를 분석해 변형 중...'
           : '변형 문제 생성하기';
+        generateTripleBtn.disabled = loading;
+        addMoreBtn.disabled = loading;
+        generateTripleBtn.textContent = loading && activeAction === 'triple' ? '3문제 동시에 만드는 중...' : '3문제 동시에 만들기';
+        addMoreBtn.textContent = loading && activeAction === 'more' ? '한 문제 더 만드는 중...' : '한 문제 더 만들기';
+        if (loading) {
+          showModelLabel(MODEL_CANDIDATES[0]);
+        } else {
+          generateModelLabel.classList.add('hidden');
+        }
       }
 
-      function buildPrompt(subject, difficulty, count) {
+      // 'gemini-3.8-flash' → 'Gemini 3.8 Flash', 'gemini-3.5-flash-lite' → 'Gemini 3.5 Flash-Lite'
+      function prettyModelName(id) {
+        const parts = String(id).replace(/^gemini-/, '').split('-');
+        const rest = parts.slice(1).map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join('-');
+        return 'Gemini ' + parts[0] + (rest ? ' ' + rest : '');
+      }
+
+      function showModelLabel(id) {
+        generateModelLabel.textContent = prettyModelName(id);
+        generateModelLabel.classList.remove('hidden');
+      }
+
+      function buildPrompt(subject, difficulty, count, angle) {
         return [
           `당신은 한국 중·고등 및 수능/내신 대비 ${subject} 전문 출제자이자 해설가입니다.`,
           `첨부된 원본 문제 이미지를 정확히 분석하여, 동일한 핵심 개념·원리·추론 구조를 유지하면서 수치·조건·상황을 새롭게 바꾼 변형 문제 ${count}개를 출제하세요.`,
           `난이도는 "${difficulty}" 수준에 맞추어 구성하세요.`,
           `이번 요청의 변형 번호는 ${Math.random().toString(36).slice(2, 8)} 입니다. 같은 원본 이미지라도 요청할 때마다 수치·조건·소재를 새롭게 바꿔 매번 서로 다른 문제를 만드세요.`,
+          ...(angle ? [`이 문제의 변형 방향: ${angle}. 같은 원본에서 다른 방향으로 동시에 만드는 다른 문제들과 겹치지 않게 하세요.`] : []),
           ...(previousQuestions.length
             ? [
                 `아래는 같은 원본으로 이미 출제한 문제입니다. 이 문제들과 수치, 조건, 소재가 모두 다른 새 문제를 출제하세요.`,
@@ -748,11 +789,12 @@
         };
       }
 
-      async function requestVariantProblems(apiKey, subject, difficulty, count, imageObj) {
+      async function requestVariantProblems(apiKey, subject, difficulty, count, imageObj, angle) {
         let lastErr = null;
         for (let i = 0; i < MODEL_CANDIDATES.length; i += 1) {
           try {
-            return await requestWithModel(MODEL_CANDIDATES[i], apiKey, subject, difficulty, count, imageObj);
+            showModelLabel(MODEL_CANDIDATES[i]);
+            return await requestWithModel(MODEL_CANDIDATES[i], apiKey, subject, difficulty, count, imageObj, angle);
           } catch (err) {
             lastErr = err;
             if (err && FALLBACK_STATUSES.indexOf(err.status) !== -1 && i < MODEL_CANDIDATES.length - 1) {
@@ -765,7 +807,7 @@
         throw lastErr;
       }
 
-      async function requestWithModel(modelName, apiKey, subject, difficulty, count, imageObj) {
+      async function requestWithModel(modelName, apiKey, subject, difficulty, count, imageObj, angle) {
         const payload = {
           contents: [
             {
@@ -778,7 +820,7 @@
                   },
                 },
                 {
-                  text: buildPrompt(subject, difficulty, count),
+                  text: buildPrompt(subject, difficulty, count, angle),
                 },
               ],
             },
@@ -849,8 +891,10 @@
       function renderProblemsView() {
         if (problemsState.length === 0) {
           problemsList.innerHTML = '';
+          addMoreBtn.classList.add('hidden');
           return;
         }
+        addMoreBtn.classList.remove('hidden');
 
         const subjectVal = subjectSelect.value;
         const diffVal = difficultySelect.value;
@@ -943,7 +987,16 @@
         return '키, 할당량, 이미지 크기를 확인한 뒤 다시 시도해 주세요.';
       }
 
-      generateBtn.addEventListener('click', async function () {
+      const MAX_PROBLEMS = 10;
+      const TRIPLE_ANGLES = [
+        '수치와 조건을 바꾸는 방향',
+        '문제 상황과 소재를 바꾸는 방향',
+        '묻는 대상이나 풀이 접근을 바꾸는 방향',
+      ];
+      let activeAction = 'one';
+
+      // total: 만들 문제 수(1 또는 3), append: 기존 문제 아래에 이어 붙일지
+      async function runGeneration(total, append, action) {
         if (isGenerating) return;
         hideErrorBox();
 
@@ -953,7 +1006,7 @@
         if (!apiKey) {
           showErrorBox(
             'API 키가 입력되지 않았습니다.',
-            '상단 API 키 입력란에 AIzaSy... 또는 AQ... 키를 입력하고 저장한 뒤 다시 시도해 주세요.'
+            '상단 API 키 입력란에 키를 입력하고 저장한 뒤 다시 시도해 주세요.'
           );
           showToast('API 키를 먼저 입력해 주세요.', true);
           return;
@@ -962,36 +1015,75 @@
         if (!uploadedImageData || !uploadedImageData.base64Data) {
           showErrorBox(
             '원본 문제 이미지가 없습니다.',
-            '파일 선택, 드래그 앤 드롭, 또는 Ctrl+V 붙여넣기로 문제 이미지를 먼저 추가해 주세요.'
+            '파일 선택, 드래그 앤 드롭, 또는 붙여넣기로 문제 이미지를 먼저 추가해 주세요.'
           );
           showToast('문제 이미지를 먼저 추가해 주세요.', true);
           return;
         }
 
+        if (append && problemsState.length + total > MAX_PROBLEMS) {
+          showToast(`문제는 최대 ${MAX_PROBLEMS}개까지 모을 수 있어요.`, true);
+          return;
+        }
+
         const subject = subjectSelect.value;
         const difficulty = difficultySelect.value;
-        const count = 1; // 항상 1문항만 출제
 
+        activeAction = action;
         setLoadingState(true);
         try {
-          const result = await requestVariantProblems(apiKey, subject, difficulty, count, uploadedImageData);
-
-          globalSolutionsHidden = false;
-          toggleGlobalSolutionsBtn.textContent = '정답·풀이 숨기기';
-
-          if (result.sourceSummary) {
-            recognizedSummaryText.textContent = result.sourceSummary;
-            renderEquations(recognizedSummaryText);
-            recognizedSummaryBox.classList.remove('hidden');
-          } else {
-            recognizedSummaryBox.classList.add('hidden');
+          const angles = total > 1 ? TRIPLE_ANGLES.slice(0, total) : [''];
+          const settled = await Promise.allSettled(
+            angles.map(function (angle) {
+              return requestVariantProblems(apiKey, subject, difficulty, 1, uploadedImageData, angle);
+            })
+          );
+          const okResults = settled
+            .filter(function (r) { return r.status === 'fulfilled'; })
+            .map(function (r) { return r.value; });
+          if (okResults.length === 0) {
+            throw settled[0].reason;
           }
 
-          problemsState = result.problems;
-          result.problems.forEach(function (pr) { previousQuestions.push(String(pr.question || '').slice(0, 300)); });
+          const newProblems = [];
+          let summary = '';
+          okResults.forEach(function (r) {
+            if (!summary && r.sourceSummary) summary = r.sourceSummary;
+            r.problems.forEach(function (pr) { newProblems.push(pr); });
+          });
+
+          if (!append) {
+            globalSolutionsHidden = false;
+            toggleGlobalSolutionsBtn.textContent = '정답·풀이 숨기기';
+            if (summary) {
+              recognizedSummaryText.textContent = summary;
+              renderEquations(recognizedSummaryText);
+              recognizedSummaryBox.classList.remove('hidden');
+            } else {
+              recognizedSummaryBox.classList.add('hidden');
+            }
+          }
+
+          newProblems.forEach(function (pr) {
+            pr.hidden = globalSolutionsHidden;
+            previousQuestions.push(String(pr.question || '').slice(0, 300));
+          });
           previousQuestions = previousQuestions.slice(-6);
+
+          problemsState = append ? problemsState.concat(newProblems) : newProblems;
+          problemsState.forEach(function (pr, i) { pr.number = i + 1; });
           renderProblemsView();
-          showToast(`변형 문제 ${problemsState.length}문항이 생성되었습니다.`);
+
+          if (append) {
+            const cards = problemsList.querySelectorAll('article.problem-card');
+            if (cards.length) cards[cards.length - 1].scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+
+          if (okResults.length < angles.length) {
+            showToast(`${angles.length}문항 중 ${okResults.length}문항만 생성되었습니다.`, true);
+          } else {
+            showToast(`변형 문제 ${newProblems.length}문항이 생성되었습니다.`);
+          }
         } catch (err) {
           console.error('변형 문제 생성 오류:', err);
           const detailMsg = err && err.message ? err.message : '알 수 없는 오류가 발생했습니다.';
@@ -1003,7 +1095,11 @@
         } finally {
           setLoadingState(false);
         }
-      });
+      }
+
+      generateBtn.addEventListener('click', function () { runGeneration(1, false, 'one'); });
+      generateTripleBtn.addEventListener('click', function () { runGeneration(3, false, 'triple'); });
+      addMoreBtn.addEventListener('click', function () { runGeneration(1, true, 'more'); });
 
       // 개별 문항 정답·풀이 토글
       problemsList.addEventListener('click', function (e) {
