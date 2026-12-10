@@ -1,7 +1,7 @@
 {
-  "name": "문제 변형기",
-  "short_name": "문제 변형기",
-  "description": "사진 속 문제를 변형 문제로 만들어 주는 스튜디오",
+  "name": "공부루-공부하는캥거루",
+  "short_name": "공부루-공부하는캥거루",
+  "description": "사진 속 문제를 변형 문제로 만들어 주는 공부하는 캥거루",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
