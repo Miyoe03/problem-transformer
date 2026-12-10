@@ -3,7 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>문제 변형기 v2.9</title>
+  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAIAAAAlC+aJAAATLElEQVR42s1aeXxU9bU/53eX2SfJJASyQcIqhCJIAFkUCIssT1Crfe61WNon9oGileJTn9Zan2ixtdKnbVUsLrWKouICgjzKrlQWkRr2ECRsmcx+5869v995f9zJzGSSCQl9fl7vJ38kdyb3nvP7nd/3fM/3HCztUwttLgSgjD8ZEAESfFsXAmHyFYjpm8J6JWHGNxGJCABSH8kEgAAMhPUN6ylZtgpA+DYv66WQYQYQYIa5GaZQliky/FNelpXZ1mf6jGAtvYypMAGRWon/T9OplZXtmp60GJGI5JYgsXz459sKxFxbYd288BCSGAAywQW22TpERBIIwCQGBCYJovNvLANKLbBlNwIQEaYPdqtPczmQhUA5rAeIhCMCpDyviwQBWKcNk2BCJEuMC2ryBxHJZrfbbDaiLqx6yu625zhrTxgCpc8+AAOO53OAIcY07f5Fc34856rmQAiYTEQZbpMkSZFIzDCMn9zxvQ9W/W7alNFaNMYY63D5hfWETLutK8v0rIiSs8wlYHSe5QHD5EWF3jm3XOUr7K7abUufeaWwII8LAmAEIEvM39x8cXXVc7/9z3BMV2U2a+bElas+dXtQdIikliVJ4whyoUnWhrCsL3Zin1FwnpdXAMi0WPjRB++cN/cafyAsyyoiyrIcjERnXjFqzerff7B225hxN77x5keCkDr57Iw4xnZTUsZ964eJrkMnMqbF44ZhMAbRSPiJX9wza8b4UDiiyCwWiVVf1PPV5UuX/f7tBx5Z5vS6+/Xt1XjyLKAMFwrQmJEWsvwhBNaS9TqdNYlkWTrb5G9sPCvLEuccgR6473aXXSZuGkbs5/fPPdsU+PWzr5aV9JBlVllZsmtPnSIxQV3mImRxjPaW2ProArFfkqRQOLpm3RZJdiJj8Xh80KABUyePaTx99uIh/Wsnjtm4cYeu65qeqB5YWVFWumnbF06nLQsQ2x6tdu2ziEzKgRaX0gf6QhwQQng93udefGfvV/s9nvxwRHv/w/WarjudtrGjhyKznTnnDwTCuh75zVOLV324ufHUWUVRzsuHckGqBAJBZGFWCpQkj6/qgjaBxXW+5pOtl48eYphmIBC48brps2aO79unvGdFxcuvvR+PBd969cmj9Wf/45FnvB43dSJ+rIMLLanKutp1CSGdKC4wExMBQwj4/dFodPDg4f37VQqTl5V2I6BwODi6pnrBvOv/sPzd5//4pjfP3Rn4sYKEELMWuyM+R3SBIWS9inPjxecfGjVqRDgcjEZicV1PJAzTEIjilpuuXr9+x2+WvVaQ78HWyQg6EUnpXNsadlJ7QkTQgrAX5ABj0Vj04cU/nDKpNhTyy5Jk7UkyKJmkxYI//MHs8WOHRqPxDg5u+5VNJlOgdlY9WdC0Og5dpIcJwyzu5r326slGQpMliYgcDsVht6VW2uRctTnGjLxYTyQQWVdrAAvvkdqPmWSO+wdQiBCBmxSJaIwhEciysv/r43UHj8myapEiBAQQgwZVSZLUpQTclrTlwqvUYsnWxnUplyEgAMiKQkSChGpzzL93SSKhbV7/imEYKcguKMiTGCOiC8UJIgS0CG7uWkcGAAEMO81VJEkOBAKzZkwqLy/RYnGJSZwbt/zrtEAwxDlPIhQAAMqy0iX6IAABkIHoEutO7kCn/wf0hF5RVrTo3tsZIwv3Enr8B7ddAwDRSISIHE5HTNMBwKZIjHU5gggQQVBGFkiVBKlVz/yIdbEKY5Fw5Pprp/au7HP8xJkkwycIhULRaNRuV90e31+37D75zSkAUdmrxOfzGtzsEhARMAGsVRXWThBS6rjnzMTWSUQgBIYtkSAIVFVtOHHqmef+fPDQ0auunBTXdZtddjrzAPHEyXPLX3nn4IEj06eN13W9qKjw+PGTm7fu9nhcQoiuATXmTGEtONvyZ7vCVmtoQ2qJA8aYFtOmTRkNDJY+fldxcQkAHjt+/KUVq+sOHrXJ8phR37nt1tlAxIVgDBOGuP7WRds+2+dxOzjvQjBJIDLf2wqXCAgwJbV1xIUQ0UqMksQs7oEIiBgJxwyTu91OIcSqDzbes+jpN99Yfee/XfvYIwtrhg82DZ0EMYZCCLfLOWzowD//5UMhQJJYF8riDrCVklTVKvtz7oAQZHLhtCvxeDxhCo/HJbiw3BEkjEQikTC4oEg4UlJSbBjG8ucfmDm9NhgIqqqceplpcrfH8/KKd+ctfKIgz8MYctGFfWgXkbLAlOUizB633ZfnvPmGGZs+eXn0yOqmpmbGkDHGGNO0RDQWdzmVS2v637vgJpfT4XbaBvbvbRoJRZGTmwxARJIkRSOR798y+1eP3xVPJBIGlyTp/0T2ShUMOUOIC/PF5x85fdp/5GjD00vuCwYDW7bvY4yFgoHay4c+uHjufQtvmzp5rMPp+nJfnc0m/WjOdbIikxBMYrIkCU7JPQbQdW3M6BEjhg9c9+n25uaww2ETufchWa4QsHbVZMwoMSG3A4oiN/nD5SVFDy6et3X7zj8uf2fJL+89cOhY0O9//tn7v/fdGSdPNX38ydadX3wpSfTQ4jtMk586fe6SYUMEN/zNof1/P1zZq9QwuYXmjDE9rg3oXzVtyqXbP9t9/MQZp92eq8JkLbSwg+yUCbKSx1fZ7pmRFbm+/sTVV46bOmWi3Sb96plXr7t60iWXVB881PDxmo3divK+O3vSDd+bMWrEMK/HqyrS2g3brpg8BhAOHWnYuHnnuDEjE3o8VZYgY3FN69GjaNbM2q3bdtU3nLJnkL/2CTsAQ2ibQlLCkfVLrjNAqqIcrW/866YvAGDaFRMrKrq//tZHH63dVODz/P53j8+dc0NVZVk0qkXCoVg0MGRwv1BIO95QL8uOdRs+Ly70AqCiKGebAnu+rLPZ7IILWZajEc2X717xwi8re5ZoMa1dqSuDlSERZmmSmdqW5b8VQtg+ZUN25MjJ0pKivn16EtdLSrrNn3fz5zv3jR45JBQKEBFjyCRmcu5y5Z86fbrh5Jkvdu/ftvVv990zV9fDLlf+hk2fRyKhgRf1NxI6IpMkKa4nCgt9/fqVr3x7nSyrdL7yoH1REVvqfOyQTpuc33jD1F279v33H18de+nwPXsOFRR4YrFEfUODy2lPei3I5XTs21+3e++BF5a/d/xY/W+XLnI6VK+36Mw5/19WrqkZNjgejwoiLkgIoUhyOBSsHT/65ptmBUMhWWKdTwVppTHDLyblCEQJmTB4eVnx4kXzdu36GhhVVZXt339o+NCLNm/+m6w4BCciUlTleMPZx5Y8d+X0satef+rhh+4pLOrh9wffemfd7Xc8eNXMyyoqKux2u8fjdbudiiIJ4kxi3DTumHttYaHXNI1cTImgHWUuqcal6Vzuol4Qqaq6ZOkKn6+72+nSdX3UiMHrNuy47aYrlyxdLrjJGBCBrCiHDh8r7VE8Y9pkAKirO/Tya+/V15/oXVn2X4/cWT2ouqnp3LYde/1NzcXF+RcPGVCQ7yUiTdP69ek1YVzNylXr8gvykzy8c8k4i94xQmAg2uY8IYTNoR44dKJ2+px+/Src7vx+fcobT55R7baCgoK6g4dtdhsCabHY2EuHMpTn3/PY/IW/WHDfk6OGVy/79f2PPrygelD12vVb5i34+YGDRysqih02NeAPtPBfAhCTa0flwiEEYK3lrazdSCcyr6+yzfFPX6qqmFx43ParZ01RVfVYfaPgomdFyWc7946sGarrOmMoK/Kk8TVer72qqjQQiNz177cyBkC4bsNnv352+W+eWjz9iolVlWWVlWUFPi83uVXSSRKqirLy3U9Nk+eKIswU3HNsUJJ55yopTZO7XY4167b/7rnXBOG0qeP+Z+OOoUMHHD5yQouFGEMuBDe5rEiXXzbuiim1qqqs/vBTRXHEtMSy51578rG7evUsCwXPRSPhaCSq60aqHjQSRllp99KSYiOHA9Q6ZSVFRWvhWVr2YgR03nqDScqih5dNn/3jYCgsq2osFistK9nz5WGny+t2uxVFPXLs1AvL37z7Z4+fbDxZ0t2HKK1dv61/3/LqQdWhYLOiKBaJYi1vQkQhhMvt6FbsM02zg3NMBO12aNIJlwihpc/cwbHx5bu3bN9zzfULB1zUe8ylQ667avLqD/9aVVX51qq1O3bsOlp/6pbrZ9x47eRBA/tYfG733rrhwwYSCcakXAdRkiSvx8VNjh32jxFEqjJNpYJUnSl3sjdmmtxXkBfREus3fAZEt9545esrP3nymVcikeCmNS/+4U/vTqod2ad3n1g0mIhzVYVmf7DQ50HkOcURAgB0uxxCCEDLQuqIV6SDCRCwVY8sLQt0eHEuGFCRL3/b9r0/+NFDX9cdiURieXn55T27Txw/8qmnXwIAzjkytPKLFk+0PnvY5ihi36rylhjGDsoYgSiSX6CU5JiUFlPYhJ2QJ4iAc+5w2Hy+PEVR7HbbmTP+91dvnDF1fDAYXbN2g8fr0/UEAJSUFDd8c5pAai0EZkg+iERGzfBBTrtdCOpg+1P9AQEkCLHF1ewGR+e1LSGIc0FEQghk0ksr3jcM/dGHFzy97PVde/b5CotMIzpiePVX+49hGvBakTBVVQQJPZ6oGTZoQL9e8biexMLz1zMoADmiaIkoyeurpBa9EQBZ8jBjxw2VlDV2u+3w4eNlpYW1E8YOGlj50/ufcjnsgwcPqqos/dOr7w0d3KdbtwJumlaQCC4kCR1O93urN5R0L1RVm8vtbWoKrF2/ze0+v3KB6cyQVomkvMKqVouEWdrR+RAWQVbkHTv2T5k0/DuDB064bNgfXlq5fsPOqqoKRWFbd+yunTAmrscZY0Tgcjm5wAcfedbtso0eXZPQEwTmRQN6rf54Y5M/aLfbO/YhmQYsnSezHkBMtZ6g8/MelkIhiBTVdvpc0+NPvmCaWo/uRS89/0RTIDh64s2v/2XtBx9tOXf2jE1VTC5UVd2xc//0q35SXl54602z41pMktBIGN26+ZYuuVeRpVhMV1WFMcy0mCFhBmxRm54Uy5CtO6UXIIAkSYBocuJCCAGGYbhczk8+3XHwUAMCcm5W9SoxDfPvdUf+fvDYmvU7VJtLcC4r8tPPvrJxy86qyl5MsnPBW6r+6OQJY95YsaSivPD0GX80Frf6iLIsKTKTJSYzkJEktJxBAiRKC1tSnq8K0/V3CswwVzEqgAKBoISYn+e222ySBIjEkLx5rmtm1ZaWFjOmNjae/viTbYWFPsPgBGL2v0wwTUNRpDfeXvfNN+fe+3BjcXHeqJqhBtc5J1mSE7rer2/VtbNr8/Mc/uZAsz8UiWoxTYvFE4m4bhgGF4QSMmSAqZGspKUyZRRtHecyxphhcGR84fwbZl5xWbduPsYkwzBMwwSE3lVlNtV+5Og3CcNUbTaT06nTTbFo5Kt9dXEtiowxZutVXgpELqfj7nufOnDgyAM/m+vxeOJaFABCwaDLZfvp3XPu/NF1dYdPHDxUX3/sZMOJxrNNgeZAqLk5cvpMs5kwMEOVsRqCWNF7QobinpwJoHYqNWuWAVe88PDE8eMyojDp/qr3173/waeSBB63U1FspsmRoSTBuEsvnlw7Vtd1lzv/zbc//vH8XxTke4Ugf3NgRM3gny74/qTxI+wOOwAXZkI3uMwkxaYCqFmAd/RY/XU3L6o/3mizqUTEWsBSbivpivbqTETghsgvcATD2qbNnwnBdT0RjmihcNQU9Pnne51OZeH87/fu1d1mU5gsASgAqdVK2B12ALlHjyKLxglBRYUF+/YduuX2B4ZU95l4ec3wSwb1riovKsy322xa3DSMUFzXopoeCkUbTzcdPnxi566vzjYFFEVONqCSTA+wZ5+JolXgYM4RP4bcMKNRzW63AYBhmpwLibFgc/DuBTcsfeKBFj7CBedRTYuEtUAoFopEIqFoMBD2ByN/fnPN7i+/ttuSgorEGAFEo1o8riuKnJfn9no8LqcNEQyD67oe07kW07S4ltANSWYetyujNZZM3ljRe4LVyWmhRzkdIAQGyBgKq/uJiAiMoa6bEy4bPnzYQIfdxiTpzFn/wcPHG06cavIHohFN0w3DSBgGN03TYVcdDkf2vAxL1iScc9PkQnAiQmSMSRYFt35IEM/IEghk4S1W9J2YUWgmrceuNFYQMRLVErouSbL1n8hQkSVZlphlRjLrMEHiPKkqKVqlUTLFnDF5ODGVQJEEWXQ6u2JIzzR2atiViDxuB/O6Mh5DyUKEiAhEcp5L5Eos1LpazyqULeutDj6CNVaFQMJyNPsQs5YyFJO0DagTrVghSAh+YU1/hiSonZVCJLCWHxiRNdtgUQnCDIlIbitQpsd7ERkRgBD47c2TkiBLjsdW6rQ1d0zW+gtsM/nU0eRu6uN0jiP4luyn9IBK5rQBUIZPmRwnFWHp2en2Rx7TgxepBxH8A/PfuVABgRhliD9W6FAH3YPsxpmc2fPInLJItsjTk1JwAVGUYripZUjfSVUoQK2yPWX3kbLCI8sImbCjTn9ra0S6sGrtDAIhJefb2qBZq4my9J2WpnabSr+j2WmLjqaiAwD+F6gRCO46CiOyAAAAAElFTkSuQmCC" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#1b2341" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="문제 변형기" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>문제 변형기 v3.8-public</title>
 
   <!-- Fonts: Inter & Noto Sans KR -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -37,7 +45,11 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
   <style>
-    /* 수식 블록이 넓을 때 가로 스크롤 및 여백 확보 */
+    /* 수식 안의 한글(\text{...})은 페이지 글꼴로 그려서 PDF 저장 때 글자가 빠지지 않게 함 */
+    .katex .text, .katex .text * {
+      font-family: 'Noto Sans KR', Inter, sans-serif !important;
+    }
+
     .katex-display {
       overflow-x: auto;
       overflow-y: hidden;
@@ -45,7 +57,6 @@
       margin: 0.25rem 0;
     }
 
-    /* 인쇄 및 PDF 저장 스타일 */
     @media print {
       body {
         background: #ffffff !important;
@@ -68,7 +79,6 @@
       display: none;
     }
 
-    /* 그림 숨기기: 화면·인쇄·PDF에 모두 적용 */
     .figures-hidden [data-figure] {
       display: none !important;
     }
@@ -76,7 +86,7 @@
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen antialiased selection:bg-indigo-100 selection:text-indigo-900">
 
-  <!-- 비차단 상태 토스트 (alert 미사용) -->
+  <!-- 비차단 상태 토스트 -->
   <div
     id="toastBanner"
     role="status"
@@ -97,7 +107,7 @@
     <!-- 상단 헤더 -->
     <header class="no-print text-center mb-8">
       <div class="inline-flex items-center gap-2 bg-indigo-50 text-indigo-700 border border-indigo-200/80 text-xs font-semibold px-3.5 py-1 rounded-full mb-3">
-        <span>Gemini 3.8 Flash · 수학·과학·국어·영어·사회·역사 문제 변형 스튜디오</span>
+        <span>Gemini API · 수학·과학·국어·영어·사회·역사 문제 변형 스튜디오</span>
       </div>
       <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
         <span class="relative inline-block">
@@ -108,10 +118,10 @@
             <button type="button" data-app="wrong" class="app-opt w-full text-left rounded-xl px-3 py-2 hover:bg-indigo-50 cursor-pointer">오답 문제</button>
           </div>
         </span>
-        <span class="align-middle text-sm sm:text-base font-bold text-indigo-600 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-full">v2.9</span>
+        <span class="align-middle text-sm sm:text-base font-bold text-indigo-600 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-full">v3.8-public</span>
       </h1>
       <p id="appSubtitle" class="text-slate-600 mt-2 text-sm sm:text-base max-w-xl mx-auto">
-        문제 이미지를 올리고 과목·난이도를 고르면 AI가 원본 문제를 분석해 맞춤형 변형 문제와 풀이를 만들어 줍니다.
+        문제 이미지를 올리고 과목·난이도를 고르면 AI가 원본 문제를 분석해 맞춤형 변형 문제와 풀이를 빠르게 만들어 줍니다.
       </p>
     </header>
 
@@ -124,9 +134,9 @@
     <!-- 메인 설정 카드 -->
     <section class="no-print bg-white border border-slate-200 rounded-2xl p-5 sm:p-7 shadow-xs space-y-6">
 
-      <!-- 1. API 키 설정 -->
-      <div class="bg-slate-50 border border-slate-200/90 rounded-2xl p-4 sm:p-5">
-        <div class="flex items-center justify-between gap-2 mb-2 flex-wrap">
+      <!-- 1. API 키 및 모델 설정 -->
+      <div class="bg-slate-50 border border-slate-200/90 rounded-2xl p-4 sm:p-5 space-y-3">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
           <label for="apiKeyInput" class="text-sm font-bold text-slate-800">
             API 키
           </label>
@@ -147,7 +157,7 @@
             type="password"
             id="apiKeyInput"
             autocomplete="off"
-            placeholder="AIzaSy... 또는 AQ... API 키를 입력하세요"
+            placeholder="AIzaSy... API 키를 입력하세요"
             class="flex-1 text-sm bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 transition"
           />
           <div class="flex items-center gap-2">
@@ -174,25 +184,35 @@
             </button>
           </div>
         </div>
-        <p class="text-xs text-slate-500 mt-2">
-          입력한 API 키는 브라우저의 <code class="bg-white px-1.5 py-0.5 rounded border border-slate-200">localStorage</code>에만 저장됩니다.
-        </p>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1 border-t border-slate-200/80">
+          <p class="text-xs text-slate-500">
+            공개 배포용: 사용자마다 본인의 Gemini API 키를 직접 입력해야 합니다. 다른 사람의 키를 공유하거나 HTML 코드에 키를 넣지 마세요. 키는 현재 탭의 <code class="bg-white px-1.5 py-0.5 rounded border border-slate-200">sessionStorage</code>에 저장되며 탭을 닫으면 사라집니다. 브라우저에서 실행되는 페이지와 외부 스크립트는 키에 접근할 수 있으므로 민감한 계정의 키는 사용하지 마세요.
+          </p>
+          <div class="flex items-center gap-2">
+            <label for="modelSelect" class="text-xs font-bold text-slate-700 whitespace-nowrap">사용 모델:</label>
+            <select id="modelSelect" class="text-xs font-semibold bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-slate-800 focus:outline-none focus:border-indigo-500 cursor-pointer">
+              <option value="gemini-4-hydrogen" selected>Gemini 4 Hydrogen</option>
+              <option value="gemini-3.8-flash">Gemini 3.8 Flash</option>
+              <option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite</option>
+            </select>
+          </div>
+        </div>
       </div>
 
-      <!-- 2. 문제 이미지 업로드 (<label> 연결 + 드래그 앤 드롭 + Ctrl+V) -->
+      <!-- 2. 문제 이미지 업로드 -->
       <div>
         <div class="flex items-center justify-between mb-2">
           <span class="block text-sm font-bold text-slate-800">원본 문제 이미지</span>
-          <span id="imageStatusHint" class="text-xs text-slate-500">파일 선택 · 드래그 · Ctrl+V 지원</span>
+          <span id="imageStatusHint" class="text-xs text-slate-500">파일 선택 · 드래그 · Ctrl+V (자동 최적화 적용)</span>
         </div>
 
         <input type="file" id="imageFileInput" accept="image/*" class="sr-only" />
 
-        <!-- 실제 <label for="imageFileInput">로 iframe에서도 안정적으로 파일 창 열기 -->
         <label
           id="uploadDropZone"
           for="imageFileInput"
-          class="flex flex-col items-center justify-center min-h-[180px] border-2 border-dashed border-slate-300 hover:border-indigo-500 bg-slate-50/70 hover:bg-indigo-50/40 rounded-2xl p-5 text-center cursor-pointer transition"
+          class="flex flex-col items-center justify-center min-h-[170px] border-2 border-dashed border-slate-300 hover:border-indigo-500 bg-slate-50/70 hover:bg-indigo-50/40 rounded-2xl p-5 text-center cursor-pointer transition"
         >
           <svg
             class="w-9 h-9 text-indigo-500 mb-2.5"
@@ -216,14 +236,14 @@
           </p>
         </label>
 
-        <!-- 업로드된 이미지 미리보기 및 변경/삭제 -->
+        <!-- 업로드된 이미지 미리보기 -->
         <div id="imagePreviewPanel" class="hidden border border-slate-200 bg-slate-50 rounded-2xl p-4">
-          <div class="bg-white border border-slate-200/80 rounded-xl p-3 flex items-center justify-center max-h-[320px] overflow-auto">
+          <div class="bg-white border border-slate-200/80 rounded-xl p-3 flex items-center justify-center max-h-[300px] overflow-auto">
             <img
               id="previewImg"
               src=""
               alt="업로드된 원본 문제 이미지 미리보기"
-              class="max-w-full max-h-[280px] object-contain rounded-lg"
+              class="max-w-full max-h-[260px] object-contain rounded-lg"
             />
           </div>
           <div class="mt-3 flex items-center justify-between gap-2 flex-wrap">
@@ -247,7 +267,7 @@
         </div>
       </div>
 
-      <!-- 3. 과목 / 난이도 (항상 1문항 출제) -->
+      <!-- 3. 과목 / 난이도 / 변형 방식 -->
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div>
           <label for="subjectSelect" class="block text-sm font-bold text-slate-800 mb-1.5">과목</label>
@@ -265,7 +285,7 @@
         </div>
 
         <div>
-          <label for="difficultySelect" class="block text-sm font-bold text-slate-800 mb-1.5">난이도</label>
+          <label for="difficultySelect" class="block text-sm font-bold text-slate-800 mb-1.5">생성 난이도</label>
           <select
             id="difficultySelect"
             class="w-full text-sm font-medium bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 transition cursor-pointer"
@@ -293,7 +313,7 @@
             id="scopeInput"
             type="text"
             maxlength="200"
-            placeholder="예: 고2 생활과 윤리 · 서양 윤리 사상 / 수업에서 배운 용어만 사용"
+            placeholder="예: 고2 수학1 지수함수 / 수업에서 배운 개념만 사용"
             class="w-full text-sm bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 transition"
           />
         </div>
@@ -319,22 +339,13 @@
             class="w-full text-sm font-medium bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 transition cursor-pointer"
           >
             <option value="원본과 같은 유형">원본과 같은 유형 (빈칸·밑줄 위치만 다르게)</option>
-            <option value="어법 (밑줄 친 부분 중 어법상 틀린 것)">어법 (밑줄 중 틀린 것)</option>
-            <option value="어휘 (밑줄 친 낱말 중 문맥상 부적절한 것)">어휘 (문맥상 부적절한 낱말)</option>
-            <option value="빈칸 추론">빈칸 추론</option>
-            <option value="순서 배열">순서 배열</option>
-            <option value="문장 삽입">문장 삽입</option>
-            <option value="무관한 문장 찾기">무관한 문장 찾기</option>
-            <option value="요약문 완성">요약문 완성</option>
-            <option value="주제·제목·요지">주제·제목·요지</option>
-            <option value="서술형 (어법 고치기·영작)">서술형 (어법 고치기·영작)</option>
           </select>
         </div>
-
       </div>
 
-      <!-- 4. 변형 문제 생성 버튼 -->
+      <!-- 4. 실행 버튼 및 간소화된 옵션 -->
       <div class="pt-1">
+        <button type="button" id="stopBtn" class="hidden w-full mb-2 bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm py-2.5 px-6 rounded-xl cursor-pointer">■ 작업 중지</button>
         <button
           type="button"
           id="generateBtn"
@@ -353,6 +364,7 @@
           <span id="generateBtnText">변형 문제 생성하기</span>
           <span id="generateModelLabel" class="hidden text-[11px] font-semibold bg-white/20 px-2 py-0.5 rounded-full whitespace-nowrap"></span>
         </button>
+
         <button
           type="button"
           id="passageBtn"
@@ -360,28 +372,44 @@
         >
           지문 해설 보기
         </button>
+
         <div id="multiRow" class="flex gap-2 mt-2">
-        <select id="multiCountSelect" aria-label="한 번에 만들 문제 수"
-          class="text-sm font-semibold text-indigo-700 bg-white border border-indigo-200 rounded-xl px-3 cursor-pointer disabled:opacity-60">
-          <option value="3" selected>3문제</option>
-          <option value="5">5문제</option>
-        </select>
-        <button
-          type="button"
-          id="generateTripleBtn"
-          class="flex-1 text-sm font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 disabled:opacity-60 border border-indigo-200 py-2.5 rounded-xl transition cursor-pointer"
-        >
-          3문제 동시에 만들기
-        </button>
+          <select id="multiCountSelect" aria-label="한 번에 만들 문제 수"
+            class="text-sm font-semibold text-indigo-700 bg-white border border-indigo-200 rounded-xl px-3 cursor-pointer disabled:opacity-60">
+            <option value="2">2문제</option>
+            <option value="3" selected>3문제</option>
+          </select>
+          <button
+            type="button"
+            id="generateTripleBtn"
+            class="flex-1 text-sm font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 disabled:opacity-60 border border-indigo-200 py-2.5 rounded-xl transition cursor-pointer"
+          >
+            3문제 한 번에 만들기
+          </button>
         </div>
-        <label id="carefulRow" class="flex items-center gap-2 mt-2 text-xs text-slate-700 cursor-pointer">
-          <input type="checkbox" id="carefulCheck" class="w-4 h-4 cursor-pointer">
-          <span><b>정확하게 만들기</b> (느려요 · 어려운 문제나 킬러 문항용. 사진이 어려워 보이면 자동으로 켜져요)</span>
-        </label>
-        <p id="multiHint" class="text-[11px] text-slate-500 mt-1.5 text-center">여러 문제를 만들면 검산까지 문제마다 요청해요 (무료 한도 소모)</p>
+
+        <div class="mt-3 space-y-2 bg-slate-50 border border-slate-200/80 rounded-xl p-3">
+          <label id="figureOptRow" class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+            <input type="checkbox" id="includeFigureCheck" class="w-4 h-4 cursor-pointer rounded">
+            <span><b>그래프·정다각형 도형 포함</b> (끄면 텍스트·수식으로만 빠르고 정확하게 출제해요)</span>
+          </label>
+          <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+            <input type="checkbox" id="verifyCheck" class="w-4 h-4 cursor-pointer rounded">
+            <span><b>추가 AI 재풀이 비교</b> (한 번 더 풀어 답을 대조합니다 · 기본 OFF)</span>
+          </label>
+          <label id="notifyCheckRow" class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+            <input type="checkbox" id="notifyCheck" class="w-4 h-4 cursor-pointer rounded" checked>
+            <span><b>완료 알림</b> (다 만들면 소리가 나고, 다른 탭에 있으면 탭 제목이 바뀌어요 · 컴퓨터에서는 알림 허용 시 알림도 떠요)</span>
+          </label>
+          <label id="codeCheckRow" class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer">
+            <input type="checkbox" id="codeCheck" class="w-4 h-4 cursor-pointer rounded" checked>
+            <span><b>코드로 정답 검산</b> (수학·과학 · AI가 계산 프로그램 2개를 짜서 정답을 직접 계산해 비교하고, 다르면 고쳐요 · 시간이 조금 더 걸려요)</span>
+          </label>
+          <p class="pl-6 text-[11px] leading-relaxed text-slate-500">답이 같아도 정답이 보장되지는 않습니다. 자동 비교는 수식의 동치 표현을 모두 판별하지 못할 수 있으므로 풀이와 원문 조건을 직접 확인하세요.</p>
+        </div>
       </div>
 
-      <!-- 명확한 오류 안내 박스 -->
+      <!-- 오류 안내 박스 -->
       <div
         id="errorAlertBox"
         role="alert"
@@ -393,15 +421,16 @@
       </div>
     </section>
 
-    <!-- 결과 영역 -->
+    <!-- 문제 해설기 결과 영역 -->
     <section id="solveSection" class="hidden mt-8 space-y-5">
       <div class="border-b border-slate-200 pb-3">
         <h2 class="text-2xl font-extrabold text-slate-900">문제 풀이</h2>
-        <p class="text-sm text-slate-500 mt-1">AI가 푼 풀이예요. 정답은 꼭 한 번 확인해 보세요.</p>
+        <p class="text-sm text-slate-500 mt-1">원본 문제를 분석해 단계별로 정리한 풀이입니다.</p>
       </div>
       <div id="solveResult"></div>
     </section>
 
+    <!-- 변형 문제 결과 영역 -->
     <section id="outputSection" class="mt-8 space-y-5">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200">
         <div>
@@ -432,14 +461,14 @@
             id="printSheetBtn"
             class="text-xs sm:text-sm font-semibold text-white bg-slate-800 hover:bg-slate-900 px-3.5 py-2 rounded-xl transition cursor-pointer"
           >
-            인쇄
+            PDF 저장 (정확) · 인쇄
           </button>
           <button
             type="button"
             id="downloadPdfBtn"
             class="text-xs sm:text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-400 px-3.5 py-2 rounded-xl transition cursor-pointer"
           >
-            PDF 다운로드
+            빠른 PDF (수식이 어긋날 수 있어요)
           </button>
         </div>
       </div>
@@ -453,12 +482,14 @@
         <span id="recognizedSummaryText"></span>
       </div>
 
-      <!-- 변형 문제 카드 목록 -->
+      <!-- 최근 만든 문제 -->
       <div id="historyPanel" class="no-print hidden rounded-2xl border border-slate-200 bg-white px-4 py-3">
-        <p class="text-xs font-bold text-slate-700 mb-2">최근 만든 문제 <span class="font-normal text-slate-500">(이 기기의 브라우저에만 저장 · 최대 3개)</span></p>
+        <p class="text-xs font-bold text-slate-700 mb-2">최근 만든 문제 <span class="font-normal text-slate-500">(이 기기 브라우저 저장 · 최대 3개)</span></p>
         <div id="historyList" class="space-y-2"></div>
       </div>
+
       <div id="problemsList" class="space-y-4"></div>
+
       <button
         type="button"
         id="addMoreBtn"
@@ -474,24 +505,18 @@
     (function () {
       'use strict';
 
-      const STORAGE_KEY = 'problem_transformer_gemini_api_key_v1';
-      // 첫 모델이 404(없음)·429(한도 초과)·503(서버 혼잡)이면 다음 모델로 자동 재시도
-      const MODEL_CANDIDATES = ['gemini-3.8-flash', 'gemini-3.5-flash-lite'];
-      // 쉬움·보통 문제는 가벼운 모델이 만들고, 검산은 항상 MODEL_CANDIDATES[0](일반 모델)이 함. false로 바꾸면 예전처럼 일반 모델이 만듦
-      const LITE_MAKES_EASY = true;
-      const FALLBACK_STATUSES = [404, 408, 429, 503];
-      const REQUEST_TIMEOUT_MS = 90000; // 90초 안에 응답이 없으면 다음 모델로 넘어감
-      const HARD_TIMEOUT_MS = 150000; // 어려운 문제(정확하게 모드)는 일반 모델에게 150초까지 기다림
-      let carefulMode = false; // 이번 요청을 정확하게(느리게) 만들지: 직접 체크했거나 원본이 어려워 보일 때
-      const LITE_TIMEOUT_MS = 45000; // 라이트 모델이 문제를 만들 때는 45초 안에 응답이 없으면 일반 모델로 넘어감
+      const STORAGE_KEY = 'problem_transformer_gemini_api_key_session_v1';
+      const MODEL_KEY = 'problem_transformer_model_v2';
       const API_BASE = 'https://generativelanguage.googleapis.com/v1beta/models/';
+      const REQUEST_TIMEOUT_MS = 120000;
 
-      // DOM 요소 참조
+      // DOM 참조
       const apiKeyInput = document.getElementById('apiKeyInput');
       const apiKeyStatusBadge = document.getElementById('apiKeyStatusBadge');
       const toggleKeyVisibilityBtn = document.getElementById('toggleKeyVisibilityBtn');
       const saveApiKeyBtn = document.getElementById('saveApiKeyBtn');
       const clearApiKeyBtn = document.getElementById('clearApiKeyBtn');
+      const modelSelect = document.getElementById('modelSelect');
 
       const imageFileInput = document.getElementById('imageFileInput');
       const uploadDropZone = document.getElementById('uploadDropZone');
@@ -504,77 +529,20 @@
       const subjectSelect = document.getElementById('subjectSelect');
       const difficultySelect = document.getElementById('difficultySelect');
       const modeSelect = document.getElementById('modeSelect');
-      let currentMode = '숫자 변형';
       const scopeInput = document.getElementById('scopeInput');
-      let currentScope = '';
-      let currentUnit = '';
-      let currentWrongNotes = [];
       const englishTypeWrap = document.getElementById('englishTypeWrap');
       const englishTypeSelect = document.getElementById('englishTypeSelect');
-      let currentEnglishType = '원본과 같은 유형';
+      const includeFigureCheck = document.getElementById('includeFigureCheck');
+      const verifyCheck = document.getElementById('verifyCheck');
+      const codeCheck = document.getElementById('codeCheck');
+      const notifyCheck = document.getElementById('notifyCheck');
 
-      let subjectBeforeSolve = '수학';
-      let appMode = 'variant'; // 'variant'(문제 변형기) · 'solve'(문제 해설기) · 'wrong'(오답 문제)
-
-      const TYPE_OPTIONS = {
-        '영어': [
-          ['원본과 같은 유형', '원본과 같은 유형 (빈칸·밑줄 위치만 다르게)'],
-          ['어법 (밑줄 친 부분 중 어법상 틀린 것)', '어법 (밑줄 중 틀린 것)'],
-          ['어휘 (밑줄 친 낱말 중 문맥상 부적절한 것)', '어휘 (문맥상 부적절한 낱말)'],
-          ['빈칸 추론', '빈칸 추론'],
-          ['순서 배열', '순서 배열'],
-          ['문장 삽입', '문장 삽입'],
-          ['무관한 문장 찾기', '무관한 문장 찾기'],
-          ['요약문 완성', '요약문 완성'],
-          ['주제·제목·요지', '주제·제목·요지'],
-          ['서술형 (어법 고치기·영작)', '서술형 (어법 고치기·영작)'],
-        ],
-        '국어': [
-          ['원본과 같은 유형', '원본과 같은 유형 (묻는 내용·선지만 다르게)'],
-          ['내용 일치·불일치', '내용 일치·불일치'],
-          ['추론', '추론 (지문에서 알 수 있는 것)'],
-          ['<보기> 적용 (감상)', '<보기> 적용 (감상)'],
-          ['표현상 특징', '표현상 특징'],
-          ['어휘·어구의 의미', '어휘·어구의 의미'],
-          ['인물·화자 이해', '인물·화자 이해'],
-          ['문법 (음운·형태·문장)', '문법 (음운·형태·문장)'],
-          ['서술형', '서술형'],
-        ],
-      };
-
-      function updateModeLabels() {
-        const sub = subjectSelect.value;
-        const typeList = TYPE_OPTIONS[sub];
-        englishTypeWrap.classList.toggle('hidden', !typeList || appMode !== 'variant');
-        if (typeList) {
-          englishTypeWrap.querySelector('label').textContent = sub + ' 문제 유형';
-          englishTypeSelect.innerHTML = typeList.map(function (o) { return '<option value="' + o[0] + '">' + o[1] + '</option>'; }).join('');
-        }
-        let list;
-        if (sub === '영어') {
-          list = [
-            ['지문 변형', '지문 변형 (단어·문장구조 바꾸기)'],
-            ['원본 지문', '원본 지문 그대로 (문제 유형만 바꾸기)'],
-            ['새 지문', '새 지문 (다른 주제)'],
-          ];
-        } else if (sub === '국어') {
-          list = [['문제 변형', '문제 변형 (원본 지문 그대로)'], ['동일 유형', '동일 유형 (새 지문·새 문제)']];
-        } else if (sub === '사회' || sub === '역사') {
-          list = [['숫자 변형', '자료 변형 (구조 유지)'], ['동일 유형', '동일 유형 (새 문제)']];
-        } else {
-          list = [['숫자 변형', '숫자 변형 (구조 유지)'], ['동일 유형', '동일 유형 (새 문제)']];
-        }
-        modeSelect.innerHTML = list.map(function (o) { return '<option value="' + o[0] + '">' + o[1] + '</option>'; }).join('');
-      }
-      subjectSelect.addEventListener('change', updateModeLabels);
-      updateModeLabels();
       const generateBtn = document.getElementById('generateBtn');
       const generateSpinner = document.getElementById('generateSpinner');
       const generateBtnText = document.getElementById('generateBtnText');
       const generateModelLabel = document.getElementById('generateModelLabel');
       const generateTripleBtn = document.getElementById('generateTripleBtn');
       const passageBtn = document.getElementById('passageBtn');
-      let solveKind = 'problem'; // 문제 해설기에서 지금 하는 일: 'problem'(문제 풀이) · 'passage'(지문 해설)
       const multiCountSelect = document.getElementById('multiCountSelect');
       const modeMenuBtn = document.getElementById('modeMenuBtn');
       const modeMenu = document.getElementById('modeMenu');
@@ -607,17 +575,75 @@
       const toastDot = document.getElementById('toastDot');
       const toastText = document.getElementById('toastText');
 
-      // 애플리케이션 상태
-      let uploadedImageData = null; // { mimeType, base64Data, name }
-      let previousQuestions = []; // 같은 이미지로 이미 출제한 문제들 (중복 방지용, 이미지가 바뀌면 초기화)
+      // 상태 변수
+      let uploadedImageData = null;
+      let previousQuestions = [];
       let problemsState = [];
       let globalSolutionsHidden = false;
       let isGenerating = false;
+      let stopFlag = false;
+      let activeController = null;
+      const activeControllers = new Set();
       let toastTimer = null;
+      let subjectBeforeSolve = '수학';
+      let appMode = 'variant'; // 'variant' | 'solve' | 'wrong'
+      let solveKind = 'problem';
+      let activeAction = 'one';
 
-      /**
-       * 비차단 토스트 알림 표시
-       */
+      // 모델 선택 저장/불러오기
+      try {
+        const savedModel = localStorage.getItem(MODEL_KEY);
+        if (savedModel && Array.from(modelSelect.options).some(function (o) { return o.value === savedModel; })) {
+          modelSelect.value = savedModel;
+        }
+      } catch (e) {}
+      modelSelect.addEventListener('change', function () {
+        try { localStorage.setItem(MODEL_KEY, modelSelect.value); } catch (e) {}
+      });
+
+      // 옵션 기억하기
+      try {
+        includeFigureCheck.checked = localStorage.getItem('includeFigureOn') === '1';
+        verifyCheck.checked = localStorage.getItem('verifyOn') === '1';
+        codeCheck.checked = localStorage.getItem('codeCheckOn') !== '0';
+        notifyCheck.checked = localStorage.getItem('notifyOn') !== '0';
+      } catch (e) {}
+      notifyCheck.addEventListener('change', function () {
+        try { localStorage.setItem('notifyOn', notifyCheck.checked ? '1' : '0'); } catch (e) {}
+        if (notifyCheck.checked) {
+          unlockAudio();
+          try { if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission(); } catch (e) {}
+        }
+      });
+      codeCheck.addEventListener('change', function () {
+        try { localStorage.setItem('codeCheckOn', codeCheck.checked ? '1' : '0'); } catch (e) {}
+      });
+      includeFigureCheck.addEventListener('change', function () {
+        try { localStorage.setItem('includeFigureOn', includeFigureCheck.checked ? '1' : '0'); } catch (e) {}
+      });
+      verifyCheck.addEventListener('change', function () {
+        try { localStorage.setItem('verifyOn', verifyCheck.checked ? '1' : '0'); } catch (e) {}
+      });
+
+      document.getElementById('stopBtn').addEventListener('click', function () {
+        stopFlag = true;
+        if (activeController) {
+          try { activeController.abort(); } catch (e) {}
+        }
+        activeControllers.forEach(function (c) { try { c.abort(); } catch (e) {} });
+        activeControllers.clear();
+        problemsState.forEach(function (pr) {
+          if (pr.codeCheck && (pr.codeCheck.status === 'pending' || pr.codeCheck.status === 'fixing')) {
+            pr.codeCheck = { status: 'stopped' };
+          }
+          if (pr.verify && pr.verify.status === 'pending') {
+            pr.verify = { status: 'unknown', answer: '', reason: '사용자가 중지함' };
+          }
+        });
+        renderProblemsView();
+        showToast('작업을 중지했어요.');
+      });
+
       function showToast(message, isError) {
         if (toastTimer) clearTimeout(toastTimer);
         toastText.textContent = message;
@@ -634,9 +660,6 @@
         }, 2500);
       }
 
-      /**
-       * XSS 방지를 위한 HTML 이스케이프
-       */
       function escapeHtml(text) {
         return String(text || '')
           .replace(/&/g, '&amp;')
@@ -646,14 +669,11 @@
           .replace(/'/g, '&#39;');
       }
 
-      /**
-       * 오류 박스 표시 및 숨김
-       */
       function showErrorBox(message, guidance) {
         errorMessageText.textContent = message;
         errorGuidanceText.textContent =
           guidance ||
-          'API 키(AIzaSy... 또는 AQ...), 할당량 한도, 이미지 형식, 또는 네트워크 연결을 확인한 뒤 다시 시도해 주세요.';
+          'API 키, 선택 모델, 할당량 한도 또는 네트워크 연결을 확인한 뒤 다시 시도해 주세요.';
         errorAlertBox.classList.remove('hidden');
       }
 
@@ -663,9 +683,6 @@
         errorGuidanceText.textContent = '';
       }
 
-      /**
-       * KaTeX 수식 자동 렌더링 ($...$ 및 $$...$$)
-       */
       function renderEquations(targetEl) {
         if (!targetEl) return;
         if (typeof window.renderMathInElement === 'function') {
@@ -676,21 +693,17 @@
                 { left: '$', right: '$', display: false },
               ],
               throwOnError: false,
+              output: 'html',
             });
           } catch (err) {
-            console.warn('KaTeX 수식 렌더링 오류:', err);
+            console.warn('KaTeX 렌더링 오류:', err);
           }
         }
       }
 
       // ============================================================
-      // 1. API 키 관리 (AIzaSy... 및 AQ... 지원 + localStorage)
+      // 1. API 키 관리
       // ============================================================
-      function isSupportedApiKey(key) {
-        const trimmed = (key || '').trim();
-        return trimmed.startsWith('AIzaSy') || trimmed.startsWith('AQ');
-      }
-
       function updateApiKeyBadge(key) {
         const trimmed = (key || '').trim();
         if (!trimmed) {
@@ -698,9 +711,8 @@
           apiKeyStatusBadge.className = 'text-xs font-semibold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700';
           return;
         }
-        if (isSupportedApiKey(trimmed)) {
-          const prefixLabel = trimmed.startsWith('AQ') ? 'AQ... 키' : 'AIzaSy... 키';
-          apiKeyStatusBadge.textContent = `${prefixLabel} 준비됨`;
+        if (trimmed.startsWith('AIzaSy')) {
+          apiKeyStatusBadge.textContent = 'AIzaSy... 준비됨';
           apiKeyStatusBadge.className = 'text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
         } else {
           apiKeyStatusBadge.textContent = '형식 확인 필요';
@@ -708,15 +720,51 @@
         }
       }
 
+      // 키별 기록 분리: 키 원문은 저장하지 않고, 키에서 만든 짧은 식별 코드만 저장 이름에 붙임
+      let storageTag = '';
+      function keyTagOf(key) {
+        if (!key) return '';
+        let h1 = 0x811c9dc5, h2 = 0x01000193;
+        for (let i = 0; i < key.length; i += 1) {
+          const c = key.charCodeAt(i);
+          h1 = Math.imul(h1 ^ c, 0x01000193) >>> 0;
+          h2 = Math.imul(h2 + c, 0x85ebca6b) >>> 0;
+        }
+        return h1.toString(16).padStart(8, '0') + h2.toString(16).padStart(8, '0').slice(0, 4);
+      }
+      function historyKey() { return 'variantHistory.v1' + (storageTag ? '.' + storageTag : ''); }
+      function notesKey() { return 'wrongNotes.v1' + (storageTag ? '.' + storageTag : ''); }
+      // 기존(키 없이 저장된) 기록은 처음 쓰는 키의 기록으로 한 번 옮김
+      function migrateLegacy(base) {
+        try {
+          const target = base + '.' + storageTag;
+          const legacy = localStorage.getItem(base);
+          if (legacy && localStorage.getItem(target) === null) {
+            localStorage.setItem(target, legacy);
+            localStorage.removeItem(base);
+          }
+        } catch (e) { /* 저장소 사용 불가 */ }
+      }
+      function setStorageTag(key) {
+        const next = keyTagOf(key);
+        if (next === storageTag) return;
+        storageTag = next;
+        if (storageTag) { migrateLegacy('variantHistory.v1'); migrateLegacy('wrongNotes.v1'); }
+        try {
+          currentRecordId = null;
+          renderHistory();
+          renderNotesInfo();
+        } catch (e) { /* 화면 준비 전이면 이후 첫 렌더에서 반영됨 */ }
+      }
+
       function loadSavedApiKey() {
         try {
-          const saved = localStorage.getItem(STORAGE_KEY) || '';
-          if (saved) {
-            apiKeyInput.value = saved;
-          }
+          const saved = sessionStorage.getItem(STORAGE_KEY) || '';
+          if (saved) apiKeyInput.value = saved;
+          setStorageTag(saved);
           updateApiKeyBadge(saved);
         } catch (err) {
-          console.warn('저장된 API 키 읽기 실패:', err);
+          updateApiKeyBadge('');
         }
       }
 
@@ -728,26 +776,20 @@
           return;
         }
         try {
-          localStorage.setItem(STORAGE_KEY, trimmed);
+          sessionStorage.setItem(STORAGE_KEY, trimmed);
+          setStorageTag(trimmed);
           updateApiKeyBadge(trimmed);
           hideErrorBox();
-          if (isSupportedApiKey(trimmed)) {
-            showToast('API 키가 저장되었습니다.');
-          } else {
-            showToast('키가 저장되었습니다. AIzaSy... 또는 AQ... 형식인지 확인해 주세요.');
-          }
+          showToast('API 키를 현재 탭에 저장했습니다.');
         } catch (err) {
-          showToast('브라우저 저장소(localStorage)에 접근할 수 없습니다.', true);
+          showToast('브라우저 저장소에 접근할 수 없습니다.', true);
         }
       });
 
       clearApiKeyBtn.addEventListener('click', function () {
         apiKeyInput.value = '';
-        try {
-          localStorage.removeItem(STORAGE_KEY);
-        } catch (err) {
-          console.warn('저장된 API 키 삭제 실패:', err);
-        }
+        try { sessionStorage.removeItem(STORAGE_KEY); } catch (err) {}
+        setStorageTag('');
         updateApiKeyBadge('');
         showToast('API 키를 초기화했습니다.');
       });
@@ -763,10 +805,57 @@
       });
 
       // ============================================================
-      // 2. 이미지 업로드 (<label> 연결, 드래그 앤 드롭, Ctrl+V 붙여넣기)
+      // 2. 이미지 업로드 + 자동 리사이즈 압축 (속도/인식 최적화)
       // ============================================================
+      function compressImageDataUrl(dataUrl, callback) {
+        const img = new Image();
+        img.onload = function () {
+          const MAX_SIDE = 1500;
+          let w = img.naturalWidth || img.width;
+          let h = img.naturalHeight || img.height;
+          if (w > MAX_SIDE || h > MAX_SIDE) {
+            if (w >= h) {
+              h = Math.round((h * MAX_SIDE) / w);
+              w = MAX_SIDE;
+            } else {
+              w = Math.round((w * MAX_SIDE) / h);
+              h = MAX_SIDE;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          const optimizedUrl = canvas.toDataURL('image/jpeg', 0.86);
+          const commaIndex = optimizedUrl.indexOf(',');
+          callback({
+            previewUrl: optimizedUrl,
+            mimeType: 'image/jpeg',
+            base64Data: commaIndex >= 0 ? optimizedUrl.slice(commaIndex + 1) : '',
+          });
+        };
+        img.onerror = function () {
+          // 디코딩 실패 시 임의로 PNG라고 표시하지 않습니다. 실제 data URL MIME을 유지합니다.
+          const match = /^data:(image\/[a-zA-Z0-9.+-]+);base64,([\s\S]*)$/.exec(dataUrl);
+          if (!match) {
+            callback({ previewUrl: '', mimeType: '', base64Data: '' });
+            return;
+          }
+          callback({ previewUrl: dataUrl, mimeType: match[1].toLowerCase(), base64Data: match[2] });
+        };
+        img.src = dataUrl;
+      }
+
       function handleImageFile(file) {
         if (!file) return;
+        const MAX_UPLOAD_BYTES = 20 * 1024 * 1024;
+        if (file.size > MAX_UPLOAD_BYTES) {
+          showToast('이미지는 20MB 이하 파일을 사용해 주세요.', true);
+          return;
+        }
         if (!file.type || !file.type.startsWith('image/')) {
           showToast('이미지 파일(PNG, JPG, WEBP 등)만 선택해 주세요.', true);
           return;
@@ -777,33 +866,30 @@
           const resultUrl = event.target && event.target.result;
           if (typeof resultUrl !== 'string') return;
 
-          const commaIndex = resultUrl.indexOf(',');
-          const base64Data = commaIndex >= 0 ? resultUrl.slice(commaIndex + 1) : '';
-          if (!base64Data) {
-            showToast('이미지를 읽는 중 오류가 발생했습니다.', true);
-            return;
-          }
+          compressImageDataUrl(resultUrl, function (opt) {
+            if (!opt.base64Data || !opt.mimeType) {
+              showToast('이 이미지 형식은 브라우저에서 읽을 수 없습니다. PNG 또는 JPG로 변환해 주세요.', true);
+              return;
+            }
+            previousQuestions = [];
+            uploadedImageData = {
+              mimeType: opt.mimeType,
+              base64Data: opt.base64Data,
+              name: file.name || '붙여넣은_문제_이미지.jpg',
+            };
 
-          previousQuestions = [];
-          uploadedImageData = {
-            mimeType: file.type || 'image/png',
-            base64Data: base64Data,
-            name: file.name || '붙여넣은_문제_이미지.png',
-          };
-
-          previewImg.src = resultUrl;
-          previewFileLabel.textContent = uploadedImageData.name;
-          imageStatusHint.textContent = '이미지 준비됨';
-          uploadDropZone.classList.add('hidden');
-          imagePreviewPanel.classList.remove('hidden');
-          hideErrorBox();
-          showToast('문제 이미지가 추가되었습니다.');
+            previewImg.src = opt.previewUrl;
+            previewFileLabel.textContent = uploadedImageData.name;
+            imageStatusHint.textContent = '이미지 준비됨 (최적화 완료)';
+            uploadDropZone.classList.add('hidden');
+            imagePreviewPanel.classList.remove('hidden');
+            hideErrorBox();
+            showToast('문제 이미지가 추가되었습니다.');
+          });
         };
-
         reader.onerror = function () {
           showToast('이미지 파일을 불러오지 못했습니다.', true);
         };
-
         reader.readAsDataURL(file);
       }
 
@@ -813,15 +899,13 @@
         imageFileInput.value = '';
         previewImg.src = '';
         previewFileLabel.textContent = '';
-        imageStatusHint.textContent = '파일 선택 · 드래그 · Ctrl+V 지원';
+        imageStatusHint.textContent = '파일 선택 · 드래그 · Ctrl+V (자동 최적화 적용)';
         imagePreviewPanel.classList.add('hidden');
         uploadDropZone.classList.remove('hidden');
       }
 
       imageFileInput.addEventListener('change', function (e) {
-        if (e.target.files && e.target.files[0]) {
-          handleImageFile(e.target.files[0]);
-        }
+        if (e.target.files && e.target.files[0]) handleImageFile(e.target.files[0]);
       });
 
       removeImageBtn.addEventListener('click', function () {
@@ -867,230 +951,132 @@
       });
 
       // ============================================================
-      // 3. Gemini 3.8 Flash 호출 및 JSON 응답 파싱
+      // 3. 과목별 옵션 UI
       // ============================================================
+      const TYPE_OPTIONS = {
+        '영어': [
+          ['원본과 같은 유형', '원본과 같은 유형 (빈칸·밑줄 위치만 다르게)'],
+          ['어법 (밑줄 친 부분 중 어법상 틀린 것)', '어법 (밑줄 중 틀린 것)'],
+          ['어휘 (밑줄 친 낱말 중 문맥상 부적절한 것)', '어휘 (문맥상 부적절한 낱말)'],
+          ['빈칸 추론', '빈칸 추론'],
+          ['순서 배열', '순서 배열'],
+          ['문장 삽입', '문장 삽입'],
+          ['무관한 문장 찾기', '무관한 문장 찾기'],
+          ['요약문 완성', '요약문 완성'],
+          ['주제·제목·요지', '주제·제목·요지'],
+          ['서술형 (어법 고치기·영작)', '서술형 (어법 고치기·영작)'],
+        ],
+        '국어': [
+          ['원본과 같은 유형', '원본과 같은 유형 (묻는 내용·선지만 다르게)'],
+          ['내용 일치·불일치', '내용 일치·불일치'],
+          ['추론', '추론 (지문에서 알 수 있는 것)'],
+          ['<보기> 적용 (감상)', '<보기> 적용 (감상)'],
+          ['표현상 특징', '표현상 특징'],
+          ['어휘·어구의 의미', '어휘·어구의 의미'],
+          ['인물·화자 이해', '인물·화자 이해'],
+          ['문법 (음운·형태·문장)', '문법 (음운·형태·문장)'],
+          ['서술형', '서술형'],
+        ],
+      };
+
+      function updateModeLabels() {
+        const sub = subjectSelect.value;
+        const typeList = TYPE_OPTIONS[sub];
+        englishTypeWrap.classList.toggle('hidden', !typeList || appMode !== 'variant');
+        if (typeList) {
+          englishTypeWrap.querySelector('label').textContent = sub + ' 문제 유형';
+          englishTypeSelect.innerHTML = typeList.map(function (o) {
+            return '<option value="' + o[0] + '">' + o[1] + '</option>';
+          }).join('');
+        }
+        let list;
+        if (sub === '영어') {
+          list = [
+            ['지문 변형', '지문 변형 (단어·문장구조 바꾸기)'],
+            ['원본 지문', '원본 지문 그대로 (문제 유형만 바꾸기)'],
+            ['새 지문', '새 지문 (다른 주제)'],
+          ];
+        } else if (sub === '국어') {
+          list = [
+            ['문제 변형', '문제 변형 (원본 지문 그대로)'],
+            ['동일 유형', '동일 유형 (새 지문·새 문제)'],
+          ];
+        } else if (sub === '사회' || sub === '역사') {
+          list = [
+            ['숫자 변형', '자료 변형 (구조 유지)'],
+            ['동일 유형', '동일 유형 (새 문제)'],
+          ];
+        } else {
+          list = [
+            ['숫자 변형', '숫자 변형 (구조 유지)'],
+            ['동일 유형', '동일 유형 (새 문제)'],
+          ];
+        }
+        modeSelect.innerHTML = list.map(function (o) {
+          return '<option value="' + o[0] + '">' + o[1] + '</option>';
+        }).join('');
+      }
+      subjectSelect.addEventListener('change', updateModeLabels);
+      updateModeLabels();
+
       function setLoadingState(loading) {
         isGenerating = loading;
+        if (loading) stopFlag = false;
+        document.getElementById('stopBtn').classList.toggle('hidden', !loading);
         generateBtn.disabled = loading;
         const passageRun = appMode === 'solve' && solveKind === 'passage';
         generateSpinner.classList.toggle('hidden', !loading || passageRun);
         passageBtn.disabled = loading;
-        passageBtn.textContent = loading && passageRun ? 'AI가 지문을 읽고 있어요...' : '지문 해설 보기';
+        passageBtn.textContent = loading && passageRun ? '지문을 읽고 있어요...' : '지문 해설 보기';
         generateBtnText.textContent = loading && !passageRun
-          ? ({ solve: 'AI가 문제를 풀고 있어요...', wrong: 'AI가 오답 문제를 만들고 있어요...' }[appMode] || 'AI가 원본 문제를 분석해 변형 중...')
+          ? ({ solve: 'AI가 문제를 풀고 있어요...', wrong: 'AI가 오답 문제를 만들고 있어요...' }[appMode] || 'AI가 변형 문제를 만들고 있어요...')
           : ({ solve: '문제 풀이 보기', wrong: '오답 문제 만들기' }[appMode] || '변형 문제 생성하기');
         generateTripleBtn.disabled = loading;
         addMoreBtn.disabled = loading;
         multiCountSelect.disabled = loading;
-        generateTripleBtn.textContent = multiCountSelect.value + (loading && activeAction === 'triple' ? '문제 동시에 만드는 중...' : '문제 동시에 만들기');
+        if (!loading) {
+          generateTripleBtn.textContent = multiCountSelect.value + '문제 한 번에 만들기';
+        }
         addMoreBtn.textContent = loading && activeAction === 'more' ? '한 문제 더 만드는 중...' : '한 문제 더 만들기';
+
         if (loading) {
-          showModelLabel(MODEL_CANDIDATES[0]);
+          generateModelLabel.textContent = modelSelect.options[modelSelect.selectedIndex].text.split(' (')[0];
+          generateModelLabel.classList.remove('hidden');
         } else {
           generateModelLabel.classList.add('hidden');
         }
       }
 
-      // 'gemini-3.8-flash' → 'Gemini 3.8 Flash', 'gemini-3.5-flash-lite' → 'Gemini 3.5 Flash-Lite'
-      function prettyModelName(id) {
-        const parts = String(id).replace(/^gemini-/, '').split('-');
-        const rest = parts.slice(1).map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join('-');
-        return 'Gemini ' + parts[0] + (rest ? ' ' + rest : '');
-      }
-
-      function showModelLabel(id) {
-        generateModelLabel.textContent = prettyModelName(id);
-        generateModelLabel.classList.remove('hidden');
-      }
-
-      // 본문 표시: 글자는 안전하게 처리하고, __단어__ 는 밑줄로 보여줌
-      function fmtQuestion(text) {
-        return escapeHtml(text).replace(/__([^_\n]+?)__/g, '<u class="underline decoration-2 underline-offset-4">$1</u>');
-      }
-
-      const HUMANITIES = ['영어', '사회', '역사'];
-
-      // 오답 문제: 풀이 기록을 바탕으로 같은 약점을 겨냥한 새 문제
-      function wrongLine(count) {
-        const rec = currentWrongNotes.map(function (n, i) {
-          return '[기록 ' + (i + 1) + '] 문제: ' + n.problemText.slice(0, 400).replace(/\n/g, ' ') +
-            ' / 정답: ' + n.answer + ' / 단원: ' + (n.unit || '') + ' / 핵심 개념: ' + n.concepts.join(', ') + (n.tips.length ? ' / 주의점: ' + n.tips.join(' ') : '');
-        }).join('\n');
-        return `사용자가 해설을 본 아래 문제 기록을 바탕으로, 같은 약점을 겨냥한 새 오답 대비 문제 ${count}개를 출제하세요. 단원은 반드시 '${currentUnit}' 관련 문제만 출제하고, 관련 없는 다른 단원(예: 함수를 요청했는데 방정식)의 문제는 절대 내지 마세요. 기록의 문제를 그대로 베끼지 말고 수치·상황을 바꾸거나 같은 개념의 새 문제로 만드세요. 이미지는 첨부되지 않았으니 아래 기록만 참고하고, recognized는 항상 true로 두세요.\n` + rec;
-      }
-
-      function modeLine(subject, count) {
-        if (appMode === 'wrong') return wrongLine(count);
-        const intro = '첨부된 원본 문제 이미지를 정확히 분석하여, ';
-        const same = currentMode === '동일 유형';
-        if (subject === '영어') {
-          const typeText = currentEnglishType === '원본과 같은 유형'
-            ? '원본과 같은 문제 유형으로, 빈칸·밑줄·삽입 위치·선지를 원본과 다르게 잡아'
-            : `${currentEnglishType} 유형으로`;
-          if (currentMode === '새 지문') {
-            return intro + `원본과 비슷한 길이와 난이도의 다른 주제 새 영어 지문을 쓰고, ${typeText} 문제 ${count}개를 출제하세요.`;
-          }
-          if (currentMode === '원본 지문') {
-            return intro + `원본 이미지의 영어 지문을 한 글자도 바꾸지 말고 정확히 옮겨 쓴 뒤(원본에 빈칸이 있으면 알맞은 어구로 복원해 지문을 완성), ${typeText} 문제 ${count}개를 출제하세요. 지문의 문장과 단어는 원본 그대로 두고 문제에 필요한 밑줄·빈칸·번호 표시만 추가하세요.`;
-          }
-          return intro + `원본 영어 지문을 정확히 읽은 뒤, 같은 주제·내용 전개·글의 흐름·길이·난이도를 유지하면서 내신 시험식으로 지문 자체를 변형한 새 지문을 만드세요. 변형 방법: 어휘를 동의어나 유사 표현으로 바꾸고(핵심 개념어는 유지), 문장 구조를 바꾸고(능동↔수동, 절↔구, 문장 결합·분리, 접속사·관계사·분사구문 활용, 어순 변경 등), 예시나 세부 표현은 살짝 바꾸되 글의 요지와 논리는 그대로 두세요. 그렇게 만든 새 지문으로 ${typeText} 문제 ${count}개를 출제하세요.`;
-        }
-        if (subject === '국어') {
-          const typeText = currentEnglishType === '원본과 같은 유형'
-            ? '원본과 같은 문제 유형으로 묻는 내용과 선지의 구성을 원본과 다르게 잡아'
-            : `${currentEnglishType} 유형으로`;
-          if (currentMode === '동일 유형') {
-            return intro + `원본과 같은 갈래·길이·난이도의 새 지문을 직접 창작하고(실존하는 작품이나 글을 인용하거나 지어내서 작가를 붙이지 마세요), ${typeText} 문제 ${count}개를 출제하세요. 원본에 지문이 없는 문법 문제는 같은 문법 개념을 묻는 새 예문으로 출제하세요.`;
-          }
-          return intro + `원본 이미지의 지문(제시문·작품·<보기>)을 한 글자도 바꾸지 말고 정확히 옮겨 쓴 뒤, 그 지문을 바탕으로 ${typeText} 새 문제 ${count}개를 출제하세요. 원본 문제의 선지와 정답 위치를 그대로 쓰지 말고 새로 구성하세요. 원본에 지문이 없는 문법 문제는 같은 문법 개념을 묻는 새 예문으로 출제하세요.`;
-        }
-        if (HUMANITIES.indexOf(subject) !== -1) {
-          return intro + (same
-            ? `같은 단원·핵심 개념을 다루되 다른 사례나 다른 시대·지역의 새 자료로 만든 동일 유형의 새 문제 ${count}개를 출제하세요.`
-            : `같은 단원·핵심 개념과 같은 문제 형식(자료 제시 후 선지 판단 등)을 유지하되 자료의 구체적 내용과 선지의 조합을 바꾼 변형 문제 ${count}개를 출제하세요.`);
-        }
-        return intro + (same
-          ? `같은 단원·핵심 개념·풀이 접근을 쓰는 동일 유형의 새로운 문제 ${count}개를 출제하세요. 원본의 상황, 소재, 주어진 조건의 구성을 바꾸되, 원본에서 숫자만 바꾼 문제가 되어서는 안 됩니다.`
-          : `원본과 같은 문제 구조·풀이 방법·상황을 그대로 유지하고 수치와 조건값만 바꾼 숫자 변형 문제 ${count}개를 출제하세요.`);
-      }
-
-      function subjectGuide(subject) {
-        if (subject === '영어') {
-          return [
-            `영어 문제의 지문과 선지는 영어로, 해설과 정답 설명은 한국어로 쓰세요. 지문 전체를 question 필드에 포함하세요. 한국 고등학교 내신 시험지처럼 발문(예: 다음 글의 밑줄 친 부분 중, 어법상 틀린 것은?)은 한국어로 쓰고, 밑줄은 __단어__ 형식으로, 빈칸은 _____ 로 표시하며, 선지 ①~⑤는 각각 새 줄에 쓰세요. 유형별 형식: 어법은 밑줄 5곳에 ①~⑤를 붙이고 틀린 것 하나만 고르게, 어휘는 밑줄 낱말 5개 중 문맥상 부적절한 것 하나를 고르게, 순서 배열은 주어진 글 뒤 (A)(B)(C)를 섞어 제시하고 ①~⑤에 순서 조합을, 문장 삽입은 주어진 문장과 본문에 ( ① )~( ⑤ ) 위치 표시를, 무관한 문장은 문장마다 ①~⑤ 번호를, 요약문 완성은 (A)(B) 빈칸 요약문과 단어 쌍 선지를 쓰고, 서술형은 선지 없이 정답을 answer에 쓰세요.`,
-            `정답이 하나로 명확히 정해지게 하고, 풀이에는 정답의 근거와 주요 오답 선지가 틀린 이유를 쓰세요. 이 과목에서는 수식이 필요 없으니 달러 기호를 쓰지 말고 금액은 5 dollars처럼 쓰며, 그림이 필요 없으면 figureSvg는 빈 문자열, graph와 diagram은 null로 두세요.`,
-          ];
-        }
-        if (subject === '사회') {
-          return [`사회 문제는 한국 중·고등 교육과정의 개념과 사실에 맞게 쓰고, 표나 글 같은 자료가 필요하면 본문에 글로 제시하세요. 사실이 확실하지 않은 수치·제도·사례는 쓰지 말고 정답이 하나만 되도록 선지를 만드세요. 이 과목에서는 달러 기호를 쓰지 말고 금액은 5 dollars처럼 쓰세요. 원본 문제에 나온 개념과 용어의 범위 안에서만 출제하고, 원본에 없는 새로운 전문 용어·이론·인물을 도입하지 마세요. 한국 교과서 수준을 넘지 마세요.`];
-        }
-        if (subject === '역사') {
-          return [`역사 문제는 연도·인물·사건 같은 사실관계를 정확하게 쓰고 확실하지 않은 사실은 쓰지 마세요. 사료가 필요하면 실제와 어긋나지 않는 내용으로 새로 쓴 글로 제시하고, 정답이 하나만 되도록 선지를 만드세요. 그림이 필요 없으면 figureSvg는 빈 문자열, graph와 diagram은 null로 두세요. 원본 문제에 나온 개념과 용어의 범위 안에서만 출제하고, 원본에 없는 새로운 전문 용어·사건·인물을 도입하지 마세요. 한국 교과서 수준을 넘지 마세요.`];
-        }
-        if (subject === '과학') {
-          return [`사진을 보고 물리·화학·생명과학·지구과학 중 어느 분야인지 판단해서 그 분야에 맞게 출제하세요. 분야에 맞는 단위·기호·표기를 정확히 쓰세요.`];
-        }
-        if (subject === '국어') {
-          return [`국어 문제는 한국 고등학교 내신 시험지 형식으로 발문, 지문, <보기>, 선지 ①~⑤를 모두 question 필드에 쓰고 선지는 각각 새 줄에 쓰세요. 밑줄은 __어구__ 형식으로 쓰고 ㉠~㉤ 같은 기호는 그대로 쓰세요. 풀이에는 정답의 근거가 되는 지문 부분을 짚고 오답 선지가 틀린 이유를 쓰며, 정답이 하나로 명확히 정해지게 하세요. 문학 작품의 작가와 제목을 바꾸거나 지어내지 마세요. 원본 문제에 나온 개념과 용어의 범위 안에서만 출제하세요. 이 과목에서는 달러 기호를 쓰지 말고, 그림이 필요 없으면 figureSvg는 빈 문자열, graph와 diagram은 null로 두세요.`];
-        }
-        return [];
-      }
-
-      function buildPrompt(subject, difficulty, count, angle, noFigure) {
-        return [
-          `당신은 한국 중·고등 및 수능/내신 대비 ${subject} 전문 출제자이자 해설가입니다.`,
-          modeLine(subject, count),
-          ...subjectGuide(subject),
-          ...(subject === '영어' && currentMode === '지문 변형' ? ['풀이(solutionSteps)의 마지막 단계에 원본 지문에서 바꾼 부분(어휘, 문장 구조)을 3가지 이상, 원문 → 변형 형식으로 한국어 설명과 함께 적으세요.'] : []),
-          ...(currentScope ? [`사용자가 지정한 출제 범위: ${currentScope}. 이 범위를 벗어난 개념과 용어는 쓰지 마세요.`] : []),
-          `난이도는 "${difficulty}" 수준에 맞추어 구성하세요.`,
-          `이번 요청의 변형 번호는 ${Math.random().toString(36).slice(2, 8)} 입니다. 같은 원본 이미지라도 요청할 때마다 매번 서로 다른 문제를 만드세요.`,
-          ...(angle ? [`이 문제의 변형 방향: ${angle}. 같은 원본에서 다른 방향으로 동시에 만드는 다른 문제들과 겹치지 않게 하세요.`] : []),
-          ...(previousQuestions.length
-            ? [
-                `아래는 같은 원본으로 이미 출제한 문제입니다. 이 문제들과 겹치지 않는 새 문제를 출제하세요. 수치와 조건이 같으면 안 됩니다.`,
-                ...previousQuestions.map(function (q, i) { return `[이미 출제 ${i + 1}] ${q}`; }),
-              ]
-            : []),
-          `모든 수학/과학 수식과 기호는 KaTeX로 렌더링될 수 있도록 인라인 수식은 $...$, 블록 수식은 $$...$$ 형태로 작성하세요.`,
-          `JSON 문자열 안에서 LaTeX 백슬래시는 반드시 두 번 써서(\\\\frac, \\\\sqrt 처럼) 올바른 JSON이 되게 하세요.`,
-          `줄바꿈은 JSON의 \\n 을 한 번만 쓰고 \\\\n 처럼 이중으로 쓰지 마세요. 객관식 선지는 ①~⑤를 각각 새 줄에 적으세요.`,
-          `원본 문제에 풀이에 필요한 그림·그래프·회로도·실험 장치·도형이 있다면, 변형 문제의 수치와 정확히 일치하는 새 그림을 SVG로 그려 figureSvg에 넣으세요. 문제 본문에서 '그림과 같이'처럼 그림을 언급해도 좋습니다. 그림이 필요 없는 문제는 figureSvg를 빈 문자열로 두세요.`,
-          `JSON 문자열 안에는 큰따옴표 문자를 넣지 말고, 강조나 인용은 작은따옴표를 쓰세요. 그래야 JSON이 깨지지 않습니다.`,
-          `SVG 규칙: <svg viewBox='0 0 480 360' xmlns='http://www.w3.org/2000/svg'> 로 시작해 </svg> 로 끝내고, 속성값은 반드시 작은따옴표(')만 쓰세요(JSON이 깨지지 않게). 흰색 배경 사각형을 먼저 그리고, 선은 stroke='#111', 글자는 font-size 14~16, font-family='sans-serif'로 하세요. script, 외부 이미지, foreignObject, href는 쓰지 말고 3000자 이내로 단순하게 그리세요.`,
-          `SVG 코드는 반드시 figureSvg 필드에만 넣고, question·solutionSteps·answer에는 절대 넣지 마세요. 본문에 그림 위치를 표시하는 글자(예: ![그림])도 쓰지 마세요.`,
-          `그래프는 축 이름·눈금 값·점의 좌표·곡선 모양을 문제의 수치와 정확히 맞추고 글자가 선과 겹치지 않게 하세요. 그림 속 기호는 수식 대신 일반 글자(x, t, N, S 등)로 쓰세요.`,
-          `배치 규칙: 장치 그림과 그래프를 함께 그릴 때는 위아래 서로 다른 영역에 나눠 그리고 영역 사이를 30 이상 띄우세요. 글자끼리, 글자와 도형이 절대 겹치지 않게 하고, 라벨은 도형 바깥 가장자리에서 10 이상 떨어뜨려 쓰세요. 가운데 정렬 글자는 text-anchor='middle'를 쓰세요. p-n 다이오드는 상자를 세로선으로 반으로 나눠 왼쪽 칸에 p, 오른쪽 칸에 n을 각각 쓰고, LED 글자는 상자 위쪽 바깥에 쓰세요. viewBox는 모든 내용이 들어갈 만큼 충분히 크게 잡으세요.`,
-          `그래프(좌표평면의 선·곡선)는 figureSvg에 그리지 말고 graph 필드에 수치 데이터로만 적으세요. 그래프가 없으면 graph는 null로 두세요. series의 points는 [x, y] 쌍이며, 곡선 구간은 점을 10개 이상 촘촘히 찍고 직선 구간은 양 끝점만 쓰되 꺾이는 점은 정확히 지나게 하세요. xTicks·yTicks에는 축에 표시할 눈금 값을, guides에는 점선으로 축까지 이을 [x, y] 점들을 쓰세요. 모든 값은 문제 본문의 수치와 일치해야 합니다. 원본 그래프가 곡선이면 곡선으로, 직선이면 직선으로 같은 모양과 같은 구간 구조(예: 증가→일정→감소)를 유지하고, 직선 구간에는 중간 점을 추가하지 마세요. 꺾이는 점의 개수도 원본과 같게 하세요.`,
-          `장치(자석·코일·LED·전지·저항·전구·스위치 등)는 figureSvg에 직접 그리지 말고 diagram 필드에 부품 목록(parts)과 도선 연결(wires)로 적으세요. 부품 type은 led(왼쪽 p, 오른쪽 n), battery, resistor, bulb, switch, coil, magnet, arrow, dim, text 입니다. 부품에는 id, x, y(중심 좌표), label을 쓰고, coil은 w(길이), magnet은 poles(예: ['S','N']), arrow는 x1,y1,x2,y2,label, dim(두 부품 사이 거리 표시)은 from과 to(단자 이름, 예: mag1.right, coil1.left)와 label, text는 x,y,text를 씁니다. 도선은 wires에 {from: '부품id.단자', to: '부품id.단자'}로 적으세요. 단자 이름은 led·battery·resistor·bulb·switch·magnet은 left/right, coil은 a(왼쪽 위)/b(오른쪽 위)/left/right 입니다. 연결 관계를 정확히 지키고 부품끼리 최소 40 이상 띄우세요. 좌표 범위는 0~520, 0~360 입니다. 장치가 없으면 diagram은 null로 두세요. 그래프와 장치가 아닌 그림(힘 화살표, 도형 등)만 figureSvg에 SVG로 그리세요.`,
-          `정삼각형·정사각형·정오각형·정육각형 같은 정다각형 그림(변 위를 움직이는 점, 색칠한 삼각형 포함)은 figureSvg에 직접 그리지 말고 polygon 필드에 데이터로만 적고 figureSvg는 빈 문자열로 두세요. labels는 꼭짓점 이름을 이웃한 순서대로, 첫 이름이 맨 위에 오며 clockwise가 true면 시계 방향입니다. rotate는 회전 각도(도)이고, point는 이웃한 두 꼭짓점 from, to 사이의 점(t는 0~1 위치), shade는 색칠할 다각형의 점 이름, sideLabel은 한 변의 길이 표시입니다. 정다각형이 아닌 그림에는 polygon을 null로 두세요.`,
-          `출제하기 전에 직접 끝까지 풀어 확인하세요. 도형이나 수치를 바꾸면 그에 맞게 모든 값을 다시 계산하고, 답이 깔끔하게 나오지 않으면 수치를 다시 정하세요. 풀이에는 '등이 도출된다'처럼 얼버무리지 말고 실제 계산 과정을 모두 쓰세요.`,
-          ...(noFigure ? ['이번에는 그림을 그리지 마세요. figureSvg는 반드시 빈 문자열로 두고, 그림에 있던 정보는 문제 본문에 글로 풀어서 설명하세요.'] : []),
-          ...(appMode === 'wrong' ? [] : [`원본 이미지에서 풀 수 있는 문제나 지문을 찾을 수 없으면(빈 종이, 풍경, 사람 사진, 너무 흐려서 읽을 수 없는 경우 등) 문제를 절대 지어내지 말고 recognized를 false로, problems를 빈 배열로 응답하세요.`]),
-          `반드시 아래 JSON 스키마로만 응답하세요. 마크다운 코드블록(\`\`\`)이나 부가 설명을 붙이지 마세요.`,
-          `{`,
-          `  "recognized": true 또는 false (원본 이미지에서 풀 수 있는 문제를 찾았으면 true, 못 찾았으면 false),`,
-          `  "sourceSummary": "원본 이미지에서 파악한 단원 및 핵심 개념 요약 (한국어 1~2문장, 수식은 $...$ 로 감싸기)",`,
-          `  "problems": [`,
-          `    {`,
-          `      "topic": "세부 단원 또는 유형명",`,
-          `      "question": "변형 문제 본문 ($...$ 또는 $$...$$ 수식 포함, SVG 코드는 넣지 말 것)",`,
-          `      "figureSvg": "그래프·장치 외의 그림이 필요하면 SVG 코드, 필요 없으면 빈 문자열",`,
-          `      "graph": {"xLabel": "가로축 이름", "yLabel": "세로축 이름", "xTicks": [0, 2, 3, 4], "yTicks": [0, 8], "guides": [[2, 8]], "series": [{"points": [[0, 0], [2, 8], [4, 0]], "label": ""}]} 또는 그래프가 없으면 null,`,
-          `      "diagram": {"parts": [{"id": "led1", "type": "led", "x": 300, "y": 60, "label": "LED"}, {"id": "coil1", "type": "coil", "x": 330, "y": 170, "w": 170}], "wires": [{"from": "led1.left", "to": "coil1.a"}]} 또는 장치가 없으면 null,`,
-          `      "polygon": {"labels": ["A", "B", "C", "D", "E", "F"], "clockwise": true, "rotate": 0, "point": {"label": "P", "from": "A", "to": "B", "t": 0.6}, "shade": ["P", "F", "A"], "sideLabel": "1", "arrow": true} 또는 정다각형 그림이 없으면 null,`,
-          `      "solutionSteps": ["풀이 단계 1", "풀이 단계 2"],`,
-          `      "answer": "최종 정답 ($...$ 수식 포함)"`,
-          `    }`,
-          `  ]`,
-          `}`
-        ].join('\n');
-      }
-
-      // 모델이 \frac 처럼 백슬래시를 한 번만 써도 JSON이 깨지지 않게 복구
-      const AMBIGUOUS_LATEX = new Set(['nabla','neq','ne','nu','not','notin','ni','to','theta','tan','times','text','textbf','tfrac','triangle','therefore','tau','top','beta','bar','begin','binom','because','bullet','frac','forall','flat','rho','right','rightarrow','rangle','rceil','rfloor','rm','bf','bigl','bigr','big','bmod','bot']);
-      function fixLatexEscapes(text) {
-        return text.replace(/\\\\|\\u[0-9a-fA-F]{4}|\\([a-zA-Z]+)|\\(?=[^"\\\/bfnrtu])/g, function (m, word) {
-          if (m.length === 1) return '\\\\';
-          if (!word) return m;
-          if ('bfnrt'.indexOf(word.charAt(0)) === -1) return '\\' + m;
-          return AMBIGUOUS_LATEX.has(word) ? '\\' + m : m;
+      // ============================================================
+      // 4. 그래프 & 정다각형 도형 렌더러
+      // ============================================================
+      function xe(t) {
+        return String(t == null ? '' : t).replace(/[&<>]/g, function (c) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c];
         });
       }
-
-      // 정답이 $ 없이 \frac{..} 처럼 오면 수식으로 감쌈 (한글이 섞인 문장은 그대로 둠)
-      function wrapBareLatex(t) {
-        return /\\[a-zA-Z]+/.test(t) && !/\$|\\\(|\\\[|[가-힣]/.test(t) ? '$' + t + '$' : t;
+      function isNum(v) { return typeof v === 'number' && isFinite(v); }
+      function fmt(n) { return Math.round(n * 10) / 10; }
+      function txt(x, y, s, anchor, size) {
+        return "<text x='" + fmt(x) + "' y='" + fmt(y) + "' font-size='" + (size || 14) + "' font-family='sans-serif' text-anchor='" + (anchor || 'middle') + "' fill='#111'>" + xe(s) + '</text>';
       }
-
-      function fixNewlines(text) {
-        return String(text || '').replace(/\\n(?![a-zA-Z])/g, '\n');
+      function lnSvg(x1, y1, x2, y2, w, extra) {
+        return "<line x1='" + fmt(x1) + "' y1='" + fmt(y1) + "' x2='" + fmt(x2) + "' y2='" + fmt(y2) + "' stroke='#111' stroke-width='" + (w || 2) + "' " + (extra || '') + '/>';
       }
+      const ARROW_DEF = "<defs><marker id='ah' viewBox='0 0 10 10' refX='9' refY='5' markerUnits='userSpaceOnUse' markerWidth='9' markerHeight='9' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#111'/></marker></defs>";
 
-      // AI가 보낸 SVG를 안전한 것만 통과시킴 (이미지로만 표시하므로 스크립트는 실행되지 않음)
-      // 반환: { svg: 통과한 코드 또는 '', reason: 버려진 이유 또는 '' }
-      function checkFigureSvg(raw) {
-        let svg = fixNewlines(raw).trim();
-        if (!svg) return { svg: '', reason: '' };
-        svg = svg.replace(/^```(?:svg|xml)?/i, '').replace(/```$/, '').trim();
-        svg = svg.replace(/^<\?xml[\s\S]*?\?>/, '').trim();
-        svg = svg.replace(/<!--[\s\S]*?-->/g, '');
-        svg = svg.replace(/&(?!(?:amp|lt|gt|quot|apos|#\d+|#x[0-9a-fA-F]+);)/g, '&amp;');
-        if (!/^<svg[\s>]/i.test(svg) || !/<\/svg>\s*$/i.test(svg)) {
-          return { svg: '', reason: '그림 코드가 중간에 끊겼거나 형식이 달라요' };
-        }
-        if (svg.length > 20000) return { svg: '', reason: '그림 코드가 너무 길어요' };
-        if (/<script|<foreignObject|<iframe|<image|\son[a-z]+\s*=|javascript:|href\s*=/i.test(svg)) {
-          return { svg: '', reason: '허용되지 않는 요소가 들어 있어요' };
-        }
-        if (!/xmlns\s*=/.test(svg)) {
-          svg = svg.replace(/^<svg/i, "<svg xmlns='http://www.w3.org/2000/svg'");
-        }
-        try {
-          const doc = new DOMParser().parseFromString(svg, 'image/svg+xml');
-          if (doc.getElementsByTagName('parsererror').length) {
-            return { svg: '', reason: '그림 코드에 문법 오류가 있어요' };
-          }
-        } catch (e) {
-          return { svg: '', reason: '그림 코드를 읽지 못했어요' };
-        }
-        return { svg: autoFitSvg(svg), reason: '' };
-      }
-      // 그림 내용의 실제 크기를 재서 viewBox를 맞춤 (그림이 잘리는 것을 방지)
       function autoFitSvg(svg) {
         let holder = null;
         try {
-          const wrapped = svg
-            .replace(/<style[\s\S]*?<\/style>/gi, '')
-            .replace(/^(<svg[^>]*>)([\s\S]*)(<\/svg>)\s*$/i, "$1<g id='__fit'>$2</g>$3");
+          const wrapped = svg.replace(/^(<svg[^>]*>)([\s\S]*)(<\/svg>)\s*$/i, "$1<g id='__fit'>$2</g>$3");
           holder = document.createElement('div');
-          holder.style.cssText = 'position:absolute;left:-9999px;top:0;width:900px;height:900px;visibility:hidden;pointer-events:none';
+          holder.style.cssText = 'position:absolute;left:-9999px;top:0;width:800px;height:800px;visibility:hidden;pointer-events:none';
           holder.innerHTML = wrapped;
           document.body.appendChild(holder);
           const g = holder.querySelector('#__fit');
           const bb = g && g.getBBox ? g.getBBox() : null;
           if (!bb || !isFinite(bb.width) || !isFinite(bb.height) || bb.width < 10 || bb.height < 10) return svg;
-          const pad = 14;
+          const pad = 16;
           const vb = [bb.x - pad, bb.y - pad, bb.width + pad * 2, bb.height + pad * 2]
             .map(function (n) { return Math.round(n); })
             .join(' ');
@@ -1104,105 +1090,80 @@
           if (holder && holder.parentNode) holder.parentNode.removeChild(holder);
         }
       }
-      function cleanFigureSvg(raw) {
-        return checkFigureSvg(raw).svg;
-      }
-      function figureNoteFor(item, questionText) {
-        const raw = (item && item.figureSvg) || findSvg(questionText);
-        if (!raw) return '';
-        const chk = checkFigureSvg(raw);
-        return chk.svg ? '' : '그림을 표시하지 못했어요 (' + chk.reason + ').';
-      }
 
-      // AI가 SVG를 본문에 섞어 보냈을 때: 그림은 꺼내서 쓰고, 글에서는 코드를 지움
-      function findSvg(text) {
-        const m = String(text || '').match(/<svg[\s\S]*?<\/svg>/i);
-        return m ? m[0] : '';
-      }
-      function stripSvg(text) {
-        return String(text || '').replace(/<svg[\s\S]*?<\/svg>/gi, '').replace(/!\[[^\]]*\](?:\([^)]*\))?/g, '').replace(/\n{3,}/g, '\n\n');
-      }
-
-      // ---- 수치/부품 데이터로 정확히 그리는 그림 ----
-      function xe(t) { return String(t == null ? '' : t).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
-      function isNum(v) { return typeof v === 'number' && isFinite(v); }
-      function fmt(n) { return Math.round(n * 10) / 10; }
-      function txt(x, y, s, anchor, size) {
-        return "<text x='" + fmt(x) + "' y='" + fmt(y) + "' font-size='" + (size || 14) + "' font-family='sans-serif' text-anchor='" + (anchor || 'middle') + "' fill='#111'>" + xe(s) + '</text>';
-      }
-      function lnSvg(x1, y1, x2, y2, w, extra) {
-        return "<line x1='" + fmt(x1) + "' y1='" + fmt(y1) + "' x2='" + fmt(x2) + "' y2='" + fmt(y2) + "' stroke='#111' stroke-width='" + (w || 2) + "' " + (extra || '') + '/>';
-      }
-      const ARROW_DEF = "<defs><marker id='ah' viewBox='0 0 10 10' refX='9' refY='5' markerUnits='userSpaceOnUse' markerWidth='9' markerHeight='9' orient='auto-start-reverse'><path d='M0 0L10 5L0 10z' fill='#111'/></marker></defs>";
-
-      // 정다각형: 꼭짓점·움직이는 점의 좌표를 코드가 계산해서 그림
       function buildPolygonSvg(item) {
-        const g = item && item.polygon;
-        if (!g || !Array.isArray(g.labels)) return '';
-        const L = g.labels.map(String);
-        const n = L.length;
-        if (n < 3 || n > 12 || new Set(L).size !== n) return '';
-        const cx = 240, cy = 180, R = 130;
-        const dir = g.clockwise === false ? -1 : 1;
-        const start = -90 + (isNum(g.rotate) ? g.rotate : 0);
-        const at = function (i, r) {
-          const a = (start + dir * i * 360 / n) * Math.PI / 180;
-          return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
-        };
-        const pos = {};
-        L.forEach(function (name, i) { pos[name] = at(i, R); });
-        const xy = function (p) { return fmt(p[0]) + ',' + fmt(p[1]); };
-        const outward = function (p, d) {
-          const dx = p[0] - cx, dy = p[1] - cy, len = Math.hypot(dx, dy) || 1;
-          return [p[0] + dx / len * d, p[1] + dy / len * d];
-        };
+        try {
+          const g = item && item.polygon;
+          if (!g || !Array.isArray(g.labels)) return '';
+          const L = g.labels.map(String);
+          const n = L.length;
+          if (n < 3 || n > 12 || new Set(L).size !== n) return '';
+          const cx = 240, cy = 180, R = 125;
+          const dir = g.clockwise === false ? -1 : 1;
+          const start = -90 + (isNum(g.rotate) ? g.rotate : 0);
+          const at = function (i, r) {
+            const a = (start + dir * i * 360 / n) * Math.PI / 180;
+            return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+          };
+          const pos = {};
+          L.forEach(function (name, i) { pos[name] = at(i, R); });
+          const xy = function (p) { return fmt(p[0]) + ',' + fmt(p[1]); };
+          const outward = function (p, d) {
+            const dx = p[0] - cx, dy = p[1] - cy, len = Math.hypot(dx, dy) || 1;
+            return [p[0] + dx / len * d, p[1] + dy / len * d];
+          };
 
-        // 움직이는 점은 반드시 이웃한 두 꼭짓점 사이(변 위)에 놓음
-        const m = g.point;
-        let moving = null;
-        if (m && L.indexOf(m.from) !== -1 && L.indexOf(m.to) !== -1) {
-          const gap = Math.abs(L.indexOf(m.from) - L.indexOf(m.to));
-          if (gap === 1 || gap === n - 1) {
-            const t = isNum(m.t) ? Math.min(0.85, Math.max(0.15, m.t)) : 0.6;
-            const a = pos[m.from], b = pos[m.to];
-            moving = { name: String(m.label || 'P'), a: a, b: b, p: [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t] };
-            pos[moving.name] = moving.p;
+          const m = g.point;
+          let moving = null;
+          if (m && L.indexOf(m.from) !== -1 && L.indexOf(m.to) !== -1) {
+            const gap = Math.abs(L.indexOf(m.from) - L.indexOf(m.to));
+            if (gap === 1 || gap === n - 1) {
+              const t = isNum(m.t) ? Math.min(0.85, Math.max(0.15, m.t)) : 0.55;
+              const a = pos[m.from], b = pos[m.to];
+              moving = {
+                name: String(m.label || 'P'),
+                a: a,
+                b: b,
+                p: [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t],
+              };
+              pos[moving.name] = moving.p;
+            }
           }
-        }
 
-        let o = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 360'>" + ARROW_DEF +
-          "<rect width='480' height='360' fill='#fff'/>";
-        const shade = Array.isArray(g.shade) ? g.shade.map(function (k) { return pos[k]; }) : [];
-        if (shade.length >= 3 && shade.every(Boolean)) {
-          o += "<polygon points='" + shade.map(xy).join(' ') + "' fill='#d9eedd' stroke='#111' stroke-width='1.5'/>";
-        }
-        o += "<polygon points='" + L.map(function (k) { return xy(pos[k]); }).join(' ') + "' fill='none' stroke='#111' stroke-width='2'/>";
-        L.forEach(function (name) {
-          const q = outward(pos[name], 18);
-          o += txt(q[0], q[1] + 5, name, 'middle', 16);
-        });
-        if (moving) {
-          o += "<circle cx='" + fmt(moving.p[0]) + "' cy='" + fmt(moving.p[1]) + "' r='4' fill='#111'/>";
-          const q = outward(moving.p, 18);
-          o += txt(q[0], q[1] + 5, moving.name, 'middle', 16);
-          if (g.arrow !== false) {
-            const part = function (t) {
-              return outward([moving.a[0] + (moving.b[0] - moving.a[0]) * t, moving.a[1] + (moving.b[1] - moving.a[1]) * t], 14);
-            };
-            const u = part(0.15), v = part(0.4);
-            o += lnSvg(u[0], u[1], v[0], v[1], 1.5, "marker-end='url(#ah)'");
+          let o = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 360'>" + ARROW_DEF +
+            "<rect width='480' height='360' fill='#fff'/>";
+          const shade = Array.isArray(g.shade) ? g.shade.map(function (k) { return pos[k]; }) : [];
+          if (shade.length >= 3 && shade.every(Boolean)) {
+            o += "<polygon points='" + shade.map(xy).join(' ') + "' fill='#e0e7ff' stroke='#111' stroke-width='1.5'/>";
           }
+          o += "<polygon points='" + L.map(function (k) { return xy(pos[k]); }).join(' ') + "' fill='none' stroke='#111' stroke-width='2'/>";
+          L.forEach(function (name) {
+            const q = outward(pos[name], 18);
+            o += txt(q[0], q[1] + 5, name, 'middle', 16);
+          });
+          if (moving) {
+            o += "<circle cx='" + fmt(moving.p[0]) + "' cy='" + fmt(moving.p[1]) + "' r='4' fill='#111'/>";
+            const q = outward(moving.p, 18);
+            o += txt(q[0], q[1] + 5, moving.name, 'middle', 16);
+            if (g.arrow !== false) {
+              const part = function (t) {
+                return outward([moving.a[0] + (moving.b[0] - moving.a[0]) * t, moving.a[1] + (moving.b[1] - moving.a[1]) * t], 14);
+              };
+              const u = part(0.15), v = part(0.4);
+              o += lnSvg(u[0], u[1], v[0], v[1], 1.5, "marker-end='url(#ah)'");
+            }
+          }
+          if (g.sideLabel) {
+            const a = pos[L[n - 1]], b = pos[L[0]];
+            const q = outward([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], 18);
+            o += txt(q[0], q[1] + 5, g.sideLabel);
+          }
+          return autoFitSvg(o + '</svg>');
+        } catch (e) {
+          return '';
         }
-        if (g.sideLabel) {
-          // 움직이는 점과 겹치지 않게 마지막 변의 바깥에 표시
-          const a = pos[L[n - 1]], b = pos[L[0]];
-          const q = outward([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], 18);
-          o += txt(q[0], q[1] + 5, g.sideLabel);
-        }
-        return o + '</svg>';
       }
 
-      // 점들을 부드러운 곡선으로 잇되, 방향이 크게 꺾이는 점(약 35도 이상)은 각지게 유지
       function smoothPath(P) {
         const n = P.length;
         if (n < 3) return 'M' + P.map(function (p) { return fmt(p[0]) + ',' + fmt(p[1]); }).join('L');
@@ -1232,7 +1193,6 @@
         return d;
       }
 
-      // [a] 그래프: AI가 준 수치(점, 눈금)로 코드가 직접 그림
       function buildGraphSvg(item) {
         try {
           const g = item && item.graph;
@@ -1242,27 +1202,37 @@
             return { label: sr && sr.label ? sr.label : '', pts: pts };
           }).filter(function (sr) { return sr.pts.length >= 2; });
           if (!series.length) return '';
+
           const xt = (g.xTicks || []).filter(isNum);
           const yt = (g.yTicks || []).filter(isNum);
           const guides = (g.guides || []).filter(function (p) { return Array.isArray(p) && isNum(p[0]) && isNum(p[1]); });
           const xs = [0].concat(xt);
           const ys = [0].concat(yt);
           series.forEach(function (sr) { sr.pts.forEach(function (p) { xs.push(p[0]); ys.push(p[1]); }); });
+          // 보조선 끝점도 좌표 범위에 포함해 그래프 밖으로 잘리는 현상을 방지합니다.
+          guides.forEach(function (p) { xs.push(p[0]); ys.push(p[1]); });
+
           const x0 = Math.min.apply(null, xs), x1 = Math.max.apply(null, xs);
           const y0 = Math.min.apply(null, ys), y1 = Math.max.apply(null, ys);
           const W = 380, H = 260, L = 56, R = 30, T = 34, B = 44;
           const px = function (v) { return L + ((v - x0) / ((x1 - x0) || 1)) * (W - L - R); };
           const py = function (v) { return H - B - ((v - y0) / ((y1 - y0) || 1)) * (H - T - B); };
           const ox = px(0), oy = py(0);
+
           let o = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 " + W + ' ' + H + "'>" + ARROW_DEF +
+            "<rect width='" + W + "' height='" + H + "' fill='#fff'/>" +
             lnSvg(ox, py(y0) + 8, ox, T - 10, 1.5, "marker-end='url(#ah)'") +
             lnSvg(px(x0) - 8, oy, W - R + 14, oy, 1.5, "marker-end='url(#ah)'");
-          xt.forEach(function (v) { o += lnSvg(px(v), oy - 3, px(v), oy + 3, 1) + txt(px(v), oy + 18, v); });
-          yt.forEach(function (v) { o += lnSvg(ox - 3, py(v), ox + 3, py(v), 1) + txt(ox - 8, py(v) + 5, v, 'end'); });
+
+          xt.forEach(function (v) { if (v !== 0) o += lnSvg(px(v), oy - 3, px(v), oy + 3, 1) + txt(px(v), oy + 18, v); });
+          yt.forEach(function (v) { if (v !== 0) o += lnSvg(ox - 3, py(v), ox + 3, py(v), 1) + txt(ox - 8, py(v) + 5, v, 'end'); });
+          o += txt(ox - 10, oy + 16, 'O', 'end', 13);
+
           guides.forEach(function (p) {
             o += "<polyline points='" + fmt(ox) + ',' + fmt(py(p[1])) + ' ' + fmt(px(p[0])) + ',' + fmt(py(p[1])) + ' ' + fmt(px(p[0])) + ',' + fmt(oy) +
-              "' fill='none' stroke='#111' stroke-width='1' stroke-dasharray='4,3'/>";
+              "' fill='none' stroke='#64748b' stroke-width='1' stroke-dasharray='4,3'/>";
           });
+
           const cols = ['#111', '#2563eb', '#dc2626', '#059669'];
           series.forEach(function (sr, i) {
             const sp = sr.pts.map(function (p) { return [px(p[0]), py(p[1])]; });
@@ -1280,435 +1250,582 @@
         }
       }
 
-      // [b] 장치: AI가 부품 목록과 연결 관계를 주면 코드가 부품을 그리고 도선을 이음
-      function buildDiagramSvg(item) {
-        try {
-          const d = item && item.diagram;
-          if (!d || !Array.isArray(d.parts)) return '';
-          const ink = "stroke='#111'";
-          const term = {};
-          const dims = [];
-          let o = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 520 360'>" + ARROW_DEF;
-          d.parts.forEach(function (p) {
-            if (!p) return;
-            const t = p.type, x = p.x, y = p.y, id = p.id || '';
-            const reg = function (name, X, Y) { if (id) term[id + '.' + name] = [X, Y]; };
-            const lab = function (X, Y) { return p.label ? txt(X, Y, p.label) : ''; };
-            const box = function (X, Y, w, h, fill) {
-              return "<rect x='" + fmt(X - w / 2) + "' y='" + fmt(Y - h / 2) + "' width='" + w + "' height='" + h + "' fill='" + (fill || '#fff') + "' " + ink + " stroke-width='2'/>";
-            };
-            if (t === 'dim') { dims.push(p); return; }
-            if (t === 'arrow') {
-              if (!isNum(p.x1) || !isNum(p.y1) || !isNum(p.x2) || !isNum(p.y2)) return;
-              o += lnSvg(p.x1, p.y1, p.x2, p.y2, 2, "marker-end='url(#ah)'") + (p.label ? txt(p.x2 + 8, p.y2 - 8, p.label, 'start') : '');
-              return;
-            }
-            if (!isNum(x) || !isNum(y)) return;
-            if (t === 'text') { o += txt(x, y, p.text, p.anchor, p.size); return; }
-            if (t === 'led') {
-              o += box(x, y, 70, 28) + lnSvg(x, y - 14, x, y + 14) + txt(x - 17, y + 5, 'p', 'middle', 15) + txt(x + 17, y + 5, 'n', 'middle', 15) + lab(x, y - 22);
-              reg('left', x - 35, y); reg('right', x + 35, y);
-            } else if (t === 'battery') {
-              o += lnSvg(x - 6, y - 16, x - 6, y + 16) + lnSvg(x + 6, y - 9, x + 6, y + 9, 5) + lab(x, y + 34);
-              reg('left', x - 6, y); reg('right', x + 6, y);
-            } else if (t === 'resistor') {
-              o += box(x, y, 56, 18) + lab(x, y + 32);
-              reg('left', x - 28, y); reg('right', x + 28, y);
-            } else if (t === 'bulb') {
-              o += "<circle cx='" + fmt(x) + "' cy='" + fmt(y) + "' r='16' fill='#fff' " + ink + " stroke-width='2'/>" +
-                lnSvg(x - 11, y - 11, x + 11, y + 11, 1.5) + lnSvg(x - 11, y + 11, x + 11, y - 11, 1.5) + lab(x, y + 34);
-              reg('left', x - 16, y); reg('right', x + 16, y);
-            } else if (t === 'switch') {
-              o += lnSvg(x - 25, y, x + 25, y - 20) + lab(x, y + 22);
-              reg('left', x - 25, y); reg('right', x + 25, y);
-            } else if (t === 'coil') {
-              const w = isNum(p.w) ? p.w : 150;
-              o += box(x, y, w, 44, '#f3f4f6');
-              for (let i = x - w / 2 + 10; i < x + w / 2 - 6; i += 9) o += lnSvg(i, y + 22, i + 6, y - 22, 1.2);
-              o += lab(x, y + 40);
-              reg('a', x - w / 2 + 10, y - 22); reg('b', x + w / 2 - 10, y - 22); reg('left', x - w / 2, y); reg('right', x + w / 2, y);
-            } else if (t === 'magnet') {
-              const po = Array.isArray(p.poles) ? p.poles : ['S', 'N'];
-              o += box(x - 17.5, y, 35, 30, '#e5e7eb') + box(x + 17.5, y, 35, 30, '#cbd5e1') + txt(x - 17.5, y + 5, po[0], 'middle', 15) + txt(x + 17.5, y + 5, po[1], 'middle', 15) + lab(x, y + 32);
-              reg('left', x - 35, y); reg('right', x + 35, y);
-            }
-          });
-          dims.forEach(function (p) {
-            const a = term[p.from], b = term[p.to];
-            let x1 = p.x1, x2 = p.x2, y = p.y, ya = null, yb = null;
-            if (a && b) {
-              x1 = a[0]; x2 = b[0]; ya = a[1]; yb = b[1];
-              if (!isNum(y)) y = Math.min(ya, yb) - 40;
-            }
-            if (!isNum(x1) || !isNum(x2) || !isNum(y)) return;
-            o += lnSvg(x1, y, x2, y, 1.5, "marker-start='url(#ah)' marker-end='url(#ah)'") +
-              lnSvg(x1, y - 8, x1, ya == null ? y + 8 : ya, 1, "stroke-dasharray='3,3'") +
-              lnSvg(x2, y - 8, x2, yb == null ? y + 8 : yb, 1, "stroke-dasharray='3,3'") +
-              (p.label ? txt((x1 + x2) / 2, y - 10, p.label) : '');
-          });
-          (d.wires || []).forEach(function (w) {
-            const a = term[w && w.from], b = term[w && w.to];
-            if (!a || !b) return;
-            const hFirst = w.route ? w.route === 'hv' : /\.(left|right)$/.test(w.from);
-            const mid = hFirst ? [b[0], a[1]] : [a[0], b[1]];
-            o += "<polyline points='" + [a, mid, b].map(function (q) { return fmt(q[0]) + ',' + fmt(q[1]); }).join(' ') + "' fill='none' " + ink + " stroke-width='2'/>";
-          });
-          return autoFitSvg(o + '</svg>');
-        } catch (e) {
-          return '';
-        }
+      // ============================================================
+      // 5. 프롬프트 & 단일 호출 API
+      // ============================================================
+      function fmtQuestion(text) {
+        return escapeHtml(text).replace(/__([^_\n]+?)__/g, '<u class="underline decoration-2 underline-offset-4">$1</u>');
       }
 
-      function parseModelJsonResponse(rawText) {
+      function difficultyRubric(difficulty) {
+        return {
+          '쉬움': '교과서 기본 개념과 대표 예제 수준(풀이 1~2단계, 계산 단순).',
+          '보통': '학교 내신 중상 수준(풀이 2~4단계, 개념 1~2개 연결).',
+          '심화': '수능 3~4점 및 내신 변별 문항 수준(풀이 4단계 이상, 복합 조건 해석).',
+        }[difficulty] || '';
+      }
+
+      function buildVariantPrompt(subject, difficulty, mode, count, scope, engType, withFigures) {
+        const isWrong = appMode === 'wrong';
+        let taskLine = '';
+        if (isWrong) {
+          const rec = currentWrongNotes.map(function (n, i) {
+            return `[기록 ${i + 1}] 문제: ${n.problemText.slice(0, 350).replace(/\n/g, ' ')} / 정답: ${n.answer} / 개념: ${n.concepts.join(', ')}`;
+          }).join('\n');
+          taskLine = `아래 풀이 기록을 바탕으로 '${currentUnit}' 단원의 약점을 보완하는 새 오답 대비 문제 ${count}개를 출제하세요. 기록을 그대로 베끼지 말고 새로운 수치·상황으로 만드세요.\n${rec}`;
+        } else if (subject === '영어') {
+          const typeGuide = engType === '원본과 같은 유형' ? '원본과 같은 유형(빈칸·밑줄 위치와 선지 변경)' : `${engType} 유형`;
+          if (mode === '원본 지문') {
+            taskLine = `원본 영어 지문을 정확히 유지하고(빈칸이 있었다면 복원), ${typeGuide}으로 문제 ${count}개를 출제하세요.`;
+          } else if (mode === '새 지문') {
+            taskLine = `원본과 수준·길이가 비슷한 새로운 주제 영어 지문을 쓰고, ${typeGuide}으로 문제 ${count}개를 출제하세요.`;
+          } else {
+            taskLine = `원본 지문의 주제와 논리를 유지하되 어휘·문장 구조를 내신형으로 패러프레이징한 지문을 만들고, ${typeGuide}으로 문제 ${count}개를 출제하세요.`;
+          }
+        } else if (subject === '국어') {
+          const typeGuide = engType === '원본과 같은 유형' ? '원본과 같은 유형(발문·선지 재구성)' : `${engType} 유형`;
+          taskLine = mode === '동일 유형'
+            ? `원본과 같은 갈래·수준의 새 지문을 창작(실존 작가명 지어내기 금지)하고 ${typeGuide}으로 문제 ${count}개를 출제하세요.`
+            : `원본 지문을 그대로 유지한 채 ${typeGuide}으로 새로운 문제 ${count}개를 출제하세요.`;
+        } else if (subject === '사회' || subject === '역사') {
+          taskLine = mode === '동일 유형'
+            ? `같은 단원의 다른 사례·시대·자료를 활용한 동일 유형 새 문제 ${count}개를 출제하세요.`
+            : `원본의 자료·문항 구조를 유지하되 묻는 핵심 개념이나 선지 구성을 바꾼 변형 문제 ${count}개를 출제하세요.`;
+        } else {
+          taskLine = mode === '동일 유형'
+            ? `같은 단원·핵심 원리를 사용하되 상황·조건 구성을 바꾼 동일 유형 새 문제 ${count}개를 출제하세요.`
+            : `원본과 문제 구조·풀이 논리를 유지하고 수치와 조건값만 바꾼 숫자 변형 문제 ${count}개를 출제하세요.`;
+        }
+
+        const figureInstruction = withFigures
+          ? [
+              `[그림 데이터 규칙] 좌표평면 그래프가 꼭 필요한 경우에만 graph 필드를 채우고(없으면 null), 정다각형 도형이 꼭 필요한 경우에만 polygon 필드를 채우세요(없으면 null).`,
+              `graph 예시: {"xLabel":"x","yLabel":"y","xTicks":[0,2,4],"yTicks":[0,8],"guides":[[2,8]],"series":[{"points":[[0,0],[2,8],[4,0]],"label":""}]} (곡선은 10점 이상, 직선은 양 끝점만)`,
+              `polygon 예시: {"labels":["A","B","C","D"],"clockwise":true,"rotate":0,"point":{"label":"P","from":"A","to":"B","t":0.5},"shade":["P","D","A"],"sideLabel":"4","arrow":true}`,
+              `그래프나 정다각형 외의 그림은 지원하지 않으니 텍스트로 조건을 설명하세요.`,
+            ]
+          : [
+              `[그림 생략 규칙] graph와 polygon은 모두 null로 두고, 필요한 조건은 문제 본문(question)에 글과 수식으로 명확히 설명하세요.`,
+            ];
+
+        // 수학·과학: 정답을 먼저 고정하고 조건 수치를 역산한 뒤 문제 글을 쓰게 함 (JSON 필드 순서가 곧 생각 순서)
+        const answerFirst = subject === '수학' || subject === '과학';
+        const designRule = answerFirst
+          ? [`[정답 먼저 고정 규칙] 문제를 위에서부터 쓰면서 조건을 맞추려 하지 마세요. 반드시 이 순서로 만드세요. ① design 필드에 바꿀 식·조건과 '목표 정답'을 먼저 확정해 쓰기 ② 그 정답이 나오도록 조건의 수치를 역으로 계산해 design에 쓰기 ③ 확정된 design의 수치만 사용해 question을 쓰고, solutionSteps와 answer가 design과 일치하게 쓰기. design은 수식 위주로 4문장 이내로 짧게 쓰고, 조건이 모순되거나 정답이 존재하지 않으면 design 단계에서 수치를 다시 정하세요.`]
+          : [];
+        return [
+          `당신은 한국 중·고등 및 수능/내신 대비 ${subject} 전문 출제자입니다.`,
+          taskLine,
+          `목표 생성 난이도: "${difficulty}" — ${difficultyRubric(difficulty)}`,
+          ...(scope ? [`출제 범위 제한: ${scope}`] : []),
+          ...(previousQuestions.length ? [`[중복 방지 - 이미 출제한 문제와 겹치지 않게 하세요]\n${previousQuestions.join('\n')}`] : []),
+          `[정확도 필수 검증] 출제 전 스스로 처음부터 끝까지 직접 계산하고 조건에 대입해 정답이 유일하고 깔끔한지 확인하세요. 객관식은 ①~⑤ 선지를 각각 새 줄에 적고, 정답 번호가 한 곳에 치우치지 않게 하세요. 풀이 과정(solutionSteps)의 최종 결론과 answer가 정확히 일치해야 합니다.`,
+          `[표기 규칙] 수학·과학 수식은 인라인 $...$, 블록 $$...$$ 로 작성하고, 영어·국어·사회·역사에서는 금액에 $ 기호를 쓰지 마세요(예: 5 dollars). 밑줄은 __단어__ 로 표시하세요.`,
+          ...designRule,
+          ...figureInstruction,
+          `[JSON 형식 규칙] 마크다운 코드블록(\`\`\`) 없이 순수 JSON 객체만 출력하세요. 문자열 안의 큰따옴표 대신 작은따옴표를 쓰고, LaTeX 백슬래시는 두 번(\\\\frac, \\\\sqrt) 쓰세요.`,
+          ...(isWrong ? [] : [`이미지에서 문제를 전혀 읽을 수 없는 경우에만 recognized를 false, problems를 []로 반환하세요.`]),
+          `{`,
+          `  "recognized": true,`,
+          `  "sourceSummary": "원본 문제 단원 및 핵심 개념 요약 (1~2문장)",`,
+          `  "problems": [`,
+          `    {`,
+          `      "topic": "세부 단원명",`,
+          ...(answerFirst ? [`      "design": "먼저 확정한 식·조건·목표 정답과 역산한 수치 (4문장 이내)",`] : []),
+          `      "question": "변형 문제 본문 (선지 ①~⑤ 포함)",`,
+          `      "graph": null,`,
+          `      "polygon": null,`,
+          `      "solutionSteps": ["단계 1 풀이", "단계 2 풀이"],`,
+          `      "answer": "최종 정답"`,
+          `    }`,
+          `  ]`,
+          `}`,
+        ].join('\n');
+      }
+
+      function buildSolvePrompt(subject) {
+        const auto = subject === '자동 인식';
+        const units = auto ? '' : collectUnits(subject).join(', ');
+        return [
+          `당신은 한국 중·고등학교 ${auto ? '' : subject + ' '}선생님입니다. 첨부된 문제 이미지를 정확히 읽고 학생이 이해하기 쉽게 단계별로 풀이하세요.`,
+          `먼저 그림·그래프·표·조건을 빠짐없이 읽은 뒤, 계산 과정을 생략하지 말고 논리적으로 전개하세요.`,
+          `마지막 단계에서는 구한 답을 문제 조건에 대입해 검산하고, 객관식이면 오답 선지가 틀린 이유도 간단히 짚어주세요.`,
+          `수식은 $...$ 또는 $$...$$ 로 감싸고(영어·국어·사회·역사에서는 $ 기호 금지), 밑줄은 __어구__ 로 표시하세요.`,
+          ...(units ? [`기존에 사용한 ${subject} 단원명(${units})과 같은 단원이면 동일한 이름을 쓰세요.`] : []),
+          `이미지에서 문제를 읽을 수 없으면 recognized를 false로 반환하세요.`,
+          `마크다운 코드블록 없이 아래 순수 JSON으로만 응답하세요 (LaTeX 백슬래시는 \\\\frac 처럼 두 번 사용):`,
+          `{`,
+          `  "recognized": true,`,
+          `  "problemText": "인식한 문제 전문 (선지 ①~⑤ 포함)",`,
+          `  "subject": "수학, 과학, 영어, 국어, 사회, 역사 중 하나",`,
+          `  "unit": "교과서 소단원명 (2~8자)",`,
+          `  "concepts": ["핵심 개념 1", "핵심 개념 2"],`,
+          `  "solutionSteps": ["풀이 단계 1", "풀이 단계 2"],`,
+          `  "answer": "최종 정답",`,
+          `  "tips": ["자주 하는 실수나 핵심 포인트"]`,
+          `}`,
+        ].join('\n');
+      }
+
+      function buildPassagePrompt(subject) {
+        const auto = subject === '자동 인식';
+        return [
+          `당신은 한국 중·고등학교 ${auto ? '' : subject + ' '}선생님입니다. 첨부된 이미지의 지문을 읽고 이해하기 쉽게 해설하세요. 문제는 풀지 말고 지문 분석에만 집중하세요.`,
+          `지문에 없는 내용을 지어내지 말고, 영어 지문이면 sentences에 문장별 원문과 해석을 넣고 한국어 지문이면 sentences는 []로 두세요. 달러($) 기호는 쓰지 마세요.`,
+          `마크다운 코드블록 없이 순수 JSON으로만 응답하세요:`,
+          `{`,
+          `  "recognized": true,`,
+          `  "subject": "수학, 과학, 영어, 국어, 사회, 역사 중 하나",`,
+          `  "title": "지문 제목 또는 갈래",`,
+          `  "summary": "지문 전체 요약 (2~3문장)",`,
+          `  "theme": "주제 및 요지 한 문장",`,
+          `  "structure": ["문단/연별 핵심 전개"],`,
+          `  "sentences": [{"original": "원문", "korean": "해석"}],`,
+          `  "vocab": [{"term": "어휘", "meaning": "문맥상 뜻"}],`,
+          `  "points": ["시험 출제 포인트"]`,
+          `}`,
+        ].join('\n');
+      }
+
+      const AMBIGUOUS_LATEX = new Set([
+        'nabla','neq','ne','nu','not','notin','ni','to','theta','tan','times','text','textbf','tfrac','triangle','therefore','tau','top',
+        'beta','bar','begin','binom','because','bullet','frac','forall','flat','rho','right','rightarrow','rangle','rceil','rfloor','rm','bf','bigl','bigr','big','bmod','bot'
+      ]);
+
+      function fixLatexEscapes(text) {
+        return text.replace(/\\\\|\\u[0-9a-fA-F]{4}|\\([a-zA-Z]+)|\\(?=[^"\\\/bfnrtu])/g, function (m, word) {
+          if (m.length === 1) return '\\\\';
+          if (!word) return m;
+          if ('bfnrt'.indexOf(word.charAt(0)) === -1) return '\\' + m;
+          return AMBIGUOUS_LATEX.has(word) ? '\\' + m : m;
+        });
+      }
+
+      function fixNewlines(text) {
+        return String(text || '').replace(/\\n(?![a-zA-Z])/g, '\n');
+      }
+
+      function wrapBareLatex(t) {
+        return /\\[a-zA-Z]+/.test(t) && !/\$|\\\(|\\\[|[가-힣]/.test(t) ? '$' + t + '$' : t;
+      }
+
+      function extractJsonObject(rawText) {
         if (!rawText || typeof rawText !== 'string') {
           throw new Error('모델로부터 비어 있는 응답을 받았습니다.');
         }
-
         let cleaned = rawText.trim();
         if (cleaned.startsWith('```')) {
           cleaned = cleaned.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
         }
-
-        const firstBrace = cleaned.indexOf('{');
-        const lastBrace = cleaned.lastIndexOf('}');
-        if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {
-          cleaned = cleaned.slice(firstBrace, lastBrace + 1);
+        const f = cleaned.indexOf('{');
+        const l = cleaned.lastIndexOf('}');
+        if (f !== -1 && l > f) {
+          cleaned = cleaned.slice(f, l + 1);
         }
-
-        const parsed = JSON.parse(fixLatexEscapes(cleaned));
-        if (parsed && parsed.recognized === false) {
-          const noProblemErr = new Error('사진에서 풀 수 있는 문제를 찾지 못했어요.');
-          noProblemErr.noProblem = true;
-          throw noProblemErr;
-        }
-        if (!parsed || !Array.isArray(parsed.problems) || parsed.problems.length === 0) {
-          throw new Error('생성된 변형 문제 배열 형식이 올바르지 않습니다.');
-        }
-
-        return {
-          sourceSummary: typeof parsed.sourceSummary === 'string' ? fixNewlines(parsed.sourceSummary).trim() : '',
-          problems: parsed.problems.map(function (item, idx) {
-            const steps = Array.isArray(item.solutionSteps)
-              ? item.solutionSteps.map(function (s) { return stripSvg(fixNewlines(s)).trim(); }).filter(Boolean)
-              : [String(item.solution || item.explanation || '').trim()].filter(Boolean);
-
-            return {
-              id: `prob-${Date.now()}-${idx}-${Math.random().toString(36).slice(2, 6)}`,
-              number: idx + 1,
-              topic: String(item.topic || '핵심 유형').trim(),
-              question: stripSvg(fixNewlines(item.question)).trim(),
-              figureSvg: buildPolygonSvg(item) || cleanFigureSvg(item.figureSvg) || cleanFigureSvg(findSvg(fixNewlines(item.question))),
-              figureNote: buildPolygonSvg(item) ? '' : figureNoteFor(item, fixNewlines(item.question)),
-              diagramSvg: buildDiagramSvg(item),
-              graphSvg: buildGraphSvg(item),
-              solutionSteps: steps.length > 0 ? steps : ['풀이를 확인해 주세요.'],
-              answer: wrapBareLatex(stripSvg(fixNewlines(item.answer)).trim()),
-              hidden: globalSolutionsHidden,
-            };
-          }),
-        };
+        return JSON.parse(fixLatexEscapes(cleaned));
       }
 
-      // 모델이 생각하는 정도: 낮출수록 빠르고 높일수록 꼼꼼함. 서버가 이 설정을 거부하면 자동으로 끔
-      let useThinking = true;
-      function isThinkingError(status, message) { return status === 400 && /think/i.test(String(message || '')); }
 
-      // ---- 검산: 정답을 보여주지 않고 다시 풀게 한 뒤 비교 ----
-      async function askJson(apiKey, prompt, level) {
-        let lastErr = null;
-        for (let i = 0; i < MODEL_CANDIDATES.length; i += 1) {
-          const controller = new AbortController();
-          const timer = setTimeout(function () { controller.abort(); }, REQUEST_TIMEOUT_MS);
-          try {
-            const res = await fetch(`${API_BASE}${MODEL_CANDIDATES[i]}:generateContent?key=${encodeURIComponent(apiKey)}`, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              signal: controller.signal,
-              body: JSON.stringify({
-                contents: [{ role: 'user', parts: [{ text: prompt }] }],
-                generationConfig: Object.assign(
-                  { temperature: 0, maxOutputTokens: 32768, responseMimeType: 'application/json' },
-                  useThinking && level ? { thinkingConfig: { thinkingLevel: level } } : {}
-                ),
-              }),
-            });
-            if (!res.ok) {
-              let msg = '';
-              try { msg = (await res.json()).error.message; } catch (e2) { /* 본문 없음 */ }
-              if (isThinkingError(res.status, msg)) { useThinking = false; return askJson(apiKey, prompt, level); }
-              throw Object.assign(new Error('HTTP ' + res.status), { status: res.status });
-            }
-            const json = await res.json();
-            const text = json.candidates[0].content.parts
-              .map(function (p) { return p.thought ? '' : (p.text || ''); }).join('');
-            return JSON.parse(fixLatexEscapes(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1)));
-          } catch (e) {
-            lastErr = e;
-          } finally {
-            clearTimeout(timer);
+      // ============================================================
+      // 5-0. 완료 알림 (소리 · 탭 제목 · 알림) 과 서버 바쁨(503) 자동 재시도
+      // ============================================================
+      let audioCtx = null;
+      const baseTitle = document.title;
+      function unlockAudio() {
+        try {
+          if (!audioCtx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) audioCtx = new AC();
           }
+          if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+        } catch (e) {}
+      }
+      document.addEventListener('pointerdown', unlockAudio);
+      document.addEventListener('visibilitychange', function () {
+        if (!document.hidden) document.title = baseTitle;
+      });
+      function beep() {
+        try {
+          unlockAudio();
+          if (!audioCtx) return;
+          const t = audioCtx.currentTime;
+          [880, 1175].forEach(function (f, i) {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = 'sine';
+            o.frequency.value = f;
+            const st = t + i * 0.2;
+            g.gain.setValueAtTime(0.0001, st);
+            g.gain.exponentialRampToValueAtTime(0.25, st + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.0001, st + 0.18);
+            o.connect(g);
+            g.connect(audioCtx.destination);
+            o.start(st);
+            o.stop(st + 0.2);
+          });
+        } catch (e) {}
+      }
+      function notifyDone(ok, msg) {
+        if (!notifyCheck.checked) return;
+        beep();
+        if (document.hidden) document.title = (ok ? '✅ ' : '⚠️ ') + msg;
+        try {
+          if (document.hidden && 'Notification' in window && Notification.permission === 'granted') {
+            new Notification('문제 변형기', { body: msg, icon: 'icon-192.png' });
+          }
+        } catch (e) {}
+      }
+
+      function sleepMs(ms) { return new Promise(function (resolve) { setTimeout(resolve, ms); }); }
+      const BUSY_STATUSES = [500, 503];
+      async function callGeminiJson(apiKey, modelName, promptText, imageObj, temperature, timeoutMs) {
+        const waits = [4000, 10000];
+        let lastErr = null;
+        for (let i = 0; i <= waits.length; i += 1) {
+          try {
+            return await callGeminiJsonOnce(apiKey, modelName, promptText, imageObj, temperature, timeoutMs);
+          } catch (err) {
+            lastErr = err;
+            if (stopFlag || !err || BUSY_STATUSES.indexOf(err.status) < 0) throw err;
+            if (i < waits.length) {
+              showToast('서버가 바빠서 ' + (waits[i] / 1000) + '초 뒤 다시 시도해요 (' + (i + 1) + '/' + waits.length + ')');
+              await sleepMs(waits[i]);
+              if (stopFlag) throw err;
+            }
+          }
+        }
+        const alt = Array.from(modelSelect.options).map(function (o) { return o.value; }).find(function (v) { return v !== modelName; });
+        if (alt && !stopFlag) {
+          showToast(modelName + ' 모델이 계속 바빠서 ' + alt + ' 모델로 바꿔 시도해요.');
+          return await callGeminiJsonOnce(apiKey, alt, promptText, imageObj, temperature, timeoutMs);
         }
         throw lastErr;
       }
 
-      function verifyFailReason(e) {
-        if (e && e.status === 429) return '사용량 제한 (429)';
-        if (e && e.status) return '서버 오류 (' + e.status + ')';
-        if (e && e.name === 'AbortError') return '응답 시간 초과';
-        if (e && /fetch|network|load failed/i.test(e.message)) return '네트워크 오류';
-        return 'AI 답변 형식 오류';
+      async function callGeminiJsonOnce(apiKey, modelName, promptText, imageObj, temperature, timeoutMs) {
+        const parts = [];
+        if (imageObj && imageObj.base64Data) {
+          parts.push({ inlineData: { mimeType: imageObj.mimeType, data: imageObj.base64Data } });
+        }
+        parts.push({ text: promptText });
+
+        const controller = new AbortController();
+        activeController = controller;
+        activeControllers.add(controller);
+        const timer = setTimeout(function () { controller.abort(); }, timeoutMs || REQUEST_TIMEOUT_MS);
+
+        try {
+          const response = await fetch(`${API_BASE}${encodeURIComponent(modelName)}:generateContent`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'x-goog-api-key': apiKey,
+            },
+            signal: controller.signal,
+            body: JSON.stringify({
+              contents: [{ role: 'user', parts: parts }],
+              generationConfig: {
+                temperature: temperature,
+                maxOutputTokens: 32768,
+                responseMimeType: 'application/json',
+              },
+            }),
+          });
+
+          let responseJson = null;
+          try {
+            responseJson = await response.json();
+          } catch (e) {
+            if (e && e.name === 'AbortError') throw e;
+          }
+
+          if (!response.ok) {
+            const msg = (responseJson && responseJson.error && responseJson.error.message) || `HTTP ${response.status} 오류가 발생했습니다.`;
+            const err = new Error(msg);
+            err.status = response.status;
+            throw err;
+          }
+
+          const candidate = responseJson && Array.isArray(responseJson.candidates) ? responseJson.candidates[0] : null;
+          if (!candidate || !candidate.content || !Array.isArray(candidate.content.parts)) {
+            const blockReason = responseJson && responseJson.promptFeedback && responseJson.promptFeedback.blockReason;
+            const reason = blockReason ? `요청이 안전 정책에 의해 차단되었습니다 (${blockReason}).` : 'AI 응답에 결과가 없습니다. 모델 상태나 요청 한도를 확인해 주세요.';
+            const emptyErr = new Error(reason);
+            emptyErr.status = 502;
+            throw emptyErr;
+          }
+          if (candidate.finishReason === 'MAX_TOKENS') {
+            const lengthErr = new Error('AI가 깊게 생각하다 응답 길이 제한에 걸렸습니다. 다시 시도하거나, 그림 옵션을 끄거나, 난이도를 낮추거나, 더 빠른 모델로 바꿔 보세요.');
+            lengthErr.status = 413;
+            throw lengthErr;
+          }
+          const candidateText = candidate.content.parts
+            .map(function (p) { return p.thought ? '' : (p.text || ''); })
+            .join('\n');
+          if (!candidateText.trim()) {
+            const emptyErr = new Error('AI 응답의 본문이 비어 있습니다. 잠시 후 다시 시도해 주세요.');
+            emptyErr.status = 502;
+            throw emptyErr;
+          }
+          return extractJsonObject(candidateText);
+        } catch (err) {
+          if (err && err.name === 'AbortError') {
+            const timeoutErr = new Error(`${modelName} 모델이 제한 시간(${Math.round((timeoutMs || REQUEST_TIMEOUT_MS) / 1000)}초) 안에 응답하지 않았습니다.`);
+            timeoutErr.status = 408;
+            throw timeoutErr;
+          }
+          throw err;
+        } finally {
+          clearTimeout(timer);
+          if (activeController === controller) activeController = null;
+          activeControllers.delete(controller);
+        }
       }
 
-      // 답 비교용으로 모양을 맞춤: 수식 기호·공백을 없애고, 원숫자는 숫자로, 분수는 값으로 바꿔 비교
+      // ============================================================
+      // 6. 선택형 AI 검산 (체크했을 때만 실행)
+      // ============================================================
       function answerKey(t) {
         let x = String(t == null ? '' : t).toLowerCase()
           .replace(/\\[dt]?frac/g, '\\frac').replace(/\\left|\\right|\\[,;:!]|\$|\s+/g, '')
           .replace(/^(정답|답)[:：]?/, '').replace(/[,.。]+$/, '');
         const circled = x.match(/[①②③④⑤]/g);
         if (circled) return circled.map(function (c) { return '①②③④⑤'.indexOf(c) + 1; }).join(',');
-        x = x.replace(/^[a-z]\w*=/, '');
-        let m = x.match(/^(-?)\\frac\{(-?\d+)\}\{(\d+)\}$/) || x.match(/^(-?)(\d+)\/(\d+)$/);
+        x = x.replace(/(\d)번$/, '$1').replace(/^[a-z]\w*=/, '');
+        const m = x.match(/^(-?)\\frac\{(-?\d+)\}\{(\d+)\}$/) || x.match(/^(-?)(\d+)\/(\d+)$/);
         if (m && Number(m[3]) !== 0) return String((m[1] ? -1 : 1) * Number(m[2]) / Number(m[3]));
         if (/^-?\d+(\.\d+)?$/.test(x)) return String(Number(x));
         return x;
       }
+
       function sameAnswer(a, b) {
         const ka = answerKey(a), kb = answerKey(b);
         if (!ka || !kb) return false;
+        if (ka === kb) return true;
         const na = Number(ka), nb = Number(kb);
-        return ka === kb || (isFinite(na) && isFinite(nb) && Math.abs(na - nb) < 1e-9);
+        return isFinite(na) && isFinite(nb) && Math.abs(na - nb) < 1e-9;
       }
 
-      // 반환: { status: 'ok' | 'mismatch' | 'unknown', answer: 검산에서 구한 답, reason: 검산 못 한 이유 }
-      async function verifyProblem(apiKey, pr) {
+      async function verifyProblemOptional(apiKey, modelName, pr) {
         try {
-          const figures = [pr.figureSvg, pr.diagramSvg, pr.graphSvg].filter(Boolean).join('\n');
-          const solved = await askJson(apiKey, [
-            '다음 문제를 처음부터 끝까지 직접 계산해서 푸세요. 어림짐작하지 말고, 구한 값을 문제 조건에 다시 대입해 확인하세요.',
-            '조건이 모순되거나, 정보가 부족하거나, 빈칸 풀이 과정이 실제 계산과 맞지 않거나, 정답이 하나로 정해지지 않으면 valid를 false로 하세요.',
-            '[문제]', pr.question,
-            ...(figures ? ['[그림 SVG]', figures] : []),
-            'answer에는 최종 정답만 짧게 쓰세요. 객관식이면 선지 번호(①~⑤)만, 숫자면 기약분수나 간단한 값만 쓰세요(설명·단위·문장 금지).',
-            'JSON으로만 답하세요: {"work": "풀이 계산", "valid": true, "answer": "최종 정답"}',
-          ].join('\n'), 'high');
-          if (typeof solved.valid !== 'boolean') return { status: 'unknown', answer: '', reason: 'AI 답변 형식 오류' };
-          const answer = wrapBareLatex(String(solved.answer || '').trim());
-          if (!solved.valid) return { status: 'mismatch', answer: '' };
-          // 두 답의 비교는 AI 없이 코드로 함
-          return { status: sameAnswer(pr.answer, answer) ? 'ok' : 'mismatch', answer: answer };
+          const prompt = [
+            '다음 문제를 처음부터 끝까지 직접 풀고 정답만 짧게 구하세요. 객관식이면 번호(①~⑤)만, 숫자면 값만 answer에 쓰세요.',
+            '[문제]',
+            pr.question,
+            '순수 JSON으로만 응답: {"answer": "최종 정답"}',
+          ].join('\n');
+          const res = await callGeminiJson(apiKey, modelName, prompt, null, 0, 45000);
+          const ans = wrapBareLatex(String((res && res.answer) || '').trim());
+          if (!ans) return { status: 'unknown', answer: '', reason: '검산 응답 비어 있음' };
+          if (sameAnswer(pr.answer, ans)) return { status: 'ok', answer: ans };
+          return { status: 'mismatch', answer: ans };
         } catch (e) {
-          console.warn('검산 실패:', e);
-          return { status: 'unknown', answer: '', reason: verifyFailReason(e) };
+          return { status: 'unknown', answer: '', reason: e && e.status ? `HTTP ${e.status}` : '검산 생략됨' };
         }
       }
 
-      // 문제를 만들어 바로 돌려줌 (검산은 startVerification이 뒤에서 함)
-      async function requestVariantProblems(apiKey, subject, difficulty, count, imageObj, angle) {
-        return generateOnce(apiKey, subject, difficulty, count, imageObj, angle);
-      }
 
-      // 검산은 한 문제씩 차례로 (요청이 한꺼번에 몰려 사용량 제한에 걸리는 것을 줄임)
-      let verifyChain = Promise.resolve();
-      function startVerification(apiKey, problems) {
-        problems.forEach(function (pr) { pr.verify = { status: 'pending' }; });
-        renderProblemsView();
-        problems.forEach(function (pr) {
-          verifyChain = verifyChain.then(async function () {
-            const t0 = performance.now();
-            const v = await verifyProblem(apiKey, pr);
-            const verifySec = Math.round((performance.now() - t0) / 1000);
-            // 그 사이 다른 문제로 바뀌었으면 결과를 버림
-            const live = problemsState.find(function (x) { return x.id === pr.id; });
-            if (!live) return;
-            live.verify = v;
-            live.timing = Object.assign({}, live.timing, { verify: verifySec });
-            renderProblemsView();
-            if (currentRecordId) snapshotToHistory(true);
-          });
+      // ============================================================
+      // 6-2. 코드 정답 검산 (AI가 계산 프로그램을 짜고, 브라우저가 직접 실행)
+      // ============================================================
+      const CODE_RUN_TIMEOUT_MS = 8000;
+
+      // 워커에서 실행: 네트워크·저장소 접근을 막고, 시간 초과 시 강제 종료. API 키는 워커에 전달되지 않음.
+      function runSolverCode(code, timeoutMs) {
+        return new Promise(function (resolve) {
+          let worker = null;
+          let url = '';
+          let done = false;
+          let timer = null;
+          function finish(r) {
+            if (done) return;
+            done = true;
+            clearTimeout(timer);
+            try { if (worker) worker.terminate(); } catch (e) {}
+            try { if (url) URL.revokeObjectURL(url); } catch (e) {}
+            resolve(r);
+          }
+          try {
+            const src = [
+              '"use strict";',
+              'const __post = self.postMessage.bind(self);',
+              '["fetch","XMLHttpRequest","WebSocket","EventSource","importScripts","indexedDB","caches","BroadcastChannel","Worker","SharedWorker","postMessage"].forEach(function (k) { try { self[k] = undefined; } catch (e) {} });',
+              'const __code = ' + JSON.stringify(String(code)) + ';',
+              'try {',
+              '  const __r = (new Function(__code + "\\nreturn solve();"))();',
+              '  __post({ ok: true, result: __r });',
+              '} catch (e) { try { __post({ ok: false, error: String((e && e.message) || e) }); } catch (e2) {} }',
+            ].join('\n');
+            url = URL.createObjectURL(new Blob([src], { type: 'text/javascript' }));
+            worker = new Worker(url);
+            worker.onmessage = function (ev) { finish(ev.data && ev.data.ok ? { ok: true, result: ev.data.result } : { ok: false, error: (ev.data && ev.data.error) || '실행 오류' }); };
+            worker.onerror = function (ev) { finish({ ok: false, error: (ev && ev.message) || '실행 오류' }); };
+            timer = setTimeout(function () { finish({ ok: false, error: '계산 시간 초과' }); }, timeoutMs || CODE_RUN_TIMEOUT_MS);
+          } catch (e) {
+            finish({ ok: false, error: '이 브라우저에서 계산 프로그램을 실행할 수 없어요' });
+          }
         });
       }
 
-      // 문제를 만드는 모델 순서 (앞의 모델이 실패하면 다음 모델)
-      function makerModels(difficulty) {
-        const lite = MODEL_CANDIDATES[MODEL_CANDIDATES.length - 1];
-        const useLite = LITE_MAKES_EASY && !carefulMode && appMode !== 'solve' && difficulty !== '심화' && MODEL_CANDIDATES.length > 1;
-        return useLite ? [lite].concat(MODEL_CANDIDATES.filter(function (m) { return m !== lite; })) : MODEL_CANDIDATES;
-      }
-
-      async function generateOnce(apiKey, subject, difficulty, count, imageObj, angle) {
-        let lastErr = null;
-        const models = makerModels(difficulty);
-        const startedAt = performance.now();
-        const failed = [];
-        for (let i = 0; i < models.length; i += 1) {
-          for (let attempt = 0; attempt < 2; attempt += 1) {
-            try {
-              showModelLabel(models[i]);
-              const made = await requestWithModel(models[i], apiKey, subject, difficulty, count, imageObj, angle, attempt > 0);
-              const sec = Math.round((performance.now() - startedAt) / 1000);
-              (made.problems || []).forEach(function (pr) { pr.timing = { make: sec, model: models[i], failed: failed.slice(), careful: carefulMode }; });
-              return made;
-            } catch (err) {
-              lastErr = err;
-              failed.push(models[i] + (err && err.status ? ' ' + err.status : ''));
-              const isParseError = err instanceof SyntaxError;
-              if (isParseError && attempt === 0) {
-                console.warn(models[i] + ' JSON 형식 오류 → 같은 모델로 한 번 더 시도합니다.');
-                continue;
+      // 코드가 돌려준 값을 정답 문자열로 바꿈 (객관식은 ①~⑤)
+      function codeAnswerText(r) {
+        if (!r || typeof r !== 'object') return null;
+        if (r.kind === 'choice') {
+          const n = Math.round(Number(r.value));
+          return n >= 1 && n <= 5 ? '①②③④⑤'.charAt(n - 1) : null;
+        }
+        if (r.kind === 'value') {
+          const v = r.value;
+          if (typeof v === 'number') {
+            if (!isFinite(v)) return null;
+            if (Number.isInteger(v)) return String(v);
+            for (let d = 2; d <= 1000; d += 1) {
+              const p = v * d;
+              if (Math.abs(p - Math.round(p)) < 1e-9 * d) {
+                const num = Math.round(p);
+                return (num < 0 ? '-' : '') + '\\frac{' + Math.abs(num) + '}{' + d + '}';
               }
-              const canFallback = i < models.length - 1;
-              if (canFallback && (isParseError || (err && FALLBACK_STATUSES.indexOf(err.status) !== -1))) {
-                console.warn(models[i] + ' 오류 → 다음 모델로 재시도합니다.');
-                break;
-              }
-              throw err;
             }
+            return String(parseFloat(v.toPrecision(10)));
           }
+          if (typeof v === 'string' && v.trim() && v.length <= 40) return v.trim();
         }
-        throw lastErr;
+        return null;
       }
 
-      // 사진에 풀 수 있는 문제가 있는지 가벼운 모델로 먼저 확인 (없으면 오래 생각하지 않고 바로 알려줌)
-      // 확인 단계 자체가 실패하면 건너뛰고 본 생성을 진행하며, 같은 사진은 한 번만 확인함
-      const PRECHECK_TIMEOUT_MS = 20000;
-      async function precheckImage(apiKey, imageObj) {
-        if (imageObj.checked) return;
-        const controller = new AbortController();
-        const timer = setTimeout(function () { controller.abort(); }, PRECHECK_TIMEOUT_MS);
-        let answer = '';
-        try {
-          const res = await fetch(`${API_BASE}${MODEL_CANDIDATES[MODEL_CANDIDATES.length - 1]}:generateContent?key=${encodeURIComponent(apiKey)}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            signal: controller.signal,
-            body: JSON.stringify({
-              contents: [{
-                role: 'user',
-                parts: [
-                  { inlineData: { mimeType: imageObj.mimeType, data: imageObj.base64Data } },
-                  { text: '이 이미지에 학교 시험 문제나 문제집의 문제·지문(수학, 과학, 국어, 영어, 사회, 역사 등)이 조금이라도 있으면 YES, 전혀 없으면(풍경, 사람, 사물, 빈 종이, 읽을 수 없을 만큼 흐린 사진 등) NO 라고만 답하세요. YES이면 문제 난이도도 함께 적으세요: 여러 단계의 추론이 필요하거나 수능 킬러·준킬러, 고난도 서술·증명 수준이면 YES HARD, 그 외에는 YES EASY. 예: YES HARD' },
-                ],
-              }],
-              generationConfig: { temperature: 0, maxOutputTokens: 256 },
-            }),
-          });
-          if (!res.ok) return;
-          const json = await res.json();
-          const parts = json && json.candidates && json.candidates[0] && json.candidates[0].content && json.candidates[0].content.parts;
-          answer = (parts || []).map(function (p) { return p.text || ''; }).join('').trim().toUpperCase();
-        } catch (e) {
-          return;
-        } finally {
-          clearTimeout(timer);
-        }
-        if (/^NO\b/.test(answer)) {
-          const noProblemErr = new Error('사진에서 풀 수 있는 문제를 찾지 못했어요.');
-          noProblemErr.noProblem = true;
-          throw noProblemErr;
-        }
-        if (/^YES\b/.test(answer)) { imageObj.checked = true; imageObj.hard = /HARD/.test(answer); }
+      const CODE_APPROACH_A = '문제의 정의와 조건을 있는 그대로 코드로 구현하고, 가능한 값을 전수조사하거나 수치 계산(촘촘한 격자, 부호 변화 탐지 등)으로 직접 구하세요.';
+      const CODE_APPROACH_B = '식을 먼저 정리·변형해 해석적으로 풀되(공식 사용 가능), 최종 수치는 반드시 코드로 계산하세요. 구한 값을 문제 조건에 대입해 확인하는 코드도 포함하세요.';
+
+      function buildSolverPrompt(question, approach) {
+        return [
+          '당신은 수학·과학 문제의 정답을 컴퓨터 프로그램으로 직접 계산하는 개발자입니다. 아래 문제의 정답을 구하는 자바스크립트 코드를 작성하세요.',
+          '[문제]',
+          question,
+          '[작성 규칙]',
+          '1. 코드는 solve() 함수 하나를 정의하고, 그 함수가 결과를 return 하게 하세요. 외부 라이브러리·네트워크·DOM은 쓸 수 없습니다. 순수 계산만 하세요.',
+          '2. 정답을 머릿속으로 풀어 return 값에 상수로 박아 넣지 마세요. 문제의 조건을 코드로 구현해 컴퓨터가 계산해서 정답이 나오게 하세요.',
+          '3. 계산 방식: ' + approach,
+          '4. 실수 비교는 1e-9 허용오차로 하세요. 정수·분수 계산이 가능하면 정수 연산을 쓰세요. 반복 범위는 합리적으로 제한하고 8초 안에 끝나야 합니다.',
+          '5. 객관식(①~⑤ 선지)이면 각 선지의 값을 코드에서 계산해 문제 조건에 맞는 선지 번호를 {"kind":"choice","value":번호(1~5)} 로 return 하세요. 주관식이면 {"kind":"value","value":숫자 또는 "분자/분모" 문자열} 로 return 하세요.',
+          '6. 서술형·증명이거나 그림 없이는 계산할 수 없는 문제라면 {"kind":"none"} 을 return 하세요.',
+          '순수 JSON으로만 응답: {"approach":"계산 방식 한 줄 설명","code":"function solve(){ ... }"}',
+        ].join('\n');
       }
 
-      async function requestWithModel(modelName, apiKey, subject, difficulty, count, imageObj, angle, noFigure) {
-        const payload = {
-          contents: [
-            {
-              role: 'user',
-              parts: (imageObj ? [{ inlineData: { mimeType: imageObj.mimeType, data: imageObj.base64Data } }] : []).concat([
-                {
-                  text: appMode === 'solve' ? (solveKind === 'passage' ? buildPassagePrompt(subject) : buildSolvePrompt(subject)) : buildPrompt(subject, difficulty, count, angle, noFigure),
-                },
-              ]),
-            },
-          ],
-          generationConfig: Object.assign({
-            temperature: appMode === 'solve' ? 0.3 : 1.0,
-            maxOutputTokens: 32768,
-            responseMimeType: 'application/json',
-          }, {}),
-        };
-
-        const controller = new AbortController();
-        const isLite = modelName.indexOf('lite') !== -1;
-        const timeoutMs = appMode === 'solve' ? REQUEST_TIMEOUT_MS
-          : carefulMode && !isLite ? HARD_TIMEOUT_MS
-          : isLite ? LITE_TIMEOUT_MS : REQUEST_TIMEOUT_MS;
-        const timer = setTimeout(function () { controller.abort(); }, timeoutMs);
-        let response = null;
-        let responseJson = null;
-        try {
-          response = await fetch(`${API_BASE}${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify(payload),
-            signal: controller.signal,
-          });
+      async function codeCheckProblem(apiKey, modelName, pr) {
+        const runs = await Promise.all([CODE_APPROACH_A, CODE_APPROACH_B].map(async function (ap) {
           try {
-            responseJson = await response.json();
-          } catch (parseErr) {
-            if (parseErr && parseErr.name === 'AbortError') throw parseErr;
-            responseJson = null;
+            const res = await callGeminiJson(apiKey, modelName, buildSolverPrompt(pr.question, ap), null, 0.4, REQUEST_TIMEOUT_MS);
+            const code = res && typeof res.code === 'string' ? res.code : '';
+            if (!code.trim()) return { err: '코드 없음' };
+            const out = await runSolverCode(code, CODE_RUN_TIMEOUT_MS);
+            if (!out.ok) return { err: out.error };
+            if (out.result && out.result.kind === 'none') return { none: true };
+            const text = codeAnswerText(out.result);
+            return text ? { text: text } : { err: '답 형식 오류' };
+          } catch (e) {
+            return { err: e && e.status ? 'HTTP ' + e.status : (e && e.message) || '실패' };
           }
-        } catch (netErr) {
-          if (netErr && netErr.name === 'AbortError') {
-            const timeoutErr = new Error(modelName + ' 모델이 ' + (timeoutMs / 1000) + '초 안에 응답하지 않았습니다.');
-            timeoutErr.status = 408;
-            throw timeoutErr;
-          }
-          throw netErr;
-        } finally {
-          clearTimeout(timer);
+        }));
+        if (stopFlag) return null;
+        const vals = runs.filter(function (r) { return r.text; });
+        if (vals.length === 0) {
+          if (runs.every(function (r) { return r.none; })) return { status: 'none' };
+          const first = runs.find(function (r) { return r.err; });
+          return { status: 'error', reason: first ? first.err : '알 수 없음' };
         }
-
-        if (!response.ok) {
-          const apiErrMsg =
-            (responseJson && responseJson.error && responseJson.error.message) ||
-            `HTTP ${response.status} 요청 오류가 발생했습니다.`;
-          if (isThinkingError(response.status, apiErrMsg)) {
-            useThinking = false;
-            return requestWithModel(modelName, apiKey, subject, difficulty, count, imageObj, angle, noFigure);
-          }
-          const err = new Error(apiErrMsg);
-          err.status = response.status;
-          throw err;
+        const texts = vals.map(function (v) { return v.text; });
+        if (vals.length === 1) {
+          return sameAnswer(pr.answer, texts[0])
+            ? { status: 'single', answers: texts }
+            : { status: 'conflict', answers: texts };
         }
+        if (sameAnswer(texts[0], texts[1])) {
+          return sameAnswer(pr.answer, texts[0])
+            ? { status: 'ok', answers: texts }
+            : { status: 'fixed', answers: texts, newAnswer: texts[0] };
+        }
+        if (sameAnswer(pr.answer, texts[0]) || sameAnswer(pr.answer, texts[1])) return { status: 'partial', answers: texts };
+        return { status: 'conflict', answers: texts };
+      }
 
-        const candidateText =
-          responseJson &&
-          responseJson.candidates &&
-          responseJson.candidates[0] &&
-          responseJson.candidates[0].content &&
-          Array.isArray(responseJson.candidates[0].content.parts)
-            ? responseJson.candidates[0].content.parts
-                .map(function (part) { return part.thought ? '' : (part.text || ''); })
-                .join('\n')
-            : '';
+      async function rewriteStepsForAnswer(apiKey, modelName, pr, answer) {
+        const prompt = [
+          '아래 문제의 정답은 코드 계산으로 확인된 값입니다. 이 정답이 나오도록 풀이 과정을 처음부터 다시 쓰세요.',
+          '학생이 이해하도록 단계별로 계산을 보이고, 마지막 단계에서 정답을 조건에 대입해 확인하세요. 수식은 $...$ 로 쓰세요. 풀이 단계 앞에 번호는 붙이지 마세요.',
+          '[문제]', pr.question,
+          '[확인된 정답]', answer,
+          '[기존 풀이(정답이 틀렸을 수 있음)]', pr.solutionSteps.join('\n'),
+          '순수 JSON으로만 응답: {"solutionSteps": ["단계 1", "단계 2"]}',
+        ].join('\n');
+        const res = await callGeminiJson(apiKey, modelName, prompt, null, 0.2, 90000);
+        return Array.isArray(res && res.solutionSteps)
+          ? res.solutionSteps.map(function (t) { return fixNewlines(String(t)).trim(); }).filter(Boolean)
+          : [];
+      }
 
-        const finishReason =
-          (responseJson && responseJson.candidates && responseJson.candidates[0] && responseJson.candidates[0].finishReason) || '';
-        try {
-          const parsedResult = (appMode === 'solve' ? (solveKind === 'passage' ? parsePassageResponse : parseSolveResponse) : parseModelJsonResponse)(candidateText);
-          if (noFigure && parsedResult.problems) {
-            parsedResult.problems.forEach(function (pr) {
-              if (!pr.figureNote) pr.figureNote = '이번에는 그림 없이 글로만 만들었어요 (이전 시도가 실패해서).';
-            });
+      async function runCodeChecks(apiKey, modelName, items) {
+        for (let i = 0; i < items.length; i += 1) {
+          if (stopFlag) break;
+          const target = items[i];
+          const cc = await codeCheckProblem(apiKey, modelName, target);
+          if (stopFlag || !cc) break;
+          const live = problemsState.find(function (x) { return x.id === target.id; });
+          if (!live) continue;
+          if (cc.status === 'fixed') {
+            cc.oldAnswer = live.answer;
+            live.answer = wrapBareLatex(cc.newAnswer);
+            cc.stepsRewritten = null;
+            live.codeCheck = Object.assign({}, cc, { status: 'fixing' });
+            renderProblemsView();
+            try {
+              const steps = await rewriteStepsForAnswer(apiKey, modelName, live, cc.newAnswer);
+              if (steps.length) { live.solutionSteps = steps; cc.stepsRewritten = true; } else { cc.stepsRewritten = false; }
+            } catch (e) { cc.stepsRewritten = false; }
+            live.codeCheck = cc;
+          } else {
+            live.codeCheck = cc;
           }
-          return parsedResult;
-        } catch (parseErr) {
-          if (parseErr instanceof SyntaxError) {
-            parseErr.message +=
-              ' [' + modelName + ', 종료사유 ' + (finishReason || '없음') + ', ' + candidateText.length + '자, 끝부분: ' +
-              candidateText.slice(-60).replace(/\s+/g, ' ') + ']';
-          }
-          throw parseErr;
+          renderProblemsView();
+          snapshotToHistory(true);
         }
       }
 
       // ============================================================
-      // 4. 문제 카드 렌더링 / 개별·전체 정답·풀이 토글 / 인쇄
+      // 7. 순차 생성 및 렌더링
       // ============================================================
+      function explainError(err) {
+        if (err && err.noProblem) {
+          return '문제가 선명하게 보이도록 다시 촬영하거나 문제 영역만 잘라서 올려 주세요.';
+        }
+        const status = err && err.status;
+        if (!status) {
+          if (err instanceof SyntaxError) {
+            return 'AI 응답 형식(JSON)이 일부 깨졌습니다. 다시 한 번 생성 버튼을 눌러 주세요.';
+          }
+          return '네트워크 연결과 브라우저 콘솔을 확인해 주세요.';
+        }
+        if (status === 400 || status === 401 || status === 403) {
+          return 'API 키가 올바른지(AIzaSy...), 선택한 모델에 접근 권한이 있는지 확인해 주세요.';
+        }
+        if (status === 404) {
+          return '선택한 모델 이름을 API에서 찾지 못했거나 현재 프로젝트에서 사용할 수 없습니다. 다른 모델을 선택해 보세요.';
+        }
+        if (status === 408) {
+          return '요청 시간이 초과되었습니다. 그림 포함 옵션을 끄거나 더 빠른 모델로 시도해 보세요.';
+        }
+        if (status === 413) {
+          return '응답이 너무 길어 완성되지 않았습니다. 문항 수를 줄이거나 그림 포함 옵션을 끄고 다시 시도해 주세요.';
+        }
+        if (status === 429) {
+          return 'API 요청 한도(429)에 도달했습니다. 사용량·요금제 한도를 확인한 뒤 잠시 후 다시 시도하거나 다른 사용 가능한 모델을 선택해 보세요.';
+        }
+        if (status >= 500) {
+          return 'Google AI 서버가 일시적으로 혼잡합니다. 잠시 후 다시 시도해 주세요.';
+        }
+        return '잠시 후 다시 시도해 주세요.';
+      }
+
       function renderProblemsView() {
         if (problemsState.length === 0) {
           problemsList.innerHTML = '';
@@ -1725,38 +1842,54 @@
           .map(function (prob) {
             const hiddenClass = prob.hidden ? 'hidden' : '';
             const btnLabel = prob.hidden ? '정답·풀이 보기' : '정답·풀이 숨기기';
+
             const figureHtml = prob.figureSvg
-              ? `<div data-figure class="mb-4"><div class="flex justify-center"><img alt="문제 그림" class="border border-slate-200 rounded-lg bg-white" style="width:100%;max-width:420px;height:auto" onerror="this.replaceWith(document.createTextNode('(그림을 불러오지 못했어요)'))" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(prob.figureSvg)}"></div><p class="text-[11px] text-slate-400 text-center mt-1">AI가 그린 그림은 참고용이에요. 연결·방향은 꼭 확인하세요.</p></div>`
-              : '';
-            const diagramHtml = prob.diagramSvg
-              ? `<div data-figure class="mb-4 flex justify-center"><img alt="장치 그림" class="border border-slate-200 rounded-lg bg-white" style="width:100%;max-width:420px;height:auto" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(prob.diagramSvg)}"></div>`
+              ? `<div data-figure class="mb-4 flex justify-center"><img alt="정다각형 도형" class="border border-slate-200 rounded-lg bg-white" style="width:100%;max-width:380px;height:auto" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(prob.figureSvg)}"></div>`
               : '';
             const graphHtml = prob.graphSvg
-              ? `<div data-figure class="mb-4 flex justify-center"><img alt="그래프" class="border border-slate-200 rounded-lg bg-white" style="width:100%;max-width:420px;height:auto" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(prob.graphSvg)}"></div>`
+              ? `<div data-figure class="mb-4 flex justify-center"><img alt="좌표 그래프" class="border border-slate-200 rounded-lg bg-white" style="width:100%;max-width:400px;height:auto" src="data:image/svg+xml;charset=utf-8,${encodeURIComponent(prob.graphSvg)}"></div>`
               : '';
-            const figureNoteHtml = prob.figureNote
-              ? `<p class="no-print mb-3 text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">${escapeHtml(prob.figureNote)}</p>`
-              : '';
+
             const vs = prob.verify ? prob.verify.status : '';
             const verifyHtml = vs === 'pending'
-              ? '<p class="no-print mb-3 text-xs text-slate-500">⏳ 검산 중... 정답은 먼저 볼 수 있지만 아직 확인 전이에요.</p>'
+              ? '<p class="no-print mb-3 text-xs text-slate-500">⏳ 추가 AI 검산 중...</p>'
               : vs === 'ok'
-              ? '<p class="no-print mb-3 text-xs text-emerald-700">AI 검산 통과 (틀릴 수 있어요)</p>'
-              : vs
-                ? `<p class="no-print mb-3 text-xs font-bold text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2">${vs === 'mismatch' ? '⚠️ 검산을 통과하지 못했어요. 정답과 문제 조건을 꼭 확인하세요.' : '⚠️ 검산하지 못한 문제예요. 정답을 확인하세요.' + (prob.verify.reason ? ' (이유: ' + escapeHtml(prob.verify.reason) + ')' : '')}</p>`
-                : '';
-            const checkAnswerHtml = vs === 'mismatch' && prob.verify.answer
-              ? `<div class="text-rose-700">검산에서 나온 답: ${escapeHtml(prob.verify.answer)}</div>`
+              ? '<p class="no-print mb-3 text-xs font-semibold text-emerald-700">✅ AI 재풀이 답 일치 (참고용)</p>'
+              : vs === 'mismatch'
+              ? `<p class="no-print mb-3 text-xs font-bold text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">⚠️ 검산 답과 다릅니다 (생성 답: ${escapeHtml(prob.answer)} / 검산 답: ${escapeHtml(prob.verify.answer)}). 풀이를 확인해 주세요.</p>`
+              : vs === 'unknown'
+              ? `<p class="no-print mb-3 text-xs text-slate-400">검산 건너뜀 (${escapeHtml(prob.verify.reason || '')})</p>`
               : '';
-            const tm = prob.timing;
-            const timingHtml = tm
-              ? '<p class="no-print mb-3 text-[11px] text-slate-400">⏱ ' + [
-                  tm.precheck != null ? '사진 확인 ' + tm.precheck + '초' : '',
-                  tm.make != null ? '만들기 ' + tm.make + '초 (' + escapeHtml(prettyModelName(tm.model)) + (tm.careful ? ', 정확하게' : '') + ')' : '',
-                  tm.failed && tm.failed.length ? '실패 후 재시도: ' + escapeHtml(tm.failed.join(', ')) : '',
-                  tm.verify != null ? '검산 ' + tm.verify + '초' : '',
-                ].filter(Boolean).join(' · ') + '</p>'
+
+            const cc = prob.codeCheck || null;
+            const ccs = cc ? cc.status : '';
+            const ccAns = cc && Array.isArray(cc.answers) ? cc.answers.map(function (a) { return escapeHtml(a); }).join(' / ') : '';
+            const codeHtml = ccs === 'pending'
+              ? '<p class="no-print mb-3 text-xs text-slate-500">⏳ 코드로 정답을 계산해 확인하는 중...</p>'
+              : ccs === 'ok'
+              ? '<p class="no-print mb-3 text-xs font-semibold text-emerald-700">✅ 코드 계산으로 정답 확인됨 (프로그램 2개 일치)</p>'
+              : ccs === 'single'
+              ? '<p class="no-print mb-3 text-xs font-semibold text-emerald-700">✔ 코드 계산 1개와 일치 (나머지 1개는 계산 실패)</p>'
+              : ccs === 'partial'
+              ? `<p class="no-print mb-3 text-xs font-bold text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">⚠️ 코드 2개 중 1개만 생성 답과 일치합니다 (코드 답: ${ccAns}). 직접 확인해 주세요.</p>`
+              : ccs === 'fixing'
+              ? `<p class="no-print mb-3 text-xs text-slate-600">🔧 코드 계산이 달라 정답을 고쳤어요 (${escapeHtml(String(cc.oldAnswer || ''))} → ${escapeHtml(String(cc.newAnswer || ''))}). 풀이를 다시 쓰는 중...</p>`
+              : ccs === 'fixed'
+              ? `<p class="no-print mb-3 text-xs font-bold text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">🔧 코드 계산 결과(프로그램 2개 일치)가 생성 답과 달라 정답을 고쳤어요: ${escapeHtml(String(cc.oldAnswer || ''))} → ${escapeHtml(String(cc.newAnswer || ''))}. ${cc.stepsRewritten ? '풀이도 새 정답에 맞게 다시 썼어요.' : '풀이는 이전 정답 기준일 수 있으니 꼭 확인해 주세요.'}</p>`
+              : ccs === 'conflict'
+              ? `<p class="no-print mb-3 text-xs font-bold text-rose-800 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2">⚠️ 코드 계산 결과가 생성 답과 달라 확인이 필요해요 (코드 답: ${ccAns || '없음'} / 생성 답: ${escapeHtml(String(prob.answer || ''))}). 정답을 직접 확인해 주세요.</p>`
+              : ccs === 'none'
+              ? '<p class="no-print mb-3 text-xs text-slate-400">코드로 계산할 수 없는 유형이에요 (코드 검산 안 됨)</p>'
+              : ccs === 'error'
+              ? `<p class="no-print mb-3 text-xs text-slate-400">코드 검산 실패 (${escapeHtml(cc.reason || '')})</p>`
+              : ccs === 'stopped'
+              ? '<p class="no-print mb-3 text-xs text-slate-400">코드 검산 중지됨</p>'
               : '';
+
+            const timingHtml = prob.elapsedSec != null
+              ? `<p class="no-print mb-2 text-[11px] text-slate-400">⏱ 생성 ${prob.elapsedSec}초 · ${escapeHtml(prob.modelUsed || '')}</p>`
+              : '';
+
             const stepsHtml = prob.solutionSteps
               .map(function (step) {
                 return `<p class="leading-relaxed whitespace-pre-line">${escapeHtml(step)}</p>`;
@@ -1791,7 +1924,7 @@
                   ${fmtQuestion(prob.question)}
                 </div>
 
-                ${diagramHtml}${graphHtml}${figureHtml}${figureNoteHtml}${verifyHtml}${timingHtml}
+                ${graphHtml}${figureHtml}${codeHtml}${verifyHtml}${timingHtml}
 
                 <div data-solution class="${hiddenClass} pt-3.5 border-t border-dashed border-slate-200 space-y-2.5 text-xs sm:text-sm text-slate-700">
                   <div class="font-bold text-slate-900">풀이 과정</div>
@@ -1801,7 +1934,6 @@
                   <div class="pt-1.5 font-extrabold text-indigo-900 text-sm">
                     <span class="text-slate-900">정답:</span> ${escapeHtml(prob.answer)}
                   </div>
-                  ${checkAnswerHtml}
                 </div>
               </article>
             `;
@@ -1811,233 +1943,378 @@
         renderEquations(problemsList);
       }
 
-      function explainError(err, apiKey) {
-        if (err && err.noProblem) {
-          return '문제가 선명하게 보이도록 사진을 다시 찍거나, 문제 부분만 잘라서 올려 주세요. 과목을 직접 골랐다면 사진과 맞는지도 확인해 주세요.';
-        }
-        const status = err && err.status;
-        if (!status) {
-          if (err instanceof SyntaxError) {
-            return 'AI 응답이 올바른 JSON이 아니었습니다. 한 번 더 눌러 다시 생성해 보세요. 반복되면 이미지를 문제 부분만 작게 잘라 다시 시도해 보세요.';
-          }
-          if (err instanceof TypeError) {
-            return '서버에 연결하지 못했습니다. 인터넷 연결을 확인하고, 이 파일을 미리보기 창이 아니라 일반 브라우저(Chrome 등)에서 직접 열어 보세요. 미리보기 창은 외부 API 호출을 막는 경우가 많습니다.';
-          }
-          return '잠시 후 다시 시도해 주세요.';
-        }
-        if (status === 400 || status === 401 || status === 403) {
-          if ((apiKey || '').startsWith('AQ')) {
-            return 'Google Cloud(Vertex AI 익스프레스)에서 발급한 AQ... 키는 이 주소에서 작동하지 않습니다. aistudio.google.com/apikey 에서 새 키를 발급해 사용해 보세요.';
-          }
-          return 'API 키가 올바르지 않거나 권한이 없습니다. aistudio.google.com/apikey 에서 발급한 키인지, 앞뒤 공백 없이 복사했는지 확인해 주세요. 이미지 용량이 너무 큰 경우에도 400이 날 수 있습니다.';
-        }
-        if (status === 404) {
-          return '모델을 찾지 못했습니다. 코드 위쪽 MODEL_CANDIDATES의 모델 이름을 최신 모델로 바꿔 주세요.';
-        }
-        if (status === 408) {
-          return '두 모델 모두 시간 안에 응답하지 않았습니다. 서버가 많이 바쁜 상태예요. 잠시 후 다시 시도해 주세요.';
-        }
-        if (status === 429) {
-          return '요청 한도(할당량)를 초과했습니다. 잠시 기다렸다가 다시 시도하거나 AI Studio에서 사용량을 확인해 주세요.';
-        }
-        if (status >= 500) {
-          return 'Google 서버가 혼잡합니다. 잠시 후 다시 시도해 주세요.';
-        }
-        return '키, 할당량, 이미지 크기를 확인한 뒤 다시 시도해 주세요.';
-      }
-
-      const MAX_PROBLEMS = 10;
-      const NUMBER_ANGLES = [
-        '수치를 작은 정수 값으로 바꾸는 방향',
-        '수치를 큰 값이나 소수·분수로 바꾸는 방향',
-        '주어진 값과 조건값의 조합을 바꾸는 방향(문제 구조는 유지)',
-        '음수를 포함할 수 있으면 부호를 바꾸는 방향, 불가능하면 원본과 크기 차이가 큰 값을 쓰는 방향(문제 구조는 유지)',
-        '결과값을 먼저 새로 정하고 그에 맞게 수치를 역으로 정하는 방향(문제 구조는 유지)',
-      ];
-      const TRIPLE_ANGLES = [
-        '수치와 조건을 바꾸는 방향',
-        '문제 상황과 소재를 바꾸는 방향',
-        '묻는 대상이나 풀이 접근을 바꾸는 방향',
-        '주어진 것과 구하는 것을 서로 바꾸는 방향',
-        '보기 판단이나 조건 해석을 요구하는 형태로 바꾸는 방향',
-      ];
-      let activeAction = 'one';
-
-      // total: 만들 문제 수(1, 3, 5), append: 기존 문제 아래에 이어 붙일지
-      async function runGeneration(total, append, action) {
+      async function runGeneration(count, append, action) {
         if (isGenerating) return;
         hideErrorBox();
 
         const apiKey = apiKeyInput.value.trim();
         apiKeyInput.value = apiKey;
-
         if (!apiKey) {
-          showErrorBox(
-            'API 키가 입력되지 않았습니다.',
-            '상단 API 키 입력란에 키를 입력하고 저장한 뒤 다시 시도해 주세요.'
-          );
+          showErrorBox('API 키가 입력되지 않았습니다.', '상단 API 키 입력란에 키를 입력하고 저장한 뒤 다시 시도해 주세요.');
           showToast('API 키를 먼저 입력해 주세요.', true);
           return;
         }
 
         if (appMode !== 'wrong' && (!uploadedImageData || !uploadedImageData.base64Data)) {
-          showErrorBox(
-            '원본 문제 이미지가 없습니다.',
-            '파일 선택, 드래그 앤 드롭, 또는 붙여넣기로 문제 이미지를 먼저 추가해 주세요.'
-          );
+          showErrorBox('원본 문제 이미지가 없습니다.', '파일 선택, 드래그 앤 드롭, 또는 Ctrl+V로 문제 이미지를 먼저 추가해 주세요.');
           showToast('문제 이미지를 먼저 추가해 주세요.', true);
           return;
         }
 
-        if (append && problemsState.length + total > MAX_PROBLEMS) {
-          showToast(`문제는 최대 ${MAX_PROBLEMS}개까지 모을 수 있어요.`, true);
+        if (append && problemsState.length + count > 10) {
+          showToast('문제는 최대 10개까지 모을 수 있어요.', true);
           return;
         }
 
         const subject = subjectSelect.value;
         const difficulty = difficultySelect.value;
+        const mode = modeSelect.value;
+        const scope = scopeInput.value.trim();
+        const engType = englishTypeSelect.value;
+        const withFigures = includeFigureCheck.checked;
+        const doVerify = verifyCheck.checked;
+        const doCode = codeCheck.checked && (subject === '수학' || subject === '과학');
+        const chosenModel = modelSelect.value;
+        const temp = difficulty === '심화' ? 0.35 : 0.65;
+
         if (appMode === 'wrong') {
           const unit = unitInput.value.trim();
           if (!unit) {
-            showErrorBox('단원을 입력해 주세요.', '예: 함수, 이차방정식, 광합성처럼 오답 문제를 만들 단원을 적어 주세요.');
-            showToast('단원을 입력해 주세요.', true);
+            showErrorBox('단원을 입력해 주세요.', '오답 문제를 만들 단원명을 적어 주세요.');
             return;
           }
           const found = matchingNotes(subject, unit);
           if (!found.length) {
-            showErrorBox(
-              "'" + unit + "' 단원으로 저장된 " + subject + ' 풀이 기록이 없어요.',
-              '문제 해설기에서 해당 단원 문제를 풀어보면 기록이 쌓여요. 단원 이름을 더 짧게(예: 함수) 입력하거나 과목이 맞는지 확인해 보세요.'
-            );
-            showToast('저장된 풀이 기록이 없어요.', true);
+            showErrorBox(`'${unit}' 단원의 ${subject} 풀이 기록이 없습니다.`, '문제 해설기에서 해당 단원 문제를 먼저 풀어보면 기록이 저장됩니다.');
             return;
           }
           currentUnit = unit;
           currentWrongNotes = found;
-          showToast('풀이 기록 ' + found.length + '개를 참고해 만들어요.');
         }
-        currentMode = modeSelect.value;
-        currentScope = scopeInput.value.trim().slice(0, 200);
-        currentEnglishType = englishTypeSelect.value;
 
         activeAction = action;
         setLoadingState(true);
-        try {
-          carefulMode = !!(document.getElementById('carefulCheck') && document.getElementById('carefulCheck').checked);
-          let precheckSec = null;
-          if (appMode !== 'wrong' && !uploadedImageData.checked) {
-            const p0 = performance.now();
-            await precheckImage(apiKey, uploadedImageData);
-            precheckSec = Math.round((performance.now() - p0) / 1000);
-          }
-          if (appMode !== 'wrong' && uploadedImageData.hard && !carefulMode) {
-            carefulMode = true;
-            showToast('원본이 어려운 문제로 보여서 정확한 모델로 천천히 만들어요.');
-          }
-          const angles = total > 1 ? (appMode === 'wrong' || currentMode === '동일 유형' ? TRIPLE_ANGLES : NUMBER_ANGLES).slice(0, total) : [''];
-          let done = 0;
-          let firstError = null;
 
-          // 한 문제가 끝날 때마다 바로 화면에 추가
-          const show = function (result) {
-            const isFirst = done === 0;
-            done += 1;
-            if (isFirst && !append) {
-              problemsState = [];
-              globalSolutionsHidden = false;
-              toggleGlobalSolutionsBtn.textContent = '정답·풀이 숨기기';
-              recognizedSummaryBox.classList.add('hidden');
+        if (!append) {
+          problemsState = [];
+          globalSolutionsHidden = false;
+          toggleGlobalSolutionsBtn.textContent = '정답·풀이 숨기기';
+          recognizedSummaryBox.classList.add('hidden');
+        }
+
+        const createdItems = [];
+
+        try {
+          for (let step = 1; step <= count; step += 1) {
+            if (stopFlag) break;
+
+            if (count > 1) {
+              generateTripleBtn.textContent = `순차 생성 중 (${step}/${count})...`;
             }
-            if (!append && result.sourceSummary && recognizedSummaryBox.classList.contains('hidden')) {
-              recognizedSummaryText.textContent = result.sourceSummary;
+
+            const t0 = performance.now();
+            const prompt = buildVariantPrompt(subject, difficulty, mode, 1, scope, engType, withFigures);
+            const parsed = await callGeminiJson(
+              apiKey,
+              chosenModel,
+              prompt,
+              appMode === 'wrong' ? null : uploadedImageData,
+              temp,
+              REQUEST_TIMEOUT_MS
+            );
+
+            if (parsed && parsed.recognized === false) {
+              const noProbErr = new Error('사진에서 풀 수 있는 문제를 찾지 못했어요.');
+              noProbErr.noProblem = true;
+              throw noProbErr;
+            }
+            if (!parsed || !Array.isArray(parsed.problems) || parsed.problems.length === 0) {
+              throw new Error('생성된 문제 데이터가 비어 있습니다.');
+            }
+
+            const elapsedSec = Math.round((performance.now() - t0) / 100) / 10;
+
+            if (!append && step === 1 && parsed.sourceSummary) {
+              recognizedSummaryText.textContent = fixNewlines(parsed.sourceSummary).trim();
               renderEquations(recognizedSummaryText);
               recognizedSummaryBox.classList.remove('hidden');
             }
-            result.problems.forEach(function (pr) {
-              if (precheckSec !== null) pr.timing = Object.assign({}, pr.timing, { precheck: precheckSec });
-              pr.hidden = globalSolutionsHidden;
-              previousQuestions.push(String(pr.question || '').slice(0, 300));
-            });
+
+            const item = parsed.problems[0];
+            const steps = Array.isArray(item.solutionSteps)
+              ? item.solutionSteps.map(function (s) { return fixNewlines(s).trim(); }).filter(Boolean)
+              : [String(item.solution || '').trim()].filter(Boolean);
+
+            const qText = fixNewlines(item.question).trim();
+            previousQuestions.push(qText.slice(0, 220));
             previousQuestions = previousQuestions.slice(-6);
 
-            problemsState = problemsState.concat(result.problems);
+            const newProb = {
+              id: `prob-${Date.now()}-${step}-${Math.random().toString(36).slice(2, 6)}`,
+              number: 0,
+              topic: String(item.topic || '핵심 유형').trim(),
+              question: qText,
+              figureSvg: withFigures ? buildPolygonSvg(item) : '',
+              graphSvg: withFigures ? buildGraphSvg(item) : '',
+              solutionSteps: steps.length ? steps : ['풀이를 확인해 주세요.'],
+              answer: wrapBareLatex(fixNewlines(item.answer).trim()),
+              hidden: globalSolutionsHidden,
+              elapsedSec: elapsedSec,
+              modelUsed: chosenModel,
+              verify: doVerify ? { status: 'pending' } : null,
+              codeCheck: doCode ? { status: 'pending' } : null,
+            };
+
+            createdItems.push(newProb);
+            problemsState = problemsState.concat([newProb]);
             problemsState.forEach(function (pr, i) { pr.number = i + 1; });
+
             renderProblemsView();
-            startVerification(apiKey, result.problems);
-            addMoreBtn.disabled = true;
-            // 첫 문제는 새 기록으로, 그 다음부터는 같은 기록에 이어서 저장
-            snapshotToHistory(append || !isFirst);
-
-            if (append && isFirst) {
-              const cards = problemsList.querySelectorAll('article.problem-card');
-              if (cards.length) cards[cards.length - 1].scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-            if (total > 1 && done < angles.length) {
-              generateTripleBtn.textContent = `${done}/${angles.length} 완성, 나머지 만드는 중...`;
-              showToast(`${done}번째 문제가 나왔어요.`);
-            }
-          };
-
-          await Promise.all(
-            angles.map(function (angle) {
-              return requestVariantProblems(apiKey, subject, difficulty, 1, appMode === 'wrong' ? null : uploadedImageData, angle)
-                .then(show)
-                .catch(function (e) {
-                  console.warn('문제 생성 실패:', e);
-                  if (!firstError) firstError = e;
-                });
-            })
-          );
-          if (done === 0) {
-            throw firstError;
+            snapshotToHistory(append || step > 1);
           }
 
-          if (done < angles.length) {
-            showToast(`${angles.length}문항 중 ${done}문항만 생성되었습니다.`, true);
-          } else {
-            showToast(`변형 문제 ${done}문항이 생성되었습니다.`);
+          if (createdItems.length > 0) {
+            showToast(`변형 문제 ${createdItems.length}문항이 순차 생성되었습니다.`);
           }
+
+          if (append && createdItems.length > 0) {
+            const cards = problemsList.querySelectorAll('article.problem-card');
+            if (cards.length) cards[cards.length - 1].scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+
+          if (doCode && !stopFlag) {
+            await runCodeChecks(apiKey, chosenModel, createdItems);
+          }
+
+          if (doVerify && !stopFlag) {
+            for (let i = 0; i < createdItems.length; i += 1) {
+              if (stopFlag) break;
+              const target = createdItems[i];
+              const vResult = await verifyProblemOptional(apiKey, chosenModel, target);
+              const live = problemsState.find(function (x) { return x.id === target.id; });
+              if (live) {
+                live.verify = vResult;
+                renderProblemsView();
+                snapshotToHistory(true);
+              }
+            }
+          }
+          if (!stopFlag) notifyDone(true, '문제가 완성됐어요!');
         } catch (err) {
-          console.error('변형 문제 생성 오류:', err);
+          if (stopFlag) return;
+          notifyDone(false, '문제 생성 중 오류가 났어요');
+          console.error('문제 생성 오류:', err);
           const detailMsg = err && err.message ? err.message : '알 수 없는 오류가 발생했습니다.';
-          showErrorBox(
-            (err && err.status ? '[HTTP ' + err.status + '] ' : '') + detailMsg,
-            explainError(err, apiKey)
-          );
+          showErrorBox((err && err.status ? `[HTTP ${err.status}] ` : '') + detailMsg, explainError(err));
           showToast('문제 생성 중 오류가 발생했습니다.', true);
         } finally {
           setLoadingState(false);
         }
       }
 
+      // ============================================================
+      // 8. 문제 해설기
+      // ============================================================
+      async function runSolve(kind) {
+        if (isGenerating) return;
+        solveKind = kind === 'passage' ? 'passage' : 'problem';
+        hideErrorBox();
+
+        const apiKey = apiKeyInput.value.trim();
+        apiKeyInput.value = apiKey;
+        if (!apiKey) {
+          showErrorBox('API 키가 입력되지 않았습니다.', '상단 API 키 입력란에 키를 입력하고 저장한 뒤 다시 시도해 주세요.');
+          return;
+        }
+        if (!uploadedImageData || !uploadedImageData.base64Data) {
+          showErrorBox('원본 문제 이미지가 없습니다.', '문제 이미지를 먼저 추가해 주세요.');
+          return;
+        }
+
+        const chosenSubject = subjectSelect.value;
+        const chosenModel = modelSelect.value;
+        setLoadingState(true);
+        const t0 = performance.now();
+
+        try {
+          if (solveKind === 'passage') {
+            const parsed = await callGeminiJson(apiKey, chosenModel, buildPassagePrompt(chosenSubject), uploadedImageData, 0.2, REQUEST_TIMEOUT_MS);
+            if (parsed && parsed.recognized === false) {
+              const e = new Error('사진에서 지문을 찾지 못했어요.');
+              e.noProblem = true;
+              throw e;
+            }
+            const elapsedSec = Math.round((performance.now() - t0) / 100) / 10;
+            renderPassage(parsed, elapsedSec);
+            showToast(`지문 해설이 완성되었어요 (${elapsedSec}초).`);
+            return;
+          }
+
+          const parsed = await callGeminiJson(apiKey, chosenModel, buildSolvePrompt(chosenSubject), uploadedImageData, 0.2, REQUEST_TIMEOUT_MS);
+          if (parsed && parsed.recognized === false) {
+            const e = new Error('사진에서 풀 수 있는 문제를 찾지 못했어요.');
+            e.noProblem = true;
+            throw e;
+          }
+          if (!parsed || !Array.isArray(parsed.solutionSteps) || !parsed.solutionSteps.length) {
+            throw new Error('풀이 데이터가 비어 있습니다.');
+          }
+
+          const list = function (a) {
+            return (Array.isArray(a) ? a : []).map(function (t) { return fixNewlines(t).trim(); }).filter(Boolean);
+          };
+          const validSubjects = ['수학', '과학', '영어', '국어', '사회', '역사'];
+          const parsedSub = String(parsed.subject || '').trim();
+          const finalSubject = chosenSubject === '자동 인식'
+            ? (validSubjects.indexOf(parsedSub) !== -1 ? parsedSub : '')
+            : chosenSubject;
+
+          const result = {
+            problemText: fixNewlines(parsed.problemText).trim(),
+            subject: finalSubject,
+            unit: fixNewlines(parsed.unit).trim().slice(0, 20),
+            concepts: list(parsed.concepts),
+            solutionSteps: list(parsed.solutionSteps),
+            answer: wrapBareLatex(fixNewlines(parsed.answer).trim()),
+            tips: list(parsed.tips),
+            elapsedSec: Math.round((performance.now() - t0) / 100) / 10,
+          };
+
+          renderSolve(result);
+
+          if (verifyCheck.checked && result.problemText && !stopFlag) {
+            result.checkNote = '⏳ 정답 재확인 중...';
+            renderSolve(result);
+            const v = await verifyProblemOptional(apiKey, chosenModel, { question: result.problemText, answer: result.answer });
+            if (v.status === 'ok') {
+              result.checkNote = '✅ AI 재풀이 답이 일치합니다 (참고용 · 정답 보장은 아님).';
+            } else if (v.status === 'mismatch') {
+              result.checkNote = `⚠️ 재검산 답(${v.answer})과 차이가 있습니다. 풀이를 확인해 주세요.`;
+            } else {
+              result.checkNote = '';
+            }
+            renderSolve(result);
+          }
+
+          if (finalSubject) {
+            addNote(result, finalSubject);
+            showToast(`풀이가 완성되었어요 (${result.elapsedSec}초 · ${finalSubject} 기록 저장).`);
+          } else {
+            showToast(`풀이가 완성되었어요 (${result.elapsedSec}초).`);
+          }
+          notifyDone(true, '풀이가 완성됐어요!');
+        } catch (err) {
+          if (stopFlag) return;
+          notifyDone(false, '풀이 중 오류가 났어요');
+          console.error('문제 풀이 오류:', err);
+          const detailMsg = err && err.message ? err.message : '알 수 없는 오류가 발생했습니다.';
+          showErrorBox((err && err.status ? `[HTTP ${err.status}] ` : '') + detailMsg, explainError(err));
+          showToast('문제 풀이 중 오류가 발생했습니다.', true);
+        } finally {
+          setLoadingState(false);
+        }
+      }
+
+      function renderSolve(r) {
+        const chips = r.concepts.map(function (c) {
+          return '<span class="inline-block text-xs font-semibold text-slate-700 bg-slate-100 border border-slate-200 rounded-full px-2.5 py-1">' + escapeHtml(c) + '</span>';
+        }).join(' ');
+        const subjChip = r.subject ? '<span class="inline-block text-xs font-bold text-slate-700 bg-slate-200 rounded-full px-2.5 py-1">과목 · ' + escapeHtml(r.subject) + '</span> ' : '';
+        const unitChip = subjChip + (r.unit ? '<span class="inline-block text-xs font-bold text-white bg-indigo-600 rounded-full px-2.5 py-1">단원 · ' + escapeHtml(r.unit) + '</span> ' : '');
+        const steps = r.solutionSteps.map(function (t) {
+          return '<li class="whitespace-pre-line leading-relaxed">' + escapeHtml(String(t).replace(/^\s*(단계\s*)?\d+\s*[.:)]\s*/, '')) + '</li>';
+        }).join('');
+        const tips = r.tips.length
+          ? '<div class="mt-5 rounded-xl bg-amber-50 border border-amber-200 px-4 py-3"><p class="text-xs font-bold text-amber-800 mb-1">주의할 점</p><ul class="list-disc pl-5 text-sm text-amber-900 space-y-1">' +
+            r.tips.map(function (t) { return '<li>' + escapeHtml(t) + '</li>'; }).join('') + '</ul></div>'
+          : '';
+        solveResult.innerHTML =
+          '<article class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm">' +
+          '<div class="flex items-center justify-between mb-2"><p class="text-xs font-bold text-indigo-600">인식한 문제</p><span class="text-[11px] text-slate-400">⏱ ' + r.elapsedSec + '초</span></div>' +
+          (r.problemText ? '<div class="whitespace-pre-line text-slate-900 font-semibold leading-relaxed mb-5">' + fmtQuestion(r.problemText) + '</div>' : '') +
+          ((unitChip || chips) ? '<div class="flex flex-wrap gap-2 mb-5">' + unitChip + chips + '</div>' : '') +
+          '<p class="text-sm font-bold text-slate-800 mb-2">풀이 과정</p><ol class="list-decimal pl-5 space-y-2 text-slate-800">' + steps + '</ol>' +
+          (r.checkNote ? '<div class="mt-4 rounded-xl bg-slate-50 border border-slate-200 px-4 py-2 text-xs text-slate-700">' + escapeHtml(r.checkNote) + '</div>' : '') +
+          (r.answer ? '<div class="mt-5 rounded-xl bg-indigo-50 border border-indigo-200 px-4 py-3 font-bold text-indigo-900">정답: ' + escapeHtml(r.answer) + '</div>' : '') +
+          tips + '</article>';
+        renderEquations(solveResult);
+        solveSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function renderPassage(parsed, elapsedSec) {
+        const text = function (t) { return fixNewlines(t == null ? '' : String(t)).trim(); };
+        const list = function (a) { return (Array.isArray(a) ? a : []).map(text).filter(Boolean); };
+        const sentences = (Array.isArray(parsed && parsed.sentences) ? parsed.sentences : [])
+          .map(function (x) { return { original: text(x && x.original), korean: text(x && x.korean) }; })
+          .filter(function (x) { return x.original || x.korean; });
+        const vocab = (Array.isArray(parsed && parsed.vocab) ? parsed.vocab : [])
+          .map(function (x) { return { term: text(x && x.term), meaning: text(x && x.meaning) }; })
+          .filter(function (x) { return x.term; });
+
+        const sec = function (title, body) {
+          return body ? '<div class="mt-5"><p class="text-sm font-bold text-slate-800 mb-2">' + title + '</p>' + body + '</div>' : '';
+        };
+        const ul = function (arr, cls) {
+          return arr.length ? '<ul class="' + cls + '">' + arr.map(function (t) { return '<li class="whitespace-pre-line leading-relaxed">' + escapeHtml(t) + '</li>'; }).join('') + '</ul>' : '';
+        };
+        const sentencesHtml = sentences.length
+          ? '<div class="space-y-3">' + sentences.map(function (x, i) {
+              return '<div class="rounded-xl border border-slate-200 px-4 py-3"><p class="text-xs font-bold text-slate-400 mb-1">' + (i + 1) + '</p>' +
+                '<p class="font-semibold text-slate-900 leading-relaxed">' + escapeHtml(x.original) + '</p>' +
+                '<p class="text-slate-600 leading-relaxed mt-1">' + escapeHtml(x.korean) + '</p></div>';
+            }).join('') + '</div>'
+          : '';
+        const vocabHtml = vocab.length
+          ? '<ul class="grid sm:grid-cols-2 gap-x-6 gap-y-1 text-sm">' + vocab.map(function (v) {
+              return '<li><b class="text-slate-900">' + escapeHtml(v.term) + '</b> <span class="text-slate-600">' + escapeHtml(v.meaning) + '</span></li>';
+            }).join('') + '</ul>'
+          : '';
+
+        solveResult.innerHTML =
+          '<article class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm">' +
+          '<div class="flex items-center justify-between mb-2"><p class="text-xs font-bold text-indigo-600">지문 해설</p><span class="text-[11px] text-slate-400">⏱ ' + elapsedSec + '초</span></div>' +
+          (text(parsed.summary) ? '<p class="text-slate-900 font-semibold leading-relaxed whitespace-pre-line">' + escapeHtml(text(parsed.summary)) + '</p>' : '') +
+          (text(parsed.theme) ? '<div class="mt-4 rounded-xl bg-indigo-50 border border-indigo-200 px-4 py-3 font-bold text-indigo-900">주제 · ' + escapeHtml(text(parsed.theme)) + '</div>' : '') +
+          sec('글의 구조', ul(list(parsed.structure), 'list-decimal pl-5 space-y-1.5 text-slate-800')) +
+          sec('문장별 해석', sentencesHtml) +
+          sec('핵심 어휘·표현', vocabHtml) +
+          sec('알아둘 포인트', ul(list(parsed.points), 'list-disc pl-5 space-y-1.5 text-slate-800')) +
+          '</article>';
+        solveSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      // ============================================================
+      // 9. 이벤트 연결
+      // ============================================================
       passageBtn.addEventListener('click', function () { runSolve('passage'); });
       generateBtn.addEventListener('click', function () {
-        if (appMode === 'solve') { runSolve('problem'); } else { runGeneration(1, false, 'one'); }
+        if (appMode === 'solve') runSolve('problem');
+        else runGeneration(1, false, 'one');
       });
-      generateTripleBtn.addEventListener('click', function () { runGeneration(Number(multiCountSelect.value), false, 'triple'); });
+      generateTripleBtn.addEventListener('click', function () {
+        runGeneration(Number(multiCountSelect.value), false, 'triple');
+      });
       multiCountSelect.addEventListener('change', function () {
-        generateTripleBtn.textContent = multiCountSelect.value + '문제 동시에 만들기';
+        generateTripleBtn.textContent = multiCountSelect.value + '문제 한 번에 만들기';
       });
-      addMoreBtn.addEventListener('click', function () { runGeneration(1, true, 'more'); });
+      addMoreBtn.addEventListener('click', function () {
+        runGeneration(1, true, 'more');
+      });
 
-      // 개별 문항 정답·풀이 토글
       problemsList.addEventListener('click', function (e) {
         const btn = e.target.closest('button[data-action="toggle-one"]');
         if (!btn) return;
         const card = btn.closest('article[data-id]');
         if (!card) return;
         const id = card.getAttribute('data-id');
-
         problemsState = problemsState.map(function (prob) {
-          if (prob.id !== id) return prob;
-          return Object.assign({}, prob, { hidden: !prob.hidden });
+          return prob.id === id ? Object.assign({}, prob, { hidden: !prob.hidden }) : prob;
         });
         renderProblemsView();
       });
 
-      // 전체 정답·풀이 보기/숨기기 토글
       toggleGlobalSolutionsBtn.addEventListener('click', function () {
-        if (problemsState.length === 0) return;
+        if (!problemsState.length) return;
         globalSolutionsHidden = !globalSolutionsHidden;
         problemsState = problemsState.map(function (prob) {
           return Object.assign({}, prob, { hidden: globalSolutionsHidden });
@@ -2046,31 +2323,28 @@
         renderProblemsView();
       });
 
-      // 그림 보기/숨기기 토글
       const toggleFiguresBtn = document.getElementById('toggleFiguresBtn');
       toggleFiguresBtn.addEventListener('click', function () {
-        if (problemsState.length === 0) return;
+        if (!problemsState.length) return;
         const hidden = problemsList.classList.toggle('figures-hidden');
         toggleFiguresBtn.textContent = hidden ? '그림 보기' : '그림 숨기기';
         toggleFiguresBtn.setAttribute('aria-pressed', String(hidden));
       });
 
-      // 인쇄 / PDF 저장
       printSheetBtn.addEventListener('click', function () {
-        if (problemsState.length === 0) {
+        if (!problemsState.length) {
           showToast('인쇄할 변형 문제가 아직 없습니다.', true);
           return;
         }
         const todayStr = new Date().toLocaleDateString('ko-KR');
         printMetaText.textContent = `${subjectSelect.value} · ${difficultySelect.value} · ${problemsState.length}문항 · ${todayStr}`;
-        window.print();
+        showToast('인쇄 창에서 [PDF로 저장] 또는 공유 → [파일에 저장]을 선택하세요.');
+        setTimeout(function () { window.print(); }, 300);
       });
 
-      // PDF 바로 다운로드: 문제 카드를 하나씩 이미지로 만들어 A4 쪽에 차례로 배치
-      // (정답·풀이가 숨김 상태면 문제만 저장됩니다)
       const downloadPdfBtn = document.getElementById('downloadPdfBtn');
       downloadPdfBtn.addEventListener('click', async function () {
-        if (problemsState.length === 0) {
+        if (!problemsState.length) {
           showToast('저장할 변형 문제가 아직 없습니다.', true);
           return;
         }
@@ -2103,7 +2377,6 @@
               y += totalH + 4;
               return;
             }
-            // 한 쪽보다 긴 카드는 쪽 단위로 잘라서 이어 붙임
             if (y > MARGIN) { pdf.addPage(); y = MARGIN; }
             const sliceH = Math.floor(CONTENT_H * pxPerMm);
             for (let sy = 0; sy < canvas.height; sy += sliceH) {
@@ -2118,7 +2391,6 @@
             }
           }
 
-          // 제목 줄 (캔버스에 직접 그려 한글 폰트 문제를 피함)
           const head = document.createElement('canvas');
           head.width = 1400;
           head.height = 150;
@@ -2162,8 +2434,6 @@
         }
       });
 
-      // ---- 최근 만든 문제 저장 (이 기기 브라우저 localStorage, 최대 3개) ----
-      const HISTORY_KEY = 'variantHistory.v1';
       const MAX_HISTORY = 3;
       const historyPanel = document.getElementById('historyPanel');
       const historyList = document.getElementById('historyList');
@@ -2171,35 +2441,32 @@
 
       function loadHistory() {
         try {
-          const raw = localStorage.getItem(HISTORY_KEY);
+          const raw = localStorage.getItem(historyKey());
           const arr = raw ? JSON.parse(raw) : [];
           return Array.isArray(arr) ? arr : [];
-        } catch (e) {
-          return [];
-        }
+        } catch (e) { return []; }
       }
 
       function saveHistory(arr) {
         let list = arr.slice(0, MAX_HISTORY);
         while (list.length) {
           try {
-            localStorage.setItem(HISTORY_KEY, JSON.stringify(list));
+            localStorage.setItem(historyKey(), JSON.stringify(list));
             return;
-          } catch (e) {
-            list = list.slice(0, -1); // 공간이 부족하면 가장 오래된 것부터 지움
-          }
+          } catch (e) { list = list.slice(0, -1); }
         }
-        try { localStorage.removeItem(HISTORY_KEY); } catch (e2) { /* 저장소를 못 쓰는 환경 */ }
+        try { localStorage.removeItem(historyKey()); } catch (e2) {}
       }
 
       function snapshotToHistory(append) {
         if (!problemsState.length) return;
+        const prev = append && currentRecordId ? loadHistory().find(function (r) { return r.id === currentRecordId; }) : null;
         const rec = {
           id: append && currentRecordId ? currentRecordId : String(Date.now()),
-          savedAt: Date.now(),
-          subject: subjectSelect.value,
-          difficulty: difficultySelect.value,
-          mode: modeSelect.value,
+          savedAt: prev ? prev.savedAt : Date.now(),
+          subject: prev ? prev.subject : subjectSelect.value,
+          difficulty: prev ? prev.difficulty : difficultySelect.value,
+          mode: prev ? prev.mode : modeSelect.value,
           summary: recognizedSummaryBox.classList.contains('hidden') ? '' : recognizedSummaryText.textContent,
           problems: problemsState,
         };
@@ -2239,22 +2506,21 @@
           showToast('삭제했어요.');
           return;
         }
-
         if (isGenerating) return;
         const rec = list.find(function (r) { return r.id === id; });
         if (!rec || !Array.isArray(rec.problems)) return;
 
-        const oldScience = ['물리', '화학', '생명과학', '지구과학'].indexOf(rec.subject) !== -1;
-        subjectSelect.value = oldScience ? '과학' : rec.subject;
+        subjectSelect.value = rec.subject;
         updateModeLabels();
         difficultySelect.value = rec.difficulty;
         if (Array.prototype.some.call(modeSelect.options, function (o) { return o.value === rec.mode; })) {
           modeSelect.value = rec.mode;
         }
-        problemsState = rec.problems;
-        problemsState.forEach(function (pr) {
-          pr.hidden = false;
-          if (pr.verify && pr.verify.status === 'pending') pr.verify = { status: 'unknown', answer: '', reason: '검산이 끝나기 전에 닫혔어요' };
+        problemsState = rec.problems.map(function (pr) {
+          const copy = Object.assign({}, pr, { hidden: false });
+          if (copy.codeCheck && (copy.codeCheck.status === 'pending' || copy.codeCheck.status === 'fixing')) copy.codeCheck = { status: 'stopped' };
+          if (copy.verify && copy.verify.status === 'pending') copy.verify = { status: 'unknown', answer: '', reason: '중단됨' };
+          return copy;
         });
         globalSolutionsHidden = false;
         toggleGlobalSolutionsBtn.textContent = '정답·풀이 숨기기';
@@ -2270,32 +2536,27 @@
         problemsList.scrollIntoView({ behavior: 'smooth', block: 'start' });
         showToast('저장된 문제를 불러왔어요.');
       });
-
       renderHistory();
 
-      // ---- 풀이 기록 (이 기기 브라우저 localStorage, 최대 100개) ----
-      const NOTES_KEY = 'wrongNotes.v1';
       const MAX_NOTES = 100;
+      let currentUnit = '';
+      let currentWrongNotes = [];
 
       function loadNotes() {
         try {
-          const raw = localStorage.getItem(NOTES_KEY);
+          const raw = localStorage.getItem(notesKey());
           const arr = raw ? JSON.parse(raw) : [];
           return Array.isArray(arr) ? arr : [];
-        } catch (e) {
-          return [];
-        }
+        } catch (e) { return []; }
       }
 
       function saveNotes(arr) {
         let list = arr.slice(0, MAX_NOTES);
         while (list.length) {
           try {
-            localStorage.setItem(NOTES_KEY, JSON.stringify(list));
+            localStorage.setItem(notesKey(), JSON.stringify(list));
             return;
-          } catch (e) {
-            list = list.slice(0, -1);
-          }
+          } catch (e) { list = list.slice(0, -1); }
         }
       }
 
@@ -2314,10 +2575,6 @@
         saveNotes([note].concat(loadNotes()));
       }
 
-      // 과목이 같고, 단원이 기록과 겹치는 것만 (최근 6개)
-      // - 입력한 단원이 기록의 개념이나 문제에 들어 있거나(함수 → 이차함수 기록),
-      // - 기록의 개념이 입력한 단원 안에 들어 있으면(이차함수 → '함수' 기록) 찾음
-      // 쉼표(,)로 여러 단원을 쓰면 하나라도 맞는 기록을 찾고, 띄어쓰기는 무시함
       function matchingNotes(subject, unit) {
         const norm = function (t) { return String(t).toLowerCase().replace(/\s+/g, ''); };
         const alts = unit.split(/[,·/]+/).map(norm).filter(Boolean);
@@ -2331,15 +2588,6 @@
         }).slice(0, 6);
       }
 
-      // 모든 과목의 단원 목록을 한 줄로 (과목 자동 인식 때 같은 이름을 다시 쓰게 하는 용도)
-      function collectAllUnits() {
-        return ['수학', '과학', '영어', '국어', '사회', '역사'].map(function (sub) {
-          const u = collectUnits(sub).slice(0, 10);
-          return u.length ? sub + ': ' + u.join(', ') : '';
-        }).filter(Boolean).join(' / ');
-      }
-
-      // 이 과목에서 이미 쓴 단원 이름들 (해설기가 같은 이름을 다시 쓰도록 알려주는 용도)
       function collectUnits(subject) {
         const seen = {};
         const out = [];
@@ -2353,7 +2601,6 @@
         return out.slice(0, 20);
       }
 
-      // 이 과목의 저장된 풀이 기록에서 핵심 개념(키워드)을 모아 많이 나온 순으로 정리
       function collectKeywords(subject) {
         const map = {};
         loadNotes().forEach(function (n) {
@@ -2371,41 +2618,10 @@
         });
       }
 
-      function renderNotesInfo() {
-        const all = loadNotes();
-        const sub = subjectSelect.value;
-        const cnt = all.filter(function (n) { return n.subject === sub; }).length;
-        notesInfo.textContent = '저장된 풀이 기록: 전체 ' + all.length + '개 · ' + sub + ' ' + cnt + '개 (이 기기의 브라우저에만 저장, 최대 ' + MAX_NOTES + '개)';
-        const kws = collectKeywords(sub).slice(0, 24);
-        keywordList.innerHTML = kws.length
-          ? '<span class="w-full text-xs font-bold text-slate-700">검색 가능한 키워드 <span class="font-normal text-slate-500">(누르면 추가, 다시 누르면 빠져요)</span></span>' +
-            kws.map(function (k) {
-              return '<button type="button" data-kw="' + escapeHtml(k.label) + '" class="kw-chip text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 rounded-full px-2.5 py-1 transition cursor-pointer">' +
-                escapeHtml(k.label) + ' <span class="text-indigo-400">' + k.count + '</span></button>';
-            }).join('')
-          : '<span class="text-xs text-slate-500">' + escapeHtml(sub) + ' 과목으로 저장된 키워드가 아직 없어요. 문제 해설기에서 문제를 풀어보면 쌓여요.</span>';
-        markSelectedKeywords();
-      }
-
-      keywordList.addEventListener('click', function (e) {
-        const chip = e.target.closest('.kw-chip');
-        if (!chip) return;
-        const kw = chip.getAttribute('data-kw');
-        // 이미 들어 있으면 빼고, 없으면 추가
-        const terms = unitTerms();
-        const next = terms.indexOf(kw) === -1
-          ? terms.concat(kw)
-          : terms.filter(function (t) { return t !== kw; });
-        unitInput.value = next.join(', ');
-        markSelectedKeywords();
-      });
-      unitInput.addEventListener('input', markSelectedKeywords);
-
       function unitTerms() {
         return unitInput.value.split(',').map(function (t) { return t.trim(); }).filter(Boolean);
       }
 
-      // 선택된 키워드는 테두리를 진하게 표시
       function markSelectedKeywords() {
         const terms = unitTerms();
         keywordList.querySelectorAll('.kw-chip').forEach(function (chip) {
@@ -2416,6 +2632,33 @@
         });
       }
 
+      function renderNotesInfo() {
+        const all = loadNotes();
+        const sub = subjectSelect.value;
+        const cnt = all.filter(function (n) { return n.subject === sub; }).length;
+        notesInfo.textContent = '저장된 풀이 기록: 전체 ' + all.length + '개 · ' + sub + ' ' + cnt + '개';
+        const kws = collectKeywords(sub).slice(0, 24);
+        keywordList.innerHTML = kws.length
+          ? '<span class="w-full text-xs font-bold text-slate-700">검색 가능한 키워드 <span class="font-normal text-slate-500">(누르면 추가/해제)</span></span>' +
+            kws.map(function (k) {
+              return '<button type="button" data-kw="' + escapeHtml(k.label) + '" class="kw-chip text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 rounded-full px-2.5 py-1 transition cursor-pointer">' +
+                escapeHtml(k.label) + ' <span class="text-indigo-400">' + k.count + '</span></button>';
+            }).join('')
+          : '<span class="text-xs text-slate-500">' + escapeHtml(sub) + ' 과목의 풀이 기록이 아직 없어요. 문제 해설기를 먼저 이용해 보세요.</span>';
+        markSelectedKeywords();
+      }
+
+      keywordList.addEventListener('click', function (e) {
+        const chip = e.target.closest('.kw-chip');
+        if (!chip) return;
+        const kw = chip.getAttribute('data-kw');
+        const terms = unitTerms();
+        const next = terms.indexOf(kw) === -1 ? terms.concat(kw) : terms.filter(function (t) { return t !== kw; });
+        unitInput.value = next.join(', ');
+        markSelectedKeywords();
+      });
+      unitInput.addEventListener('input', markSelectedKeywords);
+
       let notesClearArmed = false;
       notesClearBtn.addEventListener('click', function () {
         if (!notesClearArmed) {
@@ -2424,242 +2667,13 @@
           setTimeout(function () { notesClearArmed = false; notesClearBtn.textContent = '풀이 기록 모두 지우기'; }, 3000);
           return;
         }
-        try { localStorage.removeItem(NOTES_KEY); } catch (e) { /* 저장소를 못 쓰는 환경 */ }
+        try { localStorage.removeItem(notesKey()); } catch (e) {}
         notesClearArmed = false;
         notesClearBtn.textContent = '풀이 기록 모두 지우기';
         renderNotesInfo();
         showToast('풀이 기록을 지웠어요.');
       });
       subjectSelect.addEventListener('change', function () { if (appMode === 'wrong') renderNotesInfo(); });
-
-      // ---- 문제 해설기 ----
-      function buildSolvePrompt(subject) {
-        const guideMap = {
-          '수학': '계산 과정을 생략하지 말고 식을 단계별로 쓰며, 그림이나 그래프가 있으면 읽어낸 정보를 먼저 글로 정리하세요.',
-          '과학': '사진을 보고 물리·화학·생명과학·지구과학 중 어느 분야인지 판단하고, 단위와 기호를 정확히 쓰며 그림·그래프에서 읽어낸 정보를 먼저 글로 정리하세요.',
-          '영어': '지문의 핵심 내용을 한국어로 해석하고, 정답의 근거 문장과 오답 선지가 틀린 이유를 쓰세요. 이 과목에서는 달러 기호를 쓰지 마세요.',
-          '국어': '정답의 근거가 되는 지문 부분을 짚고, 오답 선지가 틀린 이유를 쓰세요. 이 과목에서는 달러 기호를 쓰지 마세요.',
-          '사회': '한국 중·고등 교육과정의 개념에 맞게 설명하고, 사실이 확실하지 않은 내용은 단정하지 말고 확인이 필요하다고 쓰세요. 이 과목에서는 달러 기호를 쓰지 마세요.',
-          '역사': '연도·인물·사건 같은 사실관계를 정확하게 쓰고, 확실하지 않은 내용은 단정하지 말고 확인이 필요하다고 쓰세요. 이 과목에서는 달러 기호를 쓰지 마세요.',
-        };
-        const auto = subject === '자동 인식';
-        const guide = auto
-          ? '과목별 풀이 지침: ' + Object.keys(guideMap).map(function (k) { return '[' + k + '] ' + guideMap[k]; }).join(' ')
-          : (guideMap[subject] || '');
-        const units = auto ? [] : collectUnits(subject);
-        const allUnits = auto ? collectAllUnits() : '';
-        return [
-          `당신은 한국 중·고등학교 ${auto ? '' : subject + ' '}선생님입니다. 첨부된 문제 이미지를 정확히 읽고, 학생이 이해하기 쉽도록 단계별로 풀이하고 설명하세요.`,
-          `풀이와 설명은 한국어로 쓰고 수식은 $...$ 또는 $$...$$ 로 감싸세요. 정답은 하나로 분명히 쓰고, 선지가 있으면 번호와 내용을 함께 쓰세요.`,
-          guide,
-          ...(auto ? ['먼저 사진을 보고 과목을 수학, 과학, 영어, 국어, 사회, 역사 중 하나로 판단해 subject에 쓰고, 그 과목에 맞게 풀이하세요.'] : []),
-          `unit에는 이 문제가 속한 교과서 기준 소단원 이름을 가장 일반적인 표준 용어 하나로 짧게 쓰세요.` + (units.length ? ` 이 사용자가 이미 쓴 ${subject} 단원 목록: ${units.join(', ')}. 같은 단원이 목록에 있으면 반드시 목록의 이름을 그대로 쓰고, 목록에 없을 때만 새 이름을 쓰세요.` : '') + (allUnits ? ` 이 사용자가 이미 쓴 단원 목록: ${allUnits}. 같은 과목에 같은 단원이 있으면 반드시 그 이름을 그대로 쓰고, 없을 때만 새 이름을 쓰세요.` : ''),
-          `원본 이미지에서 풀 수 있는 문제를 찾을 수 없으면(빈 종이, 풍경, 사람 사진, 너무 흐려서 읽을 수 없는 경우 등) 문제를 절대 지어내지 말고 recognized를 false로, solutionSteps를 빈 배열로 응답하세요.`,
-          `JSON 문자열 안에는 큰따옴표 문자를 넣지 말고 작은따옴표를 쓰세요. LaTeX 백슬래시는 \\\\frac, \\\\sqrt 처럼 두 번 쓰고, 줄바꿈은 \\n 한 번만 쓰세요. 마크다운 코드블록 없이 아래 JSON 스키마로만 응답하세요.`,
-          `{`,
-          `  "recognized": true 또는 false,`,
-          `  "problemText": "인식한 문제 전문 (선지가 있으면 ①~⑤를 각각 새 줄에, 밑줄은 __어구__ 로)",`,
-          `  "subject": "수학, 과학, 영어, 국어, 사회, 역사 중 하나",`,
-          `  "unit": "이 문제가 속한 교과서 소단원 이름 (표준 용어 하나, 2~8글자)",`,
-          `  "concepts": ["이 문제에 쓰이는 핵심 개념 (최대 4개)"],`,
-          `  "solutionSteps": ["풀이 단계 1", "풀이 단계 2"],`,
-          `  "answer": "최종 정답",`,
-          `  "tips": ["자주 하는 실수나 주의할 점 (1~3개)"]`,
-          `}`,
-        ].filter(Boolean).join('\n');
-      }
-
-      function buildPassagePrompt(subject) {
-        const auto = subject === '자동 인식';
-        return [
-          `당신은 한국 중·고등학교 ${auto ? '' : subject + ' '}선생님입니다. 첨부된 이미지에 있는 지문(글)을 정확히 읽고, 학생이 지문을 이해하도록 해설하세요. 지문에 문제나 선지가 함께 있어도 문제는 풀지 말고 지문만 해설하세요.`,
-          '해설은 한국어로 쓰고, 지문에 없는 내용을 지어내거나 추측해서 쓰지 마세요. 달러 기호는 쓰지 마세요.',
-          ...(auto ? ['먼저 사진을 보고 과목을 수학, 과학, 영어, 국어, 사회, 역사 중 하나로 판단해 subject에 쓰세요.'] : []),
-          '지문이 영어(외국어)이면 sentences에 지문을 문장 단위로 나누어 원문과 자연스러운 한국어 해석을 쓰세요. 지문이 한국어이면 sentences는 빈 배열로 두세요.',
-          '국어 문학 지문이면 points에 화자·시적 상황·표현 방법·인물 관계 같은 감상 포인트를, 비문학이면 핵심 개념과 논지 전개를 쓰세요. 영어 지문이면 어려운 구문과 문법 포인트를 쓰세요.',
-          '사진에서 읽을 수 있는 지문을 찾을 수 없으면(빈 종이, 풍경, 너무 흐려서 읽을 수 없는 경우 등) recognized를 false로 하고 나머지는 비워서 응답하세요.',
-          'JSON 문자열 안에는 큰따옴표 문자를 넣지 말고 작은따옴표를 쓰세요. 줄바꿈은 \\n 한 번만 쓰세요. 마크다운 코드블록 없이 아래 JSON 스키마로만 응답하세요.',
-          '{',
-          '  "recognized": true 또는 false,',
-          '  "subject": "수학, 과학, 영어, 국어, 사회, 역사 중 하나",',
-          '  "title": "지문 제목이나 갈래 (없으면 빈 문자열)",',
-          '  "summary": "지문 내용을 2~3문장으로 요약",',
-          '  "theme": "주제·요지·글의 목적 한 문장",',
-          '  "structure": ["문단·연·장면별 핵심 (순서대로)"],',
-          '  "sentences": [{"original": "원문 문장", "korean": "한국어 해석"}],',
-          '  "vocab": [{"term": "어휘·표현", "meaning": "문맥상 뜻"}],',
-          '  "points": ["시험에 나오기 쉬운 구문·표현·개념 (최대 5개)"]',
-          '}',
-        ].filter(Boolean).join('\n');
-      }
-
-      function parsePassageResponse(rawText) {
-        if (!rawText || typeof rawText !== 'string') throw new Error('모델로부터 비어 있는 응답을 받았습니다.');
-        let cleaned = rawText.trim();
-        if (cleaned.startsWith('```')) cleaned = cleaned.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
-        const f = cleaned.indexOf('{');
-        const l = cleaned.lastIndexOf('}');
-        if (f !== -1 && l > f) cleaned = cleaned.slice(f, l + 1);
-        const parsed = JSON.parse(fixLatexEscapes(cleaned));
-        if (parsed && parsed.recognized === false) {
-          const e = new Error('사진에서 지문을 찾지 못했어요.');
-          e.noProblem = true;
-          throw e;
-        }
-        const text = function (t) { return fixNewlines(t == null ? '' : String(t)).trim(); };
-        const list = function (a) { return (Array.isArray(a) ? a : []).map(text).filter(Boolean); };
-        const sentences = (Array.isArray(parsed && parsed.sentences) ? parsed.sentences : [])
-          .map(function (x) { return { original: text(x && x.original), korean: text(x && x.korean) }; })
-          .filter(function (x) { return x.original || x.korean; });
-        const vocab = (Array.isArray(parsed && parsed.vocab) ? parsed.vocab : [])
-          .map(function (x) { return { term: text(x && x.term), meaning: text(x && x.meaning) }; })
-          .filter(function (x) { return x.term; });
-        const r = {
-          subject: ['수학', '과학', '영어', '국어', '사회', '역사'].indexOf(text(parsed && parsed.subject)) !== -1 ? text(parsed.subject) : '',
-          title: text(parsed && parsed.title), summary: text(parsed && parsed.summary), theme: text(parsed && parsed.theme),
-          structure: list(parsed && parsed.structure), sentences: sentences, vocab: vocab, points: list(parsed && parsed.points),
-        };
-        if (!r.summary && !r.sentences.length && !r.structure.length) throw new Error('지문 해설 형식이 올바르지 않습니다.');
-        return r;
-      }
-
-      function renderPassage(r) {
-        const sec = function (title, body) {
-          return body ? '<div class="mt-5"><p class="text-sm font-bold text-slate-800 mb-2">' + title + '</p>' + body + '</div>' : '';
-        };
-        const ul = function (arr, cls) {
-          return arr.length ? '<ul class="' + cls + '">' + arr.map(function (t) { return '<li class="whitespace-pre-line leading-relaxed">' + escapeHtml(t) + '</li>'; }).join('') + '</ul>' : '';
-        };
-        const chips = (r.subject ? '<span class="inline-block text-xs font-bold text-slate-700 bg-slate-200 rounded-full px-2.5 py-1">과목 · ' + escapeHtml(r.subject) + '</span> ' : '') +
-          (r.title ? '<span class="inline-block text-xs font-bold text-white bg-indigo-600 rounded-full px-2.5 py-1">' + escapeHtml(r.title) + '</span>' : '');
-        const sentences = r.sentences.length
-          ? '<div class="space-y-3">' + r.sentences.map(function (x, i) {
-              return '<div class="rounded-xl border border-slate-200 px-4 py-3"><p class="text-xs font-bold text-slate-400 mb-1">' + (i + 1) + '</p>' +
-                '<p class="font-semibold text-slate-900 leading-relaxed">' + escapeHtml(x.original) + '</p>' +
-                '<p class="text-slate-600 leading-relaxed mt-1">' + escapeHtml(x.korean) + '</p></div>';
-            }).join('') + '</div>'
-          : '';
-        const vocab = r.vocab.length
-          ? '<ul class="grid sm:grid-cols-2 gap-x-6 gap-y-1 text-sm">' + r.vocab.map(function (v) {
-              return '<li><b class="text-slate-900">' + escapeHtml(v.term) + '</b> <span class="text-slate-600">' + escapeHtml(v.meaning) + '</span></li>';
-            }).join('') + '</ul>'
-          : '';
-        solveResult.innerHTML =
-          '<article class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm">' +
-          '<p class="text-xs font-bold text-indigo-600 mb-2">지문 해설</p>' +
-          (chips ? '<div class="flex flex-wrap gap-2 mb-4">' + chips + '</div>' : '') +
-          (r.summary ? '<p class="text-slate-900 font-semibold leading-relaxed whitespace-pre-line">' + escapeHtml(r.summary) + '</p>' : '') +
-          (r.theme ? '<div class="mt-4 rounded-xl bg-indigo-50 border border-indigo-200 px-4 py-3 font-bold text-indigo-900">주제 · ' + escapeHtml(r.theme) + '</div>' : '') +
-          sec('글의 구조', ul(r.structure, 'list-decimal pl-5 space-y-1.5 text-slate-800')) +
-          sec('문장별 해석', sentences) +
-          sec('핵심 어휘·표현', vocab) +
-          sec('알아둘 포인트', ul(r.points, 'list-disc pl-5 space-y-1.5 text-slate-800')) +
-          '<p class="mt-6 text-xs text-slate-400">AI가 읽은 해석은 틀릴 수 있어요. 시험 전에 교과서·해설과 비교해 확인하세요.</p></article>';
-        solveSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-
-      function parseSolveResponse(rawText) {
-        if (!rawText || typeof rawText !== 'string') {
-          throw new Error('모델로부터 비어 있는 응답을 받았습니다.');
-        }
-        let cleaned = rawText.trim();
-        if (cleaned.startsWith('```')) {
-          cleaned = cleaned.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
-        }
-        const f = cleaned.indexOf('{');
-        const l = cleaned.lastIndexOf('}');
-        if (f !== -1 && l > f) cleaned = cleaned.slice(f, l + 1);
-        const parsed = JSON.parse(fixLatexEscapes(cleaned));
-        if (parsed && parsed.recognized === false) {
-          const noProblemErr = new Error('사진에서 풀 수 있는 문제를 찾지 못했어요.');
-          noProblemErr.noProblem = true;
-          throw noProblemErr;
-        }
-        if (!parsed || !Array.isArray(parsed.solutionSteps) || parsed.solutionSteps.length === 0) {
-          throw new Error('풀이 형식이 올바르지 않습니다.');
-        }
-        const list = function (a) {
-          return (Array.isArray(a) ? a : []).map(function (t) { return fixNewlines(t).trim(); }).filter(Boolean);
-        };
-        return {
-          problemText: fixNewlines(parsed.problemText).trim(),
-          subject: ['수학', '과학', '영어', '국어', '사회', '역사'].indexOf(String(parsed.subject || '').trim()) !== -1 ? String(parsed.subject).trim() : '',
-          unit: fixNewlines(parsed.unit).trim().slice(0, 20),
-          concepts: list(parsed.concepts),
-          solutionSteps: list(parsed.solutionSteps),
-          answer: fixNewlines(parsed.answer).trim(),
-          tips: list(parsed.tips),
-        };
-      }
-
-      function renderSolve(r) {
-        const chips = r.concepts.map(function (c) {
-          return '<span class="inline-block text-xs font-semibold text-slate-700 bg-slate-100 border border-slate-200 rounded-full px-2.5 py-1">' + escapeHtml(c) + '</span>';
-        }).join(' ');
-        const subjChip = r.subject ? '<span class="inline-block text-xs font-bold text-slate-700 bg-slate-200 rounded-full px-2.5 py-1">과목 · ' + escapeHtml(r.subject) + '</span> ' : '';
-        const unitChip = subjChip + (r.unit ? '<span class="inline-block text-xs font-bold text-white bg-indigo-600 rounded-full px-2.5 py-1">단원 · ' + escapeHtml(r.unit) + '</span> ' : '');
-        const steps = r.solutionSteps.map(function (t) {
-          return '<li class="whitespace-pre-line leading-relaxed">' + escapeHtml(t) + '</li>';
-        }).join('');
-        const tips = r.tips.length
-          ? '<div class="mt-5 rounded-xl bg-amber-50 border border-amber-200 px-4 py-3"><p class="text-xs font-bold text-amber-800 mb-1">주의할 점</p><ul class="list-disc pl-5 text-sm text-amber-900 space-y-1">' +
-            r.tips.map(function (t) { return '<li>' + escapeHtml(t) + '</li>'; }).join('') + '</ul></div>'
-          : '';
-        solveResult.innerHTML =
-          '<article class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-sm">' +
-          (r.problemText ? '<p class="text-xs font-bold text-indigo-600 mb-1">인식한 문제</p><div class="whitespace-pre-line text-slate-900 font-semibold leading-relaxed mb-5">' + fmtQuestion(r.problemText) + '</div>' : '') +
-          ((unitChip || chips) ? '<div class="flex flex-wrap gap-2 mb-5">' + unitChip + chips + '</div>' : '') +
-          '<p class="text-sm font-bold text-slate-800 mb-2">풀이 과정</p><ol class="list-decimal pl-5 space-y-2 text-slate-800">' + steps + '</ol>' +
-          (r.answer ? '<div class="mt-5 rounded-xl bg-indigo-50 border border-indigo-200 px-4 py-3 font-bold text-indigo-900">정답: ' + escapeHtml(r.answer) + '</div>' : '') +
-          tips + '</article>';
-        renderEquations(solveResult);
-        solveSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
-
-      async function runSolve(kind) {
-        if (isGenerating) return;
-        solveKind = kind === 'passage' ? 'passage' : 'problem';
-        hideErrorBox();
-        const apiKey = apiKeyInput.value.trim();
-        apiKeyInput.value = apiKey;
-        if (!apiKey) {
-          showErrorBox('API 키가 입력되지 않았습니다.', '상단 API 키 입력란에 키를 입력하고 저장한 뒤 다시 시도해 주세요.');
-          showToast('API 키를 먼저 입력해 주세요.', true);
-          return;
-        }
-        if (!uploadedImageData || !uploadedImageData.base64Data) {
-          showErrorBox('원본 문제 이미지가 없습니다.', '파일 선택, 드래그 앤 드롭, 또는 붙여넣기로 문제 이미지를 먼저 추가해 주세요.');
-          showToast('문제 이미지를 먼저 추가해 주세요.', true);
-          return;
-        }
-        setLoadingState(true);
-        try {
-          await precheckImage(apiKey, uploadedImageData);
-          const chosen = subjectSelect.value;
-          const result = await requestVariantProblems(apiKey, chosen, '', 1, uploadedImageData, '');
-          if (solveKind === 'passage') {
-            renderPassage(result);
-            showToast('지문 해설이 완성되었어요.');
-            return;
-          }
-          const finalSubject = chosen === '자동 인식' ? result.subject : chosen;
-          result.subject = finalSubject;
-          renderSolve(result);
-          if (finalSubject) {
-            addNote(result, finalSubject);
-            showToast('풀이가 완성되었어요. (' + finalSubject + ' 기록에 저장됨)');
-          } else {
-            showToast('풀이가 완성되었어요. 과목을 인식하지 못해 기록에는 저장하지 않았어요.', true);
-          }
-        } catch (err) {
-          console.error('문제 풀이 오류:', err);
-          const detailMsg = err && err.message ? err.message : '알 수 없는 오류가 발생했습니다.';
-          showErrorBox((err && err.status ? '[HTTP ' + err.status + '] ' : '') + detailMsg, explainError(err, apiKey));
-          showToast('문제 풀이 중 오류가 발생했습니다.', true);
-        } finally {
-          setLoadingState(false);
-        }
-      }
 
       function setAppMode(m) {
         appMode = m;
@@ -2684,19 +2698,18 @@
         uploadWrap.classList.toggle('hidden', wrong);
         unitWrap.classList.toggle('hidden', !wrong);
         if (wrong) renderNotesInfo();
-        generateTripleBtn.classList.toggle('hidden', solve);
         passageBtn.classList.toggle('hidden', !solve);
         document.getElementById('multiRow').classList.toggle('hidden', solve);
-        document.getElementById('multiHint').classList.toggle('hidden', solve);
-        document.getElementById('carefulRow').classList.toggle('hidden', solve);
+        document.getElementById('figureOptRow').classList.toggle('hidden', solve);
         englishTypeWrap.classList.toggle('hidden', m !== 'variant' || !TYPE_OPTIONS[subjectSelect.value]);
         outputSectionEl.classList.toggle('hidden', solve);
         solveSection.classList.toggle('hidden', !solve);
+
         const names = { variant: '문제 변형기', solve: '문제 해설기', wrong: '오답 문제' };
         appTitleText.textContent = names[m];
-        document.title = names[m] + ' v2.9';
+        document.title = names[m] + ' v3.8-public';
         appSubtitle.textContent = {
-          variant: '문제 이미지를 올리고 과목·난이도를 고르면 AI가 원본 문제를 분석해 맞춤형 변형 문제와 풀이를 만들어 줍니다.',
+          variant: '문제 이미지를 올리고 과목·난이도를 고르면 AI가 원본 문제를 분석해 맞춤형 변형 문제와 풀이를 빠르게 만들어 줍니다.',
           solve: '문제 이미지를 올리고 과목을 고르면 AI가 문제를 읽고 단계별로 풀이와 정답을 설명해 줍니다.',
           wrong: '과목과 단원을 입력하면 문제 해설기에서 풀어본 기록을 바탕으로 약한 부분을 겨냥한 오답 문제를 만들어 줍니다.',
         }[m];
@@ -2716,7 +2729,6 @@
       });
       document.addEventListener('click', function () { modeMenu.classList.add('hidden'); });
 
-      // 초기 로드 시 저장된 API 키 불러오기
       loadSavedApiKey();
     })();
   </script>
