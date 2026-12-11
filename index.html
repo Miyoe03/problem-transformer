@@ -117,7 +117,7 @@
           <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">공부루</h1>
           <p class="text-sm sm:text-base font-semibold text-slate-500">공부하는 캥거루 🦘</p>
         </div>
-        <span class="self-start text-[11px] font-bold text-indigo-600 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-full whitespace-nowrap">v4.3-public</span>
+        <span class="self-start text-[11px] font-bold text-indigo-600 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-full whitespace-nowrap">v4.3.1-public</span>
       </div>
       <nav id="modeTabs" class="mt-4 flex gap-1 bg-white/80 border-2 border-indigo-100 rounded-full p-1.5 shadow-sm" role="tablist">
         <button type="button" role="tab" data-app="variant" class="mode-tab flex-1 rounded-full px-2 py-2.5 text-sm sm:text-base font-bold cursor-pointer transition">🔄 문제 변형</button>
@@ -749,6 +749,7 @@
       }
       function setStorageTag(key) {
         const next = keyTagOf(key);
+        if (next) { try { localStorage.setItem('lastKeyTag.v1', next); } catch (e) {} }
         if (next === storageTag) return;
         storageTag = next;
         if (storageTag) { migrateLegacy('variantHistory.v1'); migrateLegacy('wrongNotes.v1'); }
@@ -764,6 +765,14 @@
           const saved = sessionStorage.getItem(STORAGE_KEY) || '';
           if (saved) apiKeyInput.value = saved;
           setStorageTag(saved);
+          if (!saved) {
+            // 탭을 닫아 키가 사라져도, 마지막에 쓴 키의 기록(식별 코드만 저장됨)을 계속 보여줌
+            const lt = localStorage.getItem('lastKeyTag.v1') || '';
+            if (lt) {
+              storageTag = lt;
+              try { currentRecordId = null; renderHistory(); renderNotesInfo(); } catch (e) {}
+            }
+          }
           updateApiKeyBadge(saved);
         } catch (err) {
           updateApiKeyBadge('');
