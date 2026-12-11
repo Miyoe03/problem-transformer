@@ -58,6 +58,7 @@
       0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
       100% { transform: translateY(105vh) rotate(360deg); opacity: .9; }
     }
+    .key-masked { -webkit-text-security: disc; text-security: disc; }
     @keyframes heartPop {
       0% { transform: scale(.3); opacity: 0; }
       25% { transform: scale(1.12); opacity: 1; }
@@ -132,7 +133,7 @@
           <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">공부루</h1>
           <p class="text-sm sm:text-base font-semibold text-slate-500">공부하는 캥거루 🦘</p>
         </div>
-        <span class="self-start text-[11px] font-bold text-indigo-600 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-full whitespace-nowrap">v4.6-public</span>
+        <span class="self-start text-[11px] font-bold text-indigo-600 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-full whitespace-nowrap">v4.6.1-public</span>
       </div>
       <nav id="modeTabs" class="mt-4 flex gap-1 bg-white/80 border-2 border-indigo-100 rounded-full p-1.5 shadow-sm" role="tablist">
         <button type="button" role="tab" data-app="variant" class="mode-tab flex-1 rounded-full px-2 py-2.5 text-sm sm:text-base font-bold cursor-pointer transition">🔄 문제 변형</button>
@@ -177,11 +178,14 @@
 
         <div class="flex flex-col sm:flex-row gap-2.5">
           <input
-            type="password"
+            type="text"
             id="apiKeyInput"
             autocomplete="off"
+            autocapitalize="off"
+            autocorrect="off"
+            spellcheck="false"
             placeholder="AIzaSy... API 키를 입력하세요"
-            class="flex-1 text-sm bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 transition"
+            class="key-masked flex-1 text-sm bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 transition"
           />
           <div class="flex items-center gap-2">
             <button
@@ -822,8 +826,8 @@
       });
 
       toggleKeyVisibilityBtn.addEventListener('click', function () {
-        const isPassword = apiKeyInput.type === 'password';
-        apiKeyInput.type = isPassword ? 'text' : 'password';
+        const isPassword = apiKeyInput.classList.contains('key-masked');
+        apiKeyInput.classList.toggle('key-masked', !isPassword);
         toggleKeyVisibilityBtn.textContent = isPassword ? '숨기기' : '보기';
       });
 
