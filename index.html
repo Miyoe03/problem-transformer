@@ -133,7 +133,7 @@
           <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">공부루</h1>
           <p class="text-sm sm:text-base font-semibold text-slate-500">공부하는 캥거루 🦘</p>
         </div>
-        <span class="self-start text-[11px] font-bold text-indigo-600 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-full whitespace-nowrap">v4.9-public</span>
+        <span class="self-start text-[11px] font-bold text-indigo-600 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-full whitespace-nowrap">v5.0-public</span>
       </div>
       <nav id="modeTabs" class="mt-4 flex gap-1 bg-white/80 border-2 border-indigo-100 rounded-full p-1.5 shadow-sm" role="tablist">
         <button type="button" role="tab" data-app="variant" class="mode-tab flex-1 rounded-full px-2 py-2.5 text-sm sm:text-base font-bold cursor-pointer transition">🔄 문제 변형</button>
@@ -225,21 +225,20 @@
             </select>
           </div>
         </div>
-        <div class="pt-1">
-          <button type="button" id="notifyTestBtn" class="text-xs font-semibold text-indigo-700 bg-white hover:bg-indigo-50 border border-indigo-200 px-3 py-1.5 rounded-full transition cursor-pointer">🔔 알림 테스트</button>
-          <p id="notifyTestInfo" class="text-xs text-slate-600 mt-2 leading-relaxed"></p>
-        </div>
         <div class="pt-3 mt-1 border-t border-indigo-100 space-y-2">
           <p class="text-sm font-extrabold text-indigo-800">☁️ 백그라운드 서버 <span class="font-medium text-indigo-500">(선택)</span></p>
           <p class="text-xs text-slate-600 leading-relaxed">서버를 만들어 두었다면 켤 수 있어요. 켜면 AI 요청을 서버가 대신 기다려서, 화면이 꺼져도 끊기지 않고 다 되면 푸시 알림이 와요. 이때 API 키가 서버를 거쳐 가요(저장은 안 해요).</p>
           <label class="flex items-center gap-2 text-sm font-semibold text-slate-800 cursor-pointer"><input type="checkbox" id="bgCheck" class="w-4 h-4 accent-indigo-600"> 백그라운드로 만들기</label>
           <input id="bgUrl" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="서버 주소 (https://….workers.dev)" class="w-full text-sm bg-white border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500/40">
           <input id="bgCode" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="접속 비밀번호" class="key-masked w-full text-sm bg-white border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500/40">
+          <label class="flex items-start gap-2 text-sm font-semibold text-slate-800 cursor-pointer"><input type="checkbox" id="syncCheck" class="w-4 h-4 accent-indigo-600 mt-0.5"> <span>기록을 서버에 저장해서 다른 기기에서도 불러오기 <span class="font-normal text-xs text-slate-500">(같은 API 키끼리)</span></span></label>
           <div class="flex gap-2 flex-wrap">
+            <button type="button" id="syncNowBtn" class="text-xs font-semibold text-indigo-700 bg-white hover:bg-indigo-50 border border-indigo-200 px-3 py-1.5 rounded-full transition cursor-pointer">🔄 지금 동기화</button>
             <button type="button" id="bgPingBtn" class="text-xs font-semibold text-indigo-700 bg-white hover:bg-indigo-50 border border-indigo-200 px-3 py-1.5 rounded-full transition cursor-pointer">🔌 서버 연결 확인</button>
             <button type="button" id="bgSubBtn" class="text-xs font-semibold text-indigo-700 bg-white hover:bg-indigo-50 border border-indigo-200 px-3 py-1.5 rounded-full transition cursor-pointer">🔔 이 기기에서 푸시 받기</button>
           </div>
           <p id="bgInfo" class="text-xs text-slate-600 leading-relaxed"></p>
+          <p id="syncInfo" class="text-xs text-slate-600 leading-relaxed"></p>
         </div>
         </div>
       </details>
@@ -787,6 +786,7 @@
         if (next) { try { localStorage.setItem('lastKeyTag.v1', next); } catch (e) {} }
         if (next === storageTag) return;
         storageTag = next;
+        if (storageTag) { setTimeout(function () { syncPull(); }, 400); }
         if (storageTag) { migrateLegacy('variantHistory.v1'); migrateLegacy('wrongNotes.v1'); }
         try {
           currentRecordId = null;
@@ -1405,7 +1405,7 @@
         // 수학·과학: 정답을 먼저 고정하고 조건 수치를 역산한 뒤 문제 글을 쓰게 함 (JSON 필드 순서가 곧 생각 순서)
         const answerFirst = subject === '수학' || subject === '과학';
         const designRule = answerFirst
-          ? [`[정답 먼저 고정 규칙] 문제를 위에서부터 쓰면서 조건을 맞추려 하지 마세요. 반드시 이 순서로 만드세요. ① design 필드에 바꿀 식·조건과 '목표 정답'을 먼저 확정해 쓰기 ② 그 정답이 나오도록 조건의 수치를 역으로 계산해 design에 쓰기 ③ 확정된 design의 수치만 사용해 question을 쓰고, solutionSteps와 answer가 design과 일치하게 쓰기. design은 수식 위주로 4문장 이내로 짧게 쓰고, 조건이 모순되거나 정답이 존재하지 않으면 design 단계에서 수치를 다시 정하세요.`]
+          ? [`[정답 먼저 고정 규칙] 문제를 위에서부터 쓰면서 조건을 맞추려 하지 마세요. 반드시 이 순서로 만드세요. ① design 필드에 바꿀 식·조건과 '목표 정답'을 먼저 확정해 쓰기 ② 그 정답이 나오도록 조건의 수치를 역으로 계산해 design에 쓰기 ③ 확정된 design의 수치만 사용해 question을 쓰고, solutionSteps와 answer가 design과 일치하게 쓰기. design은 수식 위주로 4문장 이내로 짧게 쓰고, 조건이 모순되거나 정답이 존재하지 않으면 design 단계에서 수치를 다시 정하세요. [깔끔한 정답 규칙] '목표 정답'은 실제 수능·내신 문제처럼 깔끔한 값으로 정하세요. 원본 문제의 정답이 정수이면 반드시 정수로, 원본이 분수·근호 꼴이면 분모가 작은(대략 10 이하) 간단한 값으로 정하세요. 143/7처럼 분모가 크거나 약분 안 되는 어색한 분수, 길게 이어지는 소수는 만들지 마세요. 정답이 어색하게 나오면 조건의 수치를 다시 역산해서 정답이 깔끔해지게 고치세요. 객관식 선지도 정수 위주로 자연스럽게 구성하세요.`]
           : [];
         return [
           `당신은 한국 중·고등 및 수능/내신 대비 ${subject} 전문 출제자입니다.`,
@@ -2575,10 +2575,11 @@
         while (list.length) {
           try {
             localStorage.setItem(historyKey(), JSON.stringify(list));
+            syncMarkDirty('history');
             return;
           } catch (e) { list = list.slice(0, -1); }
         }
-        try { localStorage.removeItem(historyKey()); } catch (e2) {}
+        try { localStorage.removeItem(historyKey()); syncMarkDirty('history'); } catch (e2) {}
       }
 
       function snapshotToHistory(append) {
@@ -2678,6 +2679,7 @@
         while (list.length) {
           try {
             localStorage.setItem(notesKey(), JSON.stringify(list));
+            syncMarkDirty('notes');
             return;
           } catch (e) { list = list.slice(0, -1); }
         }
@@ -2868,45 +2870,105 @@
         }
       }
 
-      // ---- 알림 테스트 (홈 화면 앱에서 알림 허용창이 뜨는지 확인용) ----
-      (function () {
-        const btn = document.getElementById('notifyTestBtn');
-        const info = document.getElementById('notifyTestInfo');
-        function show(lines) { info.innerHTML = lines.join('<br>'); }
-        btn.addEventListener('click', async function () {
-          const standalone = (window.navigator.standalone === true) || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
-          const lines = [];
-          lines.push('홈 화면 앱으로 열림: ' + (standalone ? '예 ✅' : '아니요 (사파리 탭이에요. 홈 화면 아이콘으로 열어 주세요)'));
-          const hasN = 'Notification' in window;
-          const hasSW = 'serviceWorker' in navigator;
-          lines.push('알림 기능: ' + (hasN ? '있음 ✅' : '없음 ❌') + ' / 서비스워커: ' + (hasSW ? '있음 ✅' : '없음 ❌'));
-          if (!hasN) { show(lines); return; }
-          let perm = Notification.permission;
-          lines.push('현재 상태: ' + perm);
-          if (perm === 'default') {
-            try { perm = await Notification.requestPermission(); } catch (e) { perm = 'error'; }
-            lines.push('허용창 결과: ' + perm);
-          }
-          if (perm === 'granted') {
-            try {
-              if (hasSW) {
-                const reg = await navigator.serviceWorker.register('sw.js');
-                await navigator.serviceWorker.ready;
-                await reg.showNotification('공부루', { body: '알림이 켜졌어요! 🔔🦘', icon: 'icon-192.png' });
-                lines.push('테스트 알림을 보냈어요 ✅ (안 보이면 잠금 화면/알림 센터를 확인해 주세요)');
-              } else {
-                new Notification('공부루', { body: '알림이 켜졌어요! 🔔🦘' });
-                lines.push('테스트 알림을 보냈어요 ✅');
-              }
-            } catch (e) {
-              lines.push('알림 보내기 실패: ' + ((e && e.message) || e) + (hasSW ? ' (sw.js 파일을 index.html과 같은 폴더에 올렸는지 확인해 주세요)' : ''));
-            }
-          } else if (perm === 'denied') {
-            lines.push('알림이 거부된 상태예요. 설정 → 알림 → 공부루에서 켤 수 있어요. (학교 설정이 막은 걸 수도 있어요)');
-          }
-          show(lines);
+      // ---- 기록 동기화 (선택) ----
+      const syncCheck = document.getElementById('syncCheck');
+      const syncInfo = document.getElementById('syncInfo');
+      try { syncCheck.checked = localStorage.getItem('syncOn') === '1'; } catch (e) {}
+      syncCheck.addEventListener('change', function () {
+        try { localStorage.setItem('syncOn', syncCheck.checked ? '1' : '0'); } catch (e) {}
+        if (syncCheck.checked) syncPull(true);
+      });
+      const SYNC_CAP = { history: 3, notes: 100 };
+      let syncBusy = false, syncTimer = null;
+      const syncDirty = {};
+      function syncServerOk() { return /^(https:\/\/|http:\/\/localhost)/.test(bgBase()) && !!bgCode.value.trim(); }
+      function syncEnabled() { return syncCheck.checked && syncServerOk() && !!apiKeyInput.value.trim(); }
+      async function syncKeyId() {
+        const data = new TextEncoder().encode('studyroo:' + apiKeyInput.value.trim());
+        const h = new Uint8Array(await crypto.subtle.digest('SHA-256', data));
+        return Array.prototype.map.call(h, function (b) { return b.toString(16).padStart(2, '0'); }).join('');
+      }
+      function syncTsKey(kind) { return 'syncTs.' + kind + (storageTag ? '.' + storageTag : ''); }
+      function syncGetTs(kind) { try { return Number(localStorage.getItem(syncTsKey(kind)) || 0); } catch (e) { return 0; } }
+      function syncSetTs(kind, t) { try { localStorage.setItem(syncTsKey(kind), String(t)); } catch (e) {} }
+      function syncLocalRaw(kind) { try { return localStorage.getItem(kind === 'history' ? historyKey() : notesKey()); } catch (e) { return null; } }
+      function syncMarkDirty(kind) {
+        syncSetTs(kind, Date.now());
+        syncDirty[kind] = true;
+        if (!syncEnabled()) return;
+        clearTimeout(syncTimer);
+        syncTimer = setTimeout(syncPushDirty, 1500);
+      }
+      async function syncPut(kid, kind) {
+        const raw = syncLocalRaw(kind);
+        const r = await fetch(bgBase() + '/sync/' + kid + '/' + kind, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json', 'x-access-code': bgCode.value.trim() },
+          body: JSON.stringify({ data: raw === null ? '[]' : raw, updated: syncGetTs(kind) || Date.now() }),
         });
-      })();
+        return r.ok;
+      }
+      async function syncPushDirty() {
+        if (!syncEnabled()) return;
+        try {
+          const kid = await syncKeyId();
+          for (const kind of ['history', 'notes']) {
+            if (!syncDirty[kind]) continue;
+            if (await syncPut(kid, kind)) syncDirty[kind] = false;
+          }
+          syncInfo.textContent = '서버에 저장했어요 ✅';
+        } catch (e) { syncInfo.textContent = '서버에 저장하지 못했어요. 나중에 다시 시도해요.'; }
+      }
+      function syncMerge(a, b, cap) {
+        const seen = {}, out = [];
+        a.concat(b).forEach(function (x) { if (x && x.id != null && !seen[x.id]) { seen[x.id] = 1; out.push(x); } });
+        out.sort(function (p, q) { return (q.savedAt || 0) - (p.savedAt || 0); });
+        return out.slice(0, cap);
+      }
+      async function syncPull(manual) {
+        if (!syncEnabled() || syncBusy) { if (manual && !syncEnabled()) syncInfo.textContent = '서버 주소·비밀번호·API 키를 먼저 입력해 주세요.'; return; }
+        syncBusy = true;
+        try {
+          const kid = await syncKeyId();
+          const r = await fetch(bgBase() + '/sync/' + kid, { headers: { 'x-access-code': bgCode.value.trim() } });
+          if (!r.ok) { syncInfo.textContent = r.status === 401 ? '동기화 실패: 접속 비밀번호가 달라요.' : '동기화 실패 (HTTP ' + r.status + ')'; return; }
+          const j = await r.json();
+          let changed = false;
+          for (const kind of ['history', 'notes']) {
+            const rem = j[kind];
+            const lts = syncGetTs(kind);
+            const raw = syncLocalRaw(kind);
+            let localArr = [];
+            try { localArr = raw ? JSON.parse(raw) : []; } catch (e) { localArr = []; }
+            const key = kind === 'history' ? historyKey() : notesKey();
+            const doneKey = 'syncDone.' + kind + (storageTag ? '.' + storageTag : '');
+            let first = true;
+            try { first = !localStorage.getItem(doneKey); } catch (e) {}
+            if (rem && first && localArr.length) {
+              // 이 기기에 처음부터 있던 기록 + 서버 기록을 합침
+              let remArr = [];
+              try { remArr = JSON.parse(rem.data || '[]'); } catch (e) {}
+              const merged = syncMerge(localArr, Array.isArray(remArr) ? remArr : [], SYNC_CAP[kind]);
+              localStorage.setItem(key, JSON.stringify(merged));
+              syncSetTs(kind, Date.now()); syncDirty[kind] = true; changed = true;
+            } else if (rem && rem.updated > lts) {
+              localStorage.setItem(key, rem.data || '[]');
+              syncSetTs(kind, rem.updated); changed = true;
+            } else if ((!rem && localArr.length) || (rem && rem.updated < lts)) {
+              syncDirty[kind] = true;
+              if (!syncGetTs(kind)) syncSetTs(kind, Date.now());
+            }
+          }
+          ['history', 'notes'].forEach(function (k) { try { localStorage.setItem('syncDone.' + k + (storageTag ? '.' + storageTag : ''), '1'); } catch (e) {} });
+          if (changed) { try { renderHistory(); renderNotesInfo(); } catch (e) {} }
+          await syncPushDirty();
+          syncInfo.textContent = '동기화했어요 ✅ ' + new Date().toLocaleTimeString('ko-KR');
+        } catch (e) { syncInfo.textContent = '동기화하지 못했어요 (서버 연결 확인).'; }
+        finally { syncBusy = false; }
+      }
+      document.getElementById('syncNowBtn').addEventListener('click', function () { syncPull(true); });
+      document.addEventListener('visibilitychange', function () { if (!document.hidden) syncPull(); });
+      setTimeout(function () { syncPull(); }, 1200);
 
       // ---- 이스터에그 ----
       // [수정 방법] 아래 EASTER_PHRASES 에 '입력할 말': '공부루의 대답' 을 추가하면 돼요.
