@@ -133,7 +133,7 @@
           <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">공부루</h1>
           <p class="text-sm sm:text-base font-semibold text-slate-500">공부하는 캥거루 🦘</p>
         </div>
-        <span class="self-start text-[11px] font-bold text-indigo-600 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-full whitespace-nowrap">v5.0.1-public</span>
+        <span class="self-start text-[11px] font-bold text-indigo-600 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-full whitespace-nowrap">v5.0.2-public</span>
       </div>
       <nav id="modeTabs" class="mt-4 flex gap-1 bg-white/80 border-2 border-indigo-100 rounded-full p-1.5 shadow-sm" role="tablist">
         <button type="button" role="tab" data-app="variant" class="mode-tab flex-1 rounded-full px-2 py-2.5 text-sm sm:text-base font-bold cursor-pointer transition">🔄 문제 변형</button>
@@ -2963,7 +2963,11 @@
           ['history', 'notes'].forEach(function (k) { try { localStorage.setItem('syncDone.' + k + (storageTag ? '.' + storageTag : ''), '1'); } catch (e) {} });
           if (changed) { try { renderHistory(); renderNotesInfo(); } catch (e) {} }
           await syncPushDirty();
-          syncInfo.textContent = '동기화했어요 ✅ ' + new Date().toLocaleTimeString('ko-KR');
+          const cnt = function (raw) { try { const a = JSON.parse(raw || '[]'); return Array.isArray(a) ? a.length : 0; } catch (e) { return 0; } };
+          syncInfo.textContent = '동기화했어요 ✅ ' + new Date().toLocaleTimeString('ko-KR') +
+            ' · 서버에 있던 기록 ' + cnt(j.history && j.history.data) + '개 / 오답노트 ' + cnt(j.notes && j.notes.data) + '개' +
+            ' · 이 기기 기록 ' + cnt(syncLocalRaw('history')) + '개 / 오답노트 ' + cnt(syncLocalRaw('notes')) + '개' +
+            ' · 키 코드 ' + kid.slice(0, 6);
         } catch (e) { syncInfo.textContent = '동기화하지 못했어요 (서버 연결 확인).'; }
         finally { syncBusy = false; }
       }
