@@ -133,7 +133,7 @@
           <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">공부루</h1>
           <p class="text-sm sm:text-base font-semibold text-slate-500">공부하는 캥거루 🦘</p>
         </div>
-        <span class="self-start text-[11px] font-bold text-indigo-600 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-full whitespace-nowrap">v5.0-public</span>
+        <span class="self-start text-[11px] font-bold text-indigo-600 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-full whitespace-nowrap">v5.0.1-public</span>
       </div>
       <nav id="modeTabs" class="mt-4 flex gap-1 bg-white/80 border-2 border-indigo-100 rounded-full p-1.5 shadow-sm" role="tablist">
         <button type="button" role="tab" data-app="variant" class="mode-tab flex-1 rounded-full px-2 py-2.5 text-sm sm:text-base font-bold cursor-pointer transition">🔄 문제 변형</button>
@@ -229,7 +229,7 @@
           <p class="text-sm font-extrabold text-indigo-800">☁️ 백그라운드 서버 <span class="font-medium text-indigo-500">(선택)</span></p>
           <p class="text-xs text-slate-600 leading-relaxed">서버를 만들어 두었다면 켤 수 있어요. 켜면 AI 요청을 서버가 대신 기다려서, 화면이 꺼져도 끊기지 않고 다 되면 푸시 알림이 와요. 이때 API 키가 서버를 거쳐 가요(저장은 안 해요).</p>
           <label class="flex items-center gap-2 text-sm font-semibold text-slate-800 cursor-pointer"><input type="checkbox" id="bgCheck" class="w-4 h-4 accent-indigo-600"> 백그라운드로 만들기</label>
-          <input id="bgUrl" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="서버 주소 (https://….workers.dev)" class="w-full text-sm bg-white border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500/40">
+          <input id="bgUrl" type="hidden" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="서버 주소 (https://….workers.dev)" class="w-full text-sm bg-white border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500/40">
           <input id="bgCode" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="접속 비밀번호" class="key-masked w-full text-sm bg-white border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500/40">
           <label class="flex items-start gap-2 text-sm font-semibold text-slate-800 cursor-pointer"><input type="checkbox" id="syncCheck" class="w-4 h-4 accent-indigo-600 mt-0.5"> <span>기록을 서버에 저장해서 다른 기기에서도 불러오기 <span class="font-normal text-xs text-slate-500">(같은 API 키끼리)</span></span></label>
           <div class="flex gap-2 flex-wrap">
@@ -1571,6 +1571,7 @@
       }
 
       // ---- 백그라운드 서버 (선택) ----
+      const DEFAULT_SERVER_URL = 'https://studyroo.gwonu0309.workers.dev';
       const bgCheck = document.getElementById('bgCheck');
       const bgUrl = document.getElementById('bgUrl');
       const bgCode = document.getElementById('bgCode');
@@ -1578,7 +1579,7 @@
       (function () {
         try {
           bgCheck.checked = localStorage.getItem('bgOn') === '1';
-          bgUrl.value = localStorage.getItem('bgUrl') || '';
+          bgUrl.value = DEFAULT_SERVER_URL;
           bgCode.value = localStorage.getItem('bgCode') || '';
         } catch (e) {}
         bgCheck.addEventListener('change', function () { try { localStorage.setItem('bgOn', bgCheck.checked ? '1' : '0'); } catch (e) {} });
