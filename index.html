@@ -143,7 +143,7 @@
         </div>
         <div class="self-start flex flex-col items-end gap-1">
           <button type="button" id="helpBtn" class="text-[11px] font-bold text-indigo-600 bg-white hover:bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-full whitespace-nowrap cursor-pointer">❓ 사용법</button>
-          <span class="text-[11px] font-bold text-indigo-600 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-full whitespace-nowrap">v6.3.2-public</span>
+          <span class="text-[11px] font-bold text-indigo-600 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-full whitespace-nowrap">v6.4.0-public</span>
         </div>
       </div>
       <div id="miniBar" class="no-print fixed top-0 inset-x-0 z-40 flex justify-center px-3 pt-2 pointer-events-none transition-all duration-200 opacity-0 -translate-y-3" aria-hidden="true">
@@ -481,6 +481,15 @@
       </div>
       <div id="fpChat" class="hidden space-y-3">
         <div id="chPick" class="bg-white border-2 border-indigo-100 rounded-3xl p-5 shadow-md shadow-indigo-100/50">
+        <div class="mb-3 pb-3 border-b border-slate-100">
+        <p class="text-xs font-bold text-indigo-700 mb-1">📸 내 스토리 <span class="font-normal text-slate-400">(여러 장 가능 · 최대 5장 · 올리고 24시간 뒤에 사라져요 · 친구만 볼 수 있어요)</span></p>
+        <div class="flex items-center gap-2 flex-wrap">
+          <label class="text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 px-3 py-2 rounded-full cursor-pointer">사진 올리기<input id="storyFile" type="file" accept="image/*" multiple class="hidden" /></label>
+          <button type="button" id="storyView" class="hidden text-xs font-semibold text-indigo-700 bg-white border border-indigo-200 px-3 py-2 rounded-full cursor-pointer">내 스토리 보기</button>
+          <button type="button" id="storyDel" class="hidden text-xs font-semibold text-rose-600 bg-white border border-rose-200 px-3 py-2 rounded-full cursor-pointer">지우기</button>
+        </div>
+        <p id="storyMsg" class="text-xs text-slate-500 mt-1"></p>
+        </div>
           <p class="text-sm font-extrabold text-indigo-700">대화할 친구</p>
           <div id="chFriends" class="mt-2 space-y-1.5"></div>
         </div>
@@ -627,16 +636,7 @@
         <button type="button" id="profNickSave" class="text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 px-4 py-2 rounded-xl cursor-pointer">저장</button>
       </div>
       <p class="text-xs font-bold text-slate-700 mt-4 mb-1">호칭 고르기 <span class="font-normal text-slate-400">(레벨이 오르면 열려요 · 숨은 호칭도 있어요)</span></p>
-      <div id="profTitles" class="space-y-1.5"></div>
-      <div class="mt-4 border-t border-slate-100 pt-3">
-        <p class="text-xs font-bold text-slate-700 mb-1">📸 내 스토리 <span class="font-normal text-slate-400">(사진은 올리고 24시간 뒤에 사라져요 · 친구만 볼 수 있어요)</span></p>
-        <div class="flex items-center gap-2 flex-wrap">
-          <label class="text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 px-3 py-2 rounded-full cursor-pointer">사진 올리기<input id="storyFile" type="file" accept="image/*" class="hidden" /></label>
-          <button type="button" id="storyView" class="hidden text-xs font-semibold text-indigo-700 bg-white border border-indigo-200 px-3 py-2 rounded-full cursor-pointer">내 스토리 보기</button>
-          <button type="button" id="storyDel" class="hidden text-xs font-semibold text-rose-600 bg-white border border-rose-200 px-3 py-2 rounded-full cursor-pointer">지우기</button>
-        </div>
-        <p id="storyMsg" class="text-xs text-slate-500 mt-1"></p>
-      </div>
+      <div id="profTitles" class="grid grid-cols-2 gap-1.5"></div>
       <div class="mt-4 border-t border-slate-100 pt-3">
         <p class="text-xs font-bold text-slate-700 mb-1">👥 친구</p>
         <div class="flex gap-2">
@@ -671,7 +671,14 @@
         <p id="storyWho" class="text-sm font-extrabold truncate"></p>
         <p id="storyLeft" class="text-xs opacity-80"></p>
       </div>
-      <img id="storyImg" alt="" class="w-full max-h-[70vh] object-contain rounded-2xl bg-black" />
+      <div class="relative">
+        <img id="storyImg" alt="" class="w-full max-h-[70vh] object-contain rounded-2xl bg-black" />
+        <div class="absolute inset-0 flex"><button type="button" id="storyPrev" class="w-1/2 h-full cursor-pointer" aria-label="이전 사진"></button><button type="button" id="storyNext" class="w-1/2 h-full cursor-pointer" aria-label="다음 사진"></button></div>
+      </div>
+      <div class="flex items-center justify-between mt-2">
+        <p id="storyIdx" class="text-xs text-white/80"></p>
+        <button type="button" id="storyDelOne" class="hidden text-xs font-semibold text-rose-200 border border-rose-300/60 px-3 py-1.5 rounded-full cursor-pointer">이 사진 지우기</button>
+      </div>
       <button type="button" id="storyClose" class="mt-3 w-full bg-white/90 text-slate-800 font-bold py-2.5 rounded-2xl cursor-pointer">닫기</button>
     </div>
   </div>
@@ -3506,12 +3513,13 @@
         const box = document.getElementById('profTitles'); box.textContent = '';
         LV_TITLES.forEach(function (tt) {
           const lv = tt[0], open = titleOk(lv, l);
+          if (lv === 11) { const h = document.createElement('p'); h.className = 'col-span-2 text-[11px] font-bold text-slate-400 mt-1'; h.textContent = '숨은 호칭'; box.appendChild(h); }
           const b = document.createElement('button');
           b.type = 'button'; b.disabled = !open;
-          b.className = 'w-full flex items-center justify-between text-left text-sm rounded-xl border-2 px-3 py-2 ' + (lv === cur ? 'border-indigo-500 bg-indigo-50 font-extrabold text-indigo-700' : open ? 'border-slate-200 bg-white font-semibold text-slate-700 cursor-pointer hover:border-indigo-300' : 'border-slate-100 bg-slate-50 text-slate-400');
-          const a = document.createElement('span'); a.textContent = open ? tt[1] : '🔒 ???';
-          const c = document.createElement('span'); c.className = 'text-[11px] font-semibold'; c.textContent = lv === cur ? '사용 중' : lv > 10 ? '숨은 호칭' : 'Lv.' + lv;
-          b.appendChild(a); b.appendChild(c);
+          b.className = 'flex flex-col items-center justify-center text-center rounded-xl border-2 px-2 py-2 leading-tight ' + (lv === cur ? 'border-indigo-500 bg-indigo-50 text-indigo-700' : open ? 'border-slate-200 bg-white text-slate-700 cursor-pointer hover:border-indigo-300' : 'border-slate-100 bg-slate-50 text-slate-400');
+          const a = document.createElement('span'); a.className = 'text-sm font-extrabold'; a.textContent = open ? tt[1] : '🔒 ???';
+          const c = document.createElement('span'); c.className = 'text-[10px] font-semibold mt-0.5 ' + (lv === cur ? 'text-indigo-500' : 'text-slate-400'); c.textContent = lv === cur ? '사용 중' : lv > 10 ? (open ? '' : '') : 'Lv.' + lv;
+          b.appendChild(a); if (c.textContent) b.appendChild(c);
           if (open) b.addEventListener('click', function () { const q = profLoad(); q.title = lv; profSave(q); renderProfileHeader(); renderProfileModal(); try { socialSyncSoon(); } catch (e) {} });
           box.appendChild(b);
         });
@@ -3762,11 +3770,46 @@
 
       // ---- 1:1 대화 ----
       var chInbox = {}, chCur = null, chLast = 0, chIv = null;
+      // ---- 새 대화 알람 (앱이 열려 있을 때: 소리 + 진동 + 알림 + 탭 점) ----
+      var chAudio = null;
+      function chUnlockAudio() { try { if (!chAudio) { const C = window.AudioContext || window.webkitAudioContext; if (C) chAudio = new C(); } if (chAudio && chAudio.state === 'suspended') chAudio.resume(); } catch (e) {} }
+      ['touchstart', 'click', 'keydown'].forEach(function (ev) { document.addEventListener(ev, chUnlockAudio, { passive: true }); });
+      function chBeep() {
+        try {
+          if (!chAudio) return; const t0 = chAudio.currentTime;
+          [[880, 0], [1175, 0.16]].forEach(function (p) { const o = chAudio.createOscillator(), g = chAudio.createGain(); o.type = 'sine'; o.frequency.value = p[0]; o.connect(g); g.connect(chAudio.destination); g.gain.setValueAtTime(0.0001, t0 + p[1]); g.gain.exponentialRampToValueAtTime(0.25, t0 + p[1] + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t0 + p[1] + 0.22); o.start(t0 + p[1]); o.stop(t0 + p[1] + 0.25); });
+        } catch (e) {}
+        try { if (navigator.vibrate) navigator.vibrate([120, 60, 120]); } catch (e) {}
+      }
+      function chTabDot(on) { const b = document.querySelector('.mode-tab[data-app="friends"]'); if (b) b.textContent = on ? '👥 친구 ●' : '👥 친구'; }
+      function chNotified() { return jget('chNotif.v1', {}); }
+      var chPollBusy = false;
+      async function chPollInbox() {
+        if (chPollBusy || document.hidden || !socReady() || !socMe()) return;
+        chPollBusy = true;
+        try {
+          const me = socMe(); const ib = await socCall({ op: 'inbox', pub: me.pub, secret: me.secret }); chInbox = ib.inbox || {};
+          const nt = chNotified(); let ring = null, anyUnread = false;
+          Object.keys(chInbox).forEach(function (pub) {
+            const mx = chInbox[pub], inRoom = chCur && chCur.pub === pub && appMode === 'friends';
+            if (mx > chSeenGet(pub) && !inRoom) { anyUnread = true; if (mx > (nt[pub] || 0)) { ring = pub; nt[pub] = mx; } }
+          });
+          jset('chNotif.v1', nt);
+          chTabDot(anyUnread);
+          if (ring) {
+            const f = ((lastList && lastList.friends) || []).filter(function (u) { return u.pub === ring; })[0];
+            showToast('💬 ' + (f ? f.nick : '친구') + '님에게 새 메시지가 왔어요!'); chBeep();
+            if (appMode === 'friends') renderChatFriends();
+          }
+        } catch (e) {} finally { chPollBusy = false; }
+      }
+      setInterval(chPollInbox, 20000); setTimeout(chPollInbox, 4000);
+      document.addEventListener('visibilitychange', function () { if (!document.hidden) setTimeout(chPollInbox, 500); });
       function chSeenGetX() {}
       function chSeenGet(pub) { return (jget('chSeen.v1', {}))[pub] || 0; }
       function chSeenSet(pub, id) { const o = jget('chSeen.v1', {}); if ((o[pub] || 0) < id) { o[pub] = id; jset('chSeen.v1', o); } }
       function avatarHtml(u, hasStory) {
-        const ring = hasStory ? 'linear-gradient(45deg,#f59e0b,#ec4899,#8b5cf6)' : '#e2e8f0';
+        const ring = hasStory ? 'linear-gradient(45deg,#192241,#3b4fa8)' : '#e2e8f0';
         return '<span class="story-av shrink-0 rounded-full p-[3px] inline-block" data-pub="' + socEsc(u.pub) + '" style="background:' + ring + '"><img alt="" src="' + socEsc(LOGO_ORIG || document.getElementById('logoImg').getAttribute('src')) + '" class="w-11 h-11 rounded-full bg-[#192241] border-2 border-white object-cover" /></span>';
       }
       function renderChatFriends() {
@@ -3785,17 +3828,26 @@
           box.appendChild(row);
         });
         if (!box.childNodes.length) { const t = document.createElement('p'); t.className = 'text-xs text-slate-500'; t.textContent = '친구를 먼저 추가해 주세요. (프로필 → 친구)'; box.appendChild(t); }
-        const pill = document.getElementById('fpChatPill'); if (pill) pill.textContent = any ? '💬 대화 ●' : '💬 대화';
+        const pill = document.getElementById('fpChatPill'); if (pill) pill.textContent = any ? '💬 대화 ●' : '💬 대화'; try { chTabDot(any); } catch (e) {}
       }
       // ---- 스토리 (24시간) ----
+      var stList = [], stIdx = 0, stMine = false;
+      function stShow() {
+        const x = stList[stIdx]; if (!x) { document.getElementById('storyModal').classList.add('hidden'); return; }
+        document.getElementById('storyImg').src = x.data;
+        const left = Math.max(0, 24 * 3600 * 1000 - (Date.now() - x.created));
+        document.getElementById('storyLeft').textContent = Math.max(1, Math.round(left / 3600000)) + '시간 남음';
+        document.getElementById('storyIdx').textContent = stList.length > 1 ? (stIdx + 1) + ' / ' + stList.length + ' · 화면 오른쪽/왼쪽을 눌러 넘겨요' : '';
+        document.getElementById('storyDelOne').classList.toggle('hidden', !stMine);
+      }
       function storyOpen(pub, nick) {
-        const m = socMe(); if (!m || !socReady()) return;
+        const m = socMe(); if (!m) return;
         socCall({ op: 'story_get', pub: m.pub, secret: m.secret, friend: pub }).then(function (j) {
-          if (!j.story) { showToast('스토리가 사라졌어요.'); socialOpen(); return; }
-          document.getElementById('storyImg').src = j.story.data;
-          document.getElementById('storyWho').textContent = (j.story.nick || nick || '친구') + '의 스토리';
-          const left = Math.max(0, 24 * 3600 * 1000 - (Date.now() - j.story.created));
-          document.getElementById('storyLeft').textContent = Math.max(1, Math.round(left / 3600000)) + '시간 남음';
+          const arr = j.stories && j.stories.length ? j.stories : (j.story ? [j.story] : []);
+          if (!arr.length) { showToast('스토리가 사라졌어요.'); socialOpen(); return; }
+          stList = arr; stIdx = 0; stMine = pub === m.pub;
+          document.getElementById('storyWho').textContent = ((j.nick || (j.story && j.story.nick)) || nick || '친구') + '의 스토리';
+          stShow();
           document.getElementById('storyModal').classList.remove('hidden');
         }).catch(function (e) { showToast(e.message, true); });
       }
@@ -3935,17 +3987,32 @@
           try { const m = socMe(); await socCall({ op: 'story_del', pub: m.pub, secret: m.secret }); if (lastList && lastList.stories) delete lastList.stories[m.pub]; storyPaint(); showToast('스토리를 지웠어요.'); } catch (e) { $('storyMsg').textContent = e.message; }
         });
         $('storyFile').addEventListener('change', async function () {
-          const f = this.files && this.files[0]; this.value = '';
-          if (!f) return;
+          const files = Array.prototype.slice.call(this.files || [], 0, 5); this.value = '';
+          if (!files.length) return;
           const msg = $('storyMsg');
           if (!socReady()) { msg.textContent = '서버 접속 비밀번호를 먼저 넣어 주세요 (🔑 열쇠 → ☁️).'; return; }
-          msg.textContent = '올리는 중…';
+          let ok = 0;
           try {
-            const data = await storyResize(f); const m = await socEnsureMe();
-            await socCall({ op: 'story_set', pub: m.pub, secret: m.secret, data: data });
-            lastList = lastList || { me: {}, friends: [], stats: {}, stories: {} }; lastList.stories = lastList.stories || {}; lastList.stories[m.pub] = Date.now();
-            storyPaint(); showToast('스토리를 올렸어요! 24시간 동안 친구에게 보여요 📸');
-          } catch (e) { msg.textContent = '올리지 못했어요: ' + e.message; }
+            const m = await socEnsureMe();
+            for (let i = 0; i < files.length; i++) {
+              msg.textContent = '올리는 중… (' + (i + 1) + '/' + files.length + ')';
+              const data = await storyResize(files[i]);
+              await socCall({ op: 'story_set', pub: m.pub, secret: m.secret, data: data }); ok++;
+              lastList = lastList || { me: {}, friends: [], stats: {}, stories: {} }; lastList.stories = lastList.stories || {}; lastList.stories[m.pub] = Date.now();
+            }
+            storyPaint(); try { renderChatFriends(); } catch (e) {} showToast('스토리를 ' + ok + '장 올렸어요! 24시간 동안 친구에게 보여요 📸');
+          } catch (e) { storyPaint(); try { renderChatFriends(); } catch (e2) {} const mm = $('storyMsg'); mm.textContent = (ok ? ok + '장 올렸고, ' : '') + '더 올리지 못했어요: ' + e.message; }
+        });
+        $('storyPrev').addEventListener('click', function () { if (stIdx > 0) { stIdx--; stShow(); } });
+        $('storyNext').addEventListener('click', function () { if (stIdx < stList.length - 1) { stIdx++; stShow(); } else document.getElementById('storyModal').classList.add('hidden'); });
+        $('storyDelOne').addEventListener('click', async function () {
+          const x = stList[stIdx]; if (!x) return;
+          try {
+            const m = socMe(); await socCall({ op: 'story_del', pub: m.pub, secret: m.secret, created: x.created });
+            stList.splice(stIdx, 1); if (stIdx >= stList.length) stIdx = Math.max(0, stList.length - 1);
+            if (!stList.length) { if (lastList && lastList.stories) delete lastList.stories[m.pub]; document.getElementById('storyModal').classList.add('hidden'); storyPaint(); try { renderChatFriends(); } catch (e) {} } else stShow();
+            showToast('사진을 지웠어요.');
+          } catch (e) { showToast(e.message, true); }
         });
         if (socMe()) { setTimeout(socialSyncSoon, 1500); setTimeout(flushStats, 2500); }
         // 친구 탭을 안 열어도 내 친구 코드가 만들어지고 프로필에 보이도록, 서버 비밀번호가 있으면 미리 만들어 둬요
