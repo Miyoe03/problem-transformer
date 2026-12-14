@@ -143,7 +143,7 @@
         </div>
         <div class="self-start flex flex-col items-end gap-1">
           <button type="button" id="helpBtn" class="text-[11px] font-bold text-indigo-600 bg-white hover:bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-full whitespace-nowrap cursor-pointer">❓ 사용법</button>
-          <span class="text-[11px] font-bold text-indigo-600 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-full whitespace-nowrap">v6.5.1-public</span>
+          <span class="text-[11px] font-bold text-indigo-600 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-full whitespace-nowrap">v6.6.2-public</span>
         </div>
       </div>
       <div id="miniBar" class="no-print fixed top-0 inset-x-0 z-40 flex justify-center px-3 pt-2 pointer-events-none transition-all duration-200 opacity-0 -translate-y-3" aria-hidden="true">
@@ -155,7 +155,7 @@
       <div id="chatRow" class="mt-4 relative bg-white border-2 border-indigo-100 rounded-3xl rounded-tl-md px-4 py-2.5 shadow-sm cursor-pointer select-none">
         <span class="absolute -top-2 left-6 w-4 h-4 bg-white border-l-2 border-t-2 border-indigo-100 rotate-45"></span>
         <p id="greetLine" class="text-[15px] sm:text-lg font-extrabold text-indigo-700 truncate leading-snug"></p>
-        <p id="appSubtitle" class="text-slate-600 mt-0.5 text-sm leading-snug" style="min-height:2.9rem"></p>
+        <p id="appSubtitle" class="text-slate-600 mt-0.5 text-sm leading-snug overflow-hidden" style="height:2.9rem"></p>
       </div>
 <nav id="modeTabs" class="mt-4 flex gap-1 bg-white/80 border-2 border-indigo-100 rounded-full p-1.5 shadow-sm" role="tablist">
         <button type="button" role="tab" data-app="variant" class="mode-tab flex-1 rounded-full px-2 py-2.5 text-sm sm:text-base font-bold cursor-pointer transition">🔄 변형</button>
@@ -514,6 +514,12 @@
         <div id="chPick" class="bg-white border-2 border-indigo-100 rounded-3xl p-5 shadow-md shadow-indigo-100/50">
         <div class="mb-3 pb-3 border-b border-slate-100">
         <p class="text-xs font-bold text-indigo-700 mb-1">📸 내 스토리 <span class="font-normal text-slate-400">(여러 장 가능 · 최대 5장 · 올리고 24시간 뒤에 사라져요 · 친구만 볼 수 있어요)</span></p>
+        <div class="flex items-center gap-3 text-xs font-semibold text-slate-600 mb-2">
+          <span>보여 줄 사람</span>
+          <label class="inline-flex items-center gap-1 cursor-pointer"><input type="radio" name="stWho" value="all" checked class="accent-indigo-600" /> 모든 친구</label>
+          <label class="inline-flex items-center gap-1 cursor-pointer"><input type="radio" name="stWho" value="pick" class="accent-indigo-600" /> 고른 친구만</label>
+        </div>
+        <div id="stPick" class="hidden flex flex-wrap gap-1.5 mb-2"></div>
         <div class="flex items-center gap-2 flex-wrap">
           <label class="text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 px-3 py-2 rounded-full cursor-pointer">사진 올리기<input id="storyFile" type="file" accept="image/*" multiple class="hidden" /></label>
           <button type="button" id="storyView" class="hidden text-xs font-semibold text-indigo-700 bg-white border border-indigo-200 px-3 py-2 rounded-full cursor-pointer">내 스토리 보기 / 한 장씩 지우기</button>
@@ -3102,6 +3108,17 @@
       setAppMode(appMode);
 
       var bubbleSpecial = false;
+      // 말풍선 높이를 늘 같게: 글이 두 줄을 넘으면 글자를 조금 줄여서 맞춰요
+      (function () {
+        const el = document.getElementById('appSubtitle'); let busy = false;
+        function fit() {
+          if (busy) return; busy = true;
+          try { el.style.fontSize = ''; const sizes = ['0.8125rem', '0.75rem', '0.6875rem']; for (let i = 0; i < sizes.length && el.scrollHeight > el.clientHeight + 1; i++) el.style.fontSize = sizes[i]; } catch (e) {}
+          busy = false;
+        }
+        new MutationObserver(fit).observe(el, { childList: true, characterData: true, subtree: true });
+        window.addEventListener('resize', fit); setTimeout(fit, 300);
+      })();
       function applyBubbleText(m) {
         bubbleSpecial = false;
         appSubtitle.textContent = {
@@ -3874,6 +3891,8 @@
           }
         } catch (e) {} finally { chPollBusy = false; }
       }
+      // 친구 탭을 켜 둔 채로 있어도 새 친구·새 스토리가 보이도록 45초마다 목록을 새로 불러와요
+      setInterval(function () { if (!document.hidden && appMode === 'friends' && !chCur && typeof socialOpen === 'function') socialOpen(); }, 45000);
       setInterval(chPollInbox, 20000); setTimeout(chPollInbox, 4000);
       document.addEventListener('visibilitychange', function () { if (!document.hidden) setTimeout(chPollInbox, 500); });
       function chSeenGetX() {}
@@ -3902,13 +3921,30 @@
         const pill = document.getElementById('fpChatPill'); if (pill) pill.textContent = any ? '💬 대화 ●' : '💬 대화'; try { chTabDot(any); } catch (e) {}
       }
       // ---- 스토리 (24시간) ----
+      var stSel = {};
+      function stMode() { const r = document.querySelector('input[name="stWho"]:checked'); return r ? r.value : 'all'; }
+      function stPickRender() {
+        const box = document.getElementById('stPick'); if (!box) return;
+        const pick = stMode() === 'pick'; box.classList.toggle('hidden', !pick); if (!pick) return;
+        box.textContent = ''; const fr = (lastList && lastList.friends) || [];
+        if (!fr.length) { box.textContent = '아직 친구가 없어요.'; box.className = 'text-xs text-slate-500 mb-2'; return; }
+        box.className = 'flex flex-wrap gap-1.5 mb-2';
+        fr.forEach(function (u) {
+          const b = document.createElement('button'); b.type = 'button'; const on = !!stSel[u.pub];
+          b.className = 'text-xs font-bold rounded-full px-3 py-1.5 border-2 cursor-pointer ' + (on ? 'bg-indigo-600 border-indigo-600 text-white' : 'bg-white border-slate-200 text-slate-600');
+          b.textContent = (on ? '✓ ' : '') + (u.nick || '친구');
+          b.addEventListener('click', function () { stSel[u.pub] = !stSel[u.pub]; stPickRender(); });
+          box.appendChild(b);
+        });
+      }
+      Array.prototype.forEach.call(document.querySelectorAll('input[name="stWho"]'), function (r) { r.addEventListener('change', function () { stPickRender(); if (stMode() === 'pick' && !((lastList && lastList.friends) || []).length && typeof socialOpen === 'function') socialOpen().then(stPickRender); }); });
       var stList = [], stIdx = 0, stMine = false;
       function stShow() {
         const x = stList[stIdx]; if (!x) { document.getElementById('storyModal').classList.add('hidden'); return; }
         document.getElementById('storyImg').src = x.data;
         const left = Math.max(0, 24 * 3600 * 1000 - (Date.now() - x.created));
         document.getElementById('storyLeft').textContent = Math.max(1, Math.round(left / 3600000)) + '시간 남음';
-        document.getElementById('storyIdx').textContent = stList.length > 1 ? (stIdx + 1) + ' / ' + stList.length + ' · 화면 오른쪽/왼쪽을 눌러 넘겨요' : '';
+        document.getElementById('storyIdx').textContent = (stList.length > 1 ? (stIdx + 1) + ' / ' + stList.length + ' · 화면 오른쪽/왼쪽을 눌러 넘겨요' : '') + (stMine ? (x.only ? '  🔒 ' + x.only + '명에게만 보여요' : '  👥 모든 친구') : '');
         document.getElementById('storyDelOne').classList.toggle('hidden', !stMine);
       }
       function storyOpen(pub, nick) {
@@ -3940,6 +3976,7 @@
         });
       }
       function storyPaint() {
+        try { stPickRender(); } catch (e) {}
         const m = socMe(); const st = (lastList && lastList.stories) || {};
         const mine = m && st[m.pub];
         document.getElementById('storyView').classList.toggle('hidden', !mine);
@@ -3974,6 +4011,21 @@
         chFetch(); clearInterval(chIv);
         chIv = setInterval(function () { if (appMode === 'friends' && chCur && !document.hidden) chFetch(); }, 6000);
       }
+      // 자판이 올라와도 대화방이 화면에 딱 맞게: 보이는 화면 높이에 맞춰 메시지 칸 높이를 줄이고, 입력칸이 보이게 위로 올려요
+      var chKbOpen = false;
+      function chLayout() {
+        const box = document.getElementById('chBox'), room = document.getElementById('chRoom');
+        if (!chCur || room.classList.contains('hidden')) return;
+        const vv = window.visualViewport, vh = vv ? vv.height : window.innerHeight;
+        const kb = vv ? (window.innerHeight - vv.height) > 120 : false;
+        if (kb) {
+          box.style.height = Math.max(96, Math.min(288, vh - 170)) + 'px';
+          if (!chKbOpen) { chKbOpen = true; setTimeout(function () { try { room.scrollIntoView({ block: 'start' }); window.scrollBy(0, -8); box.scrollTop = box.scrollHeight; } catch (e) {} }, 150); }
+        } else { box.style.height = ''; chKbOpen = false; }
+      }
+      if (window.visualViewport) { window.visualViewport.addEventListener('resize', chLayout); }
+      document.getElementById('chInput').addEventListener('focus', function () { setTimeout(chLayout, 350); });
+      document.getElementById('chInput').addEventListener('blur', function () { setTimeout(function () { chKbOpen = false; chLayout(); }, 200); });
       function chClose() { chCur = null; clearInterval(chIv); document.getElementById('chRoom').classList.add('hidden'); document.getElementById('chPick').classList.remove('hidden'); socialOpen(); }
 
       (function () {
@@ -3985,7 +4037,7 @@
         $('frRefresh').addEventListener('click', function () { socialOpen(); });
         // 안쪽 칸: 경쟁 / 대화
         function fpShow(w) {
-          $('fpRank').classList.toggle('hidden', w !== 'rank'); $('fpChat').classList.toggle('hidden', w !== 'chat'); $('fpStudy').classList.toggle('hidden', w !== 'study'); if (w === 'study' && window.__studyPaint) window.__studyPaint();
+          $('fpRank').classList.toggle('hidden', w !== 'rank'); $('fpChat').classList.toggle('hidden', w !== 'chat'); $('fpStudy').classList.toggle('hidden', w !== 'study'); if (w === 'study' && window.__studyPaint) window.__studyPaint(); if ((w === 'rank' || w === 'chat') && typeof socialOpen === 'function') socialOpen();
           document.querySelectorAll('.fp-pill').forEach(function (b) { const on = b.getAttribute('data-fp') === w; b.className = 'fp-pill flex-1 rounded-full px-2 py-2 text-sm font-bold cursor-pointer transition ' + (on ? 'bg-indigo-600 text-white shadow' : 'text-slate-600'); });
         }
         document.querySelectorAll('.fp-pill').forEach(function (b) { b.addEventListener('click', function () { fpShow(b.getAttribute('data-fp')); }); });
@@ -3999,10 +4051,14 @@
         tmPaint();
         // 대화
         $('chBack').addEventListener('click', chClose);
+        var sendBusy = false, lastSent = { t: '', at: 0 };
         async function sendMsg() {
-          const t = $('chInput').value.trim(); if (!t || !chCur) return;
-          try { const m = socMe(); await socCall({ op: 'send', pub: m.pub, secret: m.secret, friend: chCur.pub, text: t }); $('chInput').value = ''; await chFetch(); }
-          catch (e) { socSetMsg(e.message, true); }
+          const t = $('chInput').value.trim(); if (!t || !chCur || sendBusy) return;
+          if (t === lastSent.t && Date.now() - lastSent.at < 1500) { $('chInput').value = ''; return; }   // 같은 글이 순식간에 또 눌린 경우(Enter+버튼 등) 무시
+          sendBusy = true; lastSent = { t: t, at: Date.now() }; $('chInput').value = '';
+          try { const m = socMe(); await socCall({ op: 'send', pub: m.pub, secret: m.secret, friend: chCur.pub, text: t }); await chFetch(); }
+          catch (e) { $('chInput').value = t; lastSent = { t: '', at: 0 }; socSetMsg(e.message, true); }
+          finally { sendBusy = false; }
         }
         $('chSend').addEventListener('click', sendMsg);
         $('chInput').addEventListener('keydown', function (e) { if (e.key === 'Enter' && !e.isComposing) { e.preventDefault(); sendMsg(); } });
@@ -4062,13 +4118,14 @@
           if (!files.length) return;
           const msg = $('storyMsg');
           if (!socReady()) { msg.textContent = '서버 접속 비밀번호를 먼저 넣어 주세요 (🔑 열쇠 → ☁️).'; return; }
-          let ok = 0;
+          let ok = 0, viewers = [];
+          if (stMode() === 'pick') { viewers = Object.keys(stSel).filter(function (k) { return stSel[k]; }); if (!viewers.length) { msg.textContent = '보여 줄 친구를 한 명 이상 골라 주세요.'; return; } }
           try {
             const m = await socEnsureMe();
             for (let i = 0; i < files.length; i++) {
               msg.textContent = '올리는 중… (' + (i + 1) + '/' + files.length + ')';
               const data = await storyResize(files[i]);
-              await socCall({ op: 'story_set', pub: m.pub, secret: m.secret, data: data }); ok++;
+              await socCall({ op: 'story_set', pub: m.pub, secret: m.secret, data: data, viewers: viewers }); ok++;
               lastList = lastList || { me: {}, friends: [], stats: {}, stories: {} }; lastList.stories = lastList.stories || {}; lastList.stories[m.pub] = Date.now();
             }
             storyPaint(); try { renderChatFriends(); } catch (e) {} showToast('스토리를 ' + ok + '장 올렸어요! 24시간 동안 친구에게 보여요 📸');
