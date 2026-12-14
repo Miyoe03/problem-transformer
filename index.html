@@ -143,7 +143,7 @@
         </div>
         <div class="self-start flex flex-col items-end gap-1">
           <button type="button" id="helpBtn" class="text-[11px] font-bold text-indigo-600 bg-white hover:bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-full whitespace-nowrap cursor-pointer">❓ 사용법</button>
-          <span class="text-[11px] font-bold text-indigo-600 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-full whitespace-nowrap">v6.4.0-public</span>
+          <span class="text-[11px] font-bold text-indigo-600 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-full whitespace-nowrap">v6.5.0-public</span>
         </div>
       </div>
       <div id="miniBar" class="no-print fixed top-0 inset-x-0 z-40 flex justify-center px-3 pt-2 pointer-events-none transition-all duration-200 opacity-0 -translate-y-3" aria-hidden="true">
@@ -445,6 +445,7 @@
       <div class="flex gap-1 bg-white/80 border-2 border-indigo-100 rounded-full p-1">
         <button type="button" data-fp="rank" class="fp-pill flex-1 rounded-full px-2 py-2 text-sm font-bold cursor-pointer transition">🏅 경쟁</button>
         <button type="button" data-fp="chat" id="fpChatPill" class="fp-pill flex-1 rounded-full px-2 py-2 text-sm font-bold cursor-pointer transition">💬 대화</button>
+        <button type="button" data-fp="study" class="fp-pill flex-1 rounded-full px-2 py-2 text-sm font-bold cursor-pointer transition">📊 공부</button>
       </div>
       <p id="frMsg2" class="text-xs text-slate-500"></p>
       <div id="fpRank" class="space-y-4">
@@ -452,6 +453,8 @@
           <p class="text-sm font-extrabold text-indigo-700">⏱ 순공시간</p>
           <p id="tmClock" class="mt-1 text-4xl font-extrabold text-slate-900 tabular-nums">00:00:00</p>
           <p id="tmInfo" class="text-xs text-slate-500 mt-1"></p>
+          <div id="tmSubj" class="mt-3 flex flex-wrap justify-center gap-1.5"></div>
+          <label class="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 cursor-pointer"><input type="checkbox" id="tmFocus" class="accent-indigo-600" /> 🍅 집중 모드 <span class="font-normal text-slate-400">(25분 공부 → 5분 쉬기)</span></label>
           <button type="button" id="tmBtn" class="mt-3 w-full bg-gradient-to-r from-emerald-500 to-indigo-600 text-white font-extrabold py-3 rounded-2xl cursor-pointer">▶ 공부 시작</button>
           <p class="text-[11px] text-slate-400 mt-1.5">시작을 누른 뒤 공부하고, 끝나면 정지를 눌러요. 한 번에 최대 3시간까지만 쌓여요.</p>
         </div>
@@ -479,14 +482,41 @@
           <div id="frList" class="mt-3 space-y-1.5"></div>
         </div>
       </div>
+      <div id="fpStudy" class="hidden space-y-4">
+        <div class="bg-white border-2 border-indigo-100 rounded-3xl p-5 shadow-md shadow-indigo-100/50">
+          <p class="text-sm font-extrabold text-indigo-700">📅 시험 D-day</p>
+          <p id="exLine" class="mt-1 text-2xl font-extrabold text-slate-900">아직 정하지 않았어요</p>
+          <div class="mt-2 flex gap-2 flex-wrap">
+            <input id="exName" type="text" maxlength="12" placeholder="시험 이름 (예: 기말고사)" class="flex-1 min-w-[8rem] text-sm bg-white border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-indigo-500" />
+            <input id="exDate" type="date" class="text-sm bg-white border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:border-indigo-500" />
+          </div>
+          <div class="mt-2 flex gap-2"><button type="button" id="exSave" class="text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 px-4 py-2 rounded-xl cursor-pointer">저장</button><button type="button" id="exClear" class="text-sm font-semibold text-rose-600 bg-white border border-rose-200 px-4 py-2 rounded-xl cursor-pointer">지우기</button></div>
+        </div>
+        <div class="bg-white border-2 border-indigo-100 rounded-3xl p-5 shadow-md shadow-indigo-100/50">
+          <p class="text-sm font-extrabold text-indigo-700">🎯 오늘 목표</p>
+          <div id="gProg" class="mt-2 space-y-2"></div>
+          <div class="mt-3 flex items-center gap-2 flex-wrap text-sm text-slate-700">
+            문제 <input id="gProbs" type="number" min="0" max="99" inputmode="numeric" class="w-16 text-sm bg-white border border-slate-300 rounded-xl px-2 py-1.5 text-center" /> 개
+            공부 <input id="gMins" type="number" min="0" max="600" step="5" inputmode="numeric" class="w-20 text-sm bg-white border border-slate-300 rounded-xl px-2 py-1.5 text-center" /> 분
+            <button type="button" id="gSave" class="text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 px-4 py-1.5 rounded-xl cursor-pointer">저장</button>
+          </div>
+          <p class="text-[11px] text-slate-400 mt-1.5">0이면 그 목표는 쓰지 않아요. 둘 다 채우면 공부루가 칭찬해 줘요.</p>
+        </div>
+        <div class="bg-white border-2 border-indigo-100 rounded-3xl p-5 shadow-md shadow-indigo-100/50">
+          <div class="flex items-center justify-between"><p class="text-sm font-extrabold text-indigo-700">📚 이번 주 과목별 공부</p><p id="wkTotal" class="text-xs font-semibold text-slate-500"></p></div>
+          <div id="wkSubj" class="mt-2 space-y-1.5"></div>
+          <div id="wkDays" class="mt-4 flex items-end justify-between gap-1 h-24"></div>
+          <p class="text-[11px] text-slate-400 mt-2">순공시간 타이머로 잰 시간만 모여요 (🏅 경쟁 → ⏱). 이 기기에만 저장돼요.</p>
+        </div>
+      </div>
       <div id="fpChat" class="hidden space-y-3">
         <div id="chPick" class="bg-white border-2 border-indigo-100 rounded-3xl p-5 shadow-md shadow-indigo-100/50">
         <div class="mb-3 pb-3 border-b border-slate-100">
         <p class="text-xs font-bold text-indigo-700 mb-1">📸 내 스토리 <span class="font-normal text-slate-400">(여러 장 가능 · 최대 5장 · 올리고 24시간 뒤에 사라져요 · 친구만 볼 수 있어요)</span></p>
         <div class="flex items-center gap-2 flex-wrap">
           <label class="text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 px-3 py-2 rounded-full cursor-pointer">사진 올리기<input id="storyFile" type="file" accept="image/*" multiple class="hidden" /></label>
-          <button type="button" id="storyView" class="hidden text-xs font-semibold text-indigo-700 bg-white border border-indigo-200 px-3 py-2 rounded-full cursor-pointer">내 스토리 보기</button>
-          <button type="button" id="storyDel" class="hidden text-xs font-semibold text-rose-600 bg-white border border-rose-200 px-3 py-2 rounded-full cursor-pointer">지우기</button>
+          <button type="button" id="storyView" class="hidden text-xs font-semibold text-indigo-700 bg-white border border-indigo-200 px-3 py-2 rounded-full cursor-pointer">내 스토리 보기 / 한 장씩 지우기</button>
+          <button type="button" id="storyDel" class="hidden text-xs font-semibold text-rose-600 bg-white border border-rose-200 px-3 py-2 rounded-full cursor-pointer">전부 지우기</button>
         </div>
         <p id="storyMsg" class="text-xs text-slate-500 mt-1"></p>
         </div>
@@ -1846,6 +1876,7 @@
           let sub = await reg.pushManager.getSubscription();
           if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: urlB64ToU8(vj.publicKey) });
           localStorage.setItem('bgSub', JSON.stringify(sub.toJSON()));
+          try { if (window.__socPushReg) window.__socPushReg(); } catch (e) {}
           bgInfo.textContent = '이 기기에서 푸시를 받을 준비가 됐어요 ✅';
         } catch (e) {
           bgInfo.textContent = '푸시 설정 실패: ' + ((e && e.message) || e);
@@ -3357,7 +3388,7 @@
         row.addEventListener('click', function () {
           if (bubbleSpecial) { applyBubbleText(appMode); return; }
           const mon = new Date().getMonth() + 1;
-          const pool = isNight() ? nightChats : dayChats.filter(function (c) { return !c.ex || c.ex.indexOf(mon) !== -1; }).concat(lvUnlockedChats());
+          const pool = isNight() ? nightChats : dayChats.filter(function (c) { return !c.ex || c.ex.indexOf(mon) !== -1; }).concat(lvUnlockedChats()).concat(studyChats());
           let pick = pool[Math.floor(Math.random() * pool.length)];
           let guard = 0;
           while (pick.t === last && guard < 20) { pick = pool[Math.floor(Math.random() * pool.length)]; guard += 1; }
@@ -3630,7 +3661,7 @@
       function statAdd(day, p, s) {
         const t = totLoad(); if (t.day === day) { t.p += p; t.s += s; jset('tot.v1', t); }
         const pend = jget('pend.v1', {}); const x = pend[day] || { p: 0, s: 0 }; x.p += p; x.s += s; pend[day] = x; jset('pend.v1', pend);
-        flushSoon();
+        flushSoon(); try { goalCheck(); } catch (e) {}
       }
       function statAddProbs(n) { statAdd(ymd(new Date()), n, 0); }
       var flushing = false, flushT = null;
@@ -3667,25 +3698,26 @@
         }
         return out;
       }
-      function tmStop() {
+      function tmStop(maxSec) {
         const st = tmState(); if (!st.start) return;
-        const end = Math.min(Date.now(), st.start + TM_CAP * 1000);
-        tmCreditSplit(st.start, end).forEach(function (x) { if (x.secs > 0) statAdd(x.day, 0, x.secs); });
-        jset('timer.v1', { start: 0 }); clearInterval(tmIv); tmIv = null; tmPaint();
+        const end = Math.min(Date.now(), st.start + TM_CAP * 1000, st.start + (maxSec ? maxSec * 1000 : Infinity));
+        tmCreditSplit(st.start, end).forEach(function (x) { if (x.secs > 0) { statAdd(x.day, 0, x.secs); subjAdd(x.day, st.subj || '미지정', x.secs); } });
+        jset('timer.v1', { start: 0 }); clearInterval(tmIv); tmIv = null; tmPaint(); try { subjPaint(); } catch (e) {}
         showToast('순공시간을 저장했어요 ' + fmtDur(Math.floor((end - st.start) / 1000)) + ' 🦘');
         try { if (appMode === 'friends') setTimeout(socialOpen, 1800); } catch (e) {}
       }
-      function tmStart() { jset('timer.v1', { start: Date.now() }); tmRun(); tmPaint(); }
-      function tmRun() { clearInterval(tmIv); tmIv = setInterval(function () { const st = tmState(); if (st.start && Date.now() - st.start >= TM_CAP * 1000) { tmStop(); return; } tmPaint(); }, 1000); }
+      function tmStart() { brkEnd(true); jset('timer.v1', { start: Date.now(), subj: subjCur() }); tmRun(); tmPaint(); try { subjPaint(); } catch (e) {} }
+      function tmRun() { clearInterval(tmIv); tmIv = setInterval(function () { const st = tmState(); if (st.start && Date.now() - st.start >= TM_CAP * 1000) { tmStop(); return; } if (st.start && focusOn() && Date.now() - st.start >= FOCUS_SEC * 1000) { tmStop(FOCUS_SEC); brkStart(); return; } tmPaint(); }, 1000); }
       function tmPaint() {
         const clock = document.getElementById('tmClock'); if (!clock) return;
         const st = tmState(), run = !!st.start;
         const el = run ? Math.min((Date.now() - st.start) / 1000, TM_CAP) : 0;
-        clock.textContent = fmtClock(el);
+        const bk = brkLeft();
+        clock.textContent = (!run && bk > 0) ? fmtClock(bk).slice(3) + ' ☕' : fmtClock(el);
         const t = totLoad();
         let wk = t.s + el;
         if (lastList && lastList.stats && lastList.me && lastList.stats[lastList.me.pub]) wk = Math.max(wk, lastList.stats[lastList.me.pub].ws + el);
-        document.getElementById('tmInfo').textContent = '오늘 ' + fmtDur(t.s + el) + ' · 이번 주 ' + fmtDur(wk);
+        document.getElementById('tmInfo').textContent = (!run && bk > 0 ? '쉬는 시간이에요! ' : '') + '오늘 ' + fmtDur(t.s + el) + ' · 이번 주 ' + fmtDur(wk);
         const b = document.getElementById('tmBtn');
         b.textContent = run ? '■ 정지하고 저장' : '▶ 공부 시작';
         b.className = 'mt-3 w-full text-white font-extrabold py-3 rounded-2xl cursor-pointer ' + (run ? 'bg-gradient-to-r from-rose-500 to-orange-500' : 'bg-gradient-to-r from-emerald-500 to-indigo-600');
@@ -3771,6 +3803,17 @@
       // ---- 1:1 대화 ----
       var chInbox = {}, chCur = null, chLast = 0, chIv = null;
       // ---- 새 대화 알람 (앱이 열려 있을 때: 소리 + 진동 + 알림 + 탭 점) ----
+      // 앱을 닫아도 오는 푸시 알림: 이 기기의 알림 주소를 서버에 내 친구 코드와 묶어서 알려 둬요 (친구가 메시지를 보내면 서버가 깨워 줘요)
+      window.__socPushReg = function () {
+        try {
+          const m = socMe(); if (!m || !socReady()) return;
+          const raw = localStorage.getItem('bgSub'); if (!raw) return;
+          const sub = JSON.parse(raw); if (!sub || !sub.endpoint) return;
+          const tag = m.pub + '|' + sub.endpoint; if (localStorage.getItem('pushreg.v1') === tag) return;
+          socCall({ op: 'pushreg', pub: m.pub, secret: m.secret, sub: sub }).then(function () { try { localStorage.setItem('pushreg.v1', tag); } catch (e) {} }).catch(function () {});
+        } catch (e) {}
+      };
+      setTimeout(window.__socPushReg, 5000); setInterval(window.__socPushReg, 60000);
       var chAudio = null;
       function chUnlockAudio() { try { if (!chAudio) { const C = window.AudioContext || window.webkitAudioContext; if (C) chAudio = new C(); } if (chAudio && chAudio.state === 'suspended') chAudio.resume(); } catch (e) {} }
       ['touchstart', 'click', 'keydown'].forEach(function (ev) { document.addEventListener(ev, chUnlockAudio, { passive: true }); });
@@ -3914,7 +3957,7 @@
         $('frRefresh').addEventListener('click', function () { socialOpen(); });
         // 안쪽 칸: 경쟁 / 대화
         function fpShow(w) {
-          $('fpRank').classList.toggle('hidden', w !== 'rank'); $('fpChat').classList.toggle('hidden', w !== 'chat');
+          $('fpRank').classList.toggle('hidden', w !== 'rank'); $('fpChat').classList.toggle('hidden', w !== 'chat'); $('fpStudy').classList.toggle('hidden', w !== 'study'); if (w === 'study' && window.__studyPaint) window.__studyPaint();
           document.querySelectorAll('.fp-pill').forEach(function (b) { const on = b.getAttribute('data-fp') === w; b.className = 'fp-pill flex-1 rounded-full px-2 py-2 text-sm font-bold cursor-pointer transition ' + (on ? 'bg-indigo-600 text-white shadow' : 'text-slate-600'); });
         }
         document.querySelectorAll('.fp-pill').forEach(function (b) { b.addEventListener('click', function () { fpShow(b.getAttribute('data-fp')); }); });
@@ -3983,7 +4026,7 @@
         document.getElementById('storyModal').addEventListener('click', function (e) { if (e.target.id === 'storyModal') e.target.classList.add('hidden'); });
         $('storyView').addEventListener('click', function () { const m = socMe(); if (m) storyOpen(m.pub, '나'); });
         $('storyDel').addEventListener('click', async function () {
-          if (!confirm('내 스토리를 지울까요?')) return;
+          if (!confirm('내 스토리 사진을 전부 지울까요? (한 장만 지우려면 “내 스토리 보기”에서 그 사진을 열고 “이 사진 지우기”를 눌러요)')) return;
           try { const m = socMe(); await socCall({ op: 'story_del', pub: m.pub, secret: m.secret }); if (lastList && lastList.stories) delete lastList.stories[m.pub]; storyPaint(); showToast('스토리를 지웠어요.'); } catch (e) { $('storyMsg').textContent = e.message; }
         });
         $('storyFile').addEventListener('change', async function () {
@@ -4009,7 +4052,8 @@
           const x = stList[stIdx]; if (!x) return;
           try {
             const m = socMe(); await socCall({ op: 'story_del', pub: m.pub, secret: m.secret, created: x.created });
-            stList.splice(stIdx, 1); if (stIdx >= stList.length) stIdx = Math.max(0, stList.length - 1);
+            const before = stList.length; stList.splice(stIdx, 1); if (stIdx >= stList.length) stIdx = Math.max(0, stList.length - 1);
+            try { const chk = await socCall({ op: 'story_get', pub: m.pub, secret: m.secret, friend: m.pub }); const real = chk.stories || (chk.story ? [chk.story] : []); if (real.length < stList.length) { showToast('서버가 옛날 버전이라 사진이 전부 지워졌어요. worker.js를 새 걸로 바꿔 주세요.', true); } stList = real; stIdx = Math.min(stIdx, Math.max(0, real.length - 1)); } catch (e2) {}
             if (!stList.length) { if (lastList && lastList.stories) delete lastList.stories[m.pub]; document.getElementById('storyModal').classList.add('hidden'); storyPaint(); try { renderChatFriends(); } catch (e) {} } else stShow();
             showToast('사진을 지웠어요.');
           } catch (e) { showToast(e.message, true); }
@@ -4057,6 +4101,114 @@
             } catch (e) { showToast('공유 문제를 받지 못했어요: ' + e.message, true); }
           }, 1200);
         })();
+      })();
+
+
+      // ============================================================
+      // 공부 기능: 과목별 순공시간 · 집중 모드 · 시험 D-day · 오늘 목표 (모두 이 기기 안에만 저장)
+      // ============================================================
+      var SUBJECTS = ['국어', '수학', '영어', '과학', '사회', '기타'];
+      var FOCUS_SEC = 25 * 60, BREAK_SEC = 5 * 60, brkIv = null;
+      function subjCur() { return jget('subjSel.v1', '') || ''; }
+      function subjAdd(day, subj, secs) {
+        const o = jget('subj.v1', {}); o[day] = o[day] || {}; o[day][subj] = (o[day][subj] || 0) + secs;
+        const cut = ymd(new Date(Date.now() - 70 * 86400000)); Object.keys(o).forEach(function (d) { if (d < cut) delete o[d]; });
+        jset('subj.v1', o); try { goalCheck(); } catch (e) {}
+      }
+      function subjPaint() {
+        const box = document.getElementById('tmSubj'); if (!box) return;
+        const run = !!tmState().start, cur = subjCur(); box.textContent = '';
+        SUBJECTS.forEach(function (n) {
+          const b = document.createElement('button'); b.type = 'button'; b.disabled = run;
+          const on = (run ? (tmState().subj || '') : cur) === n;
+          b.className = 'text-xs font-bold rounded-full px-3 py-1.5 border-2 transition ' + (on ? 'bg-indigo-600 border-indigo-600 text-white' : 'bg-white border-slate-200 text-slate-600') + (run ? ' opacity-70' : ' cursor-pointer');
+          b.textContent = n;
+          b.addEventListener('click', function () { jset('subjSel.v1', cur === n ? '' : n); subjPaint(); });
+          box.appendChild(b);
+        });
+      }
+      function focusOn() { return !!jget('focus.v1', false); }
+      function brkLeft() { const b = jget('brk.v1', null); return b && b.end ? Math.max(0, Math.ceil((b.end - Date.now()) / 1000)) : 0; }
+      function brkEnd(silent) {
+        clearInterval(brkIv); brkIv = null; const had = brkLeft() > 0; jset('brk.v1', null);
+        if (!silent && had) { showToast('☕ 쉬는 시간 끝! 다시 시작해 볼까요? 🦘'); chBeep(); }
+        try { tmPaint(); } catch (e) {}
+      }
+      function brkStart() {
+        jset('brk.v1', { end: Date.now() + BREAK_SEC * 1000 });
+        showToast('🍅 25분 끝! 5분 쉬어요 ☕'); chBeep(); brkRun(); tmPaint();
+      }
+      function brkRun() { clearInterval(brkIv); brkIv = setInterval(function () { if (brkLeft() <= 0) brkEnd(false); else tmPaint(); }, 1000); }
+      // ---- 시험 D-day / 오늘 목표 ----
+      function examGet() { return jget('exam.v1', null); }
+      function examDays() { const e = examGet(); if (!e || !e.date) return null; const t = new Date(); t.setHours(0, 0, 0, 0); const d = new Date(e.date + 'T00:00:00'); return Math.round((d - t) / 86400000); }
+      function goalGet() { return jget('goal.v1', { p: 0, m: 0 }); }
+      function goalState() {
+        const g = goalGet(), t = totLoad(); const secs = t.s + (tmState().start ? Math.min((Date.now() - tmState().start) / 1000, TM_CAP) : 0);
+        return { g: g, p: t.p, s: secs, done: (g.p || g.m) && (!g.p || t.p >= g.p) && (!g.m || secs >= g.m * 60) };
+      }
+      function goalCheck() {
+        const st = goalState(); if (!st.done) return;
+        const today = ymd(new Date()); if (jget('goalDone.v1', '') === today) return;
+        jset('goalDone.v1', today); showToast('🎯 오늘 목표 달성! 공부루가 정말 자랑스러워해요 🦘'); try { launchConfetti(['🎯', '🦘', '✨', '⭐'], 30); chBeep(); } catch (e) {}
+      }
+      function studyChats() {
+        const out = [], d = examDays(), e = examGet(), gs = goalState();
+        if (e && d !== null) {
+          if (d > 0) out.push({ t: (e.name || '시험') + '까지 D-' + d + '! 공부루가 같이 달려요 📣' });
+          else if (d === 0) out.push({ t: '오늘이 ' + (e.name || '시험') + '이에요! 지금까지 한 걸 믿어요 🍀' });
+        }
+        if ((gs.g.p || gs.g.m) && !gs.done) {
+          const bits = []; if (gs.g.p && gs.p < gs.g.p) bits.push('문제 ' + (gs.g.p - gs.p) + '개'); if (gs.g.m && gs.s < gs.g.m * 60) bits.push('공부 ' + Math.ceil(gs.g.m - gs.s / 60) + '분');
+          out.push({ t: '오늘 목표까지 ' + bits.join(' · ') + ' 남았어요 🎯' });
+        } else if (gs.done) out.push({ t: '오늘 목표를 다 채웠어요! 푹 쉬어도 돼요 🌙' });
+        return out;
+      }
+      window.__studyPaint = function () {
+        const $ = function (id) { return document.getElementById(id); };
+        const e = examGet(), d = examDays();
+        $('exLine').textContent = e && d !== null ? (e.name || '시험') + (d > 0 ? '  D-' + d : d === 0 ? '  D-DAY!' : '  (지났어요)') : '아직 정하지 않았어요';
+        if (e) { $('exName').value = e.name || ''; $('exDate').value = e.date || ''; }
+        const g = goalGet(); $('gProbs').value = g.p || ''; $('gMins').value = g.m || '';
+        const gs = goalState(), box = $('gProg'); box.textContent = '';
+        function bar(label, cur, goal, txt) {
+          const w = document.createElement('div'); const pc = Math.min(100, Math.round(cur / goal * 100));
+          w.innerHTML = '<div class="flex justify-between text-xs font-semibold text-slate-600"><span>' + label + '</span><span>' + txt + '</span></div><div class="mt-1 h-3 rounded-full bg-indigo-50 overflow-hidden"><div class="h-full rounded-full bg-gradient-to-r from-emerald-400 to-indigo-500" style="width:' + pc + '%"></div></div>';
+          box.appendChild(w);
+        }
+        if (g.p) bar('📝 문제', gs.p, g.p, gs.p + ' / ' + g.p + '개');
+        if (g.m) bar('⏱ 공부', gs.s, g.m * 60, Math.floor(gs.s / 60) + ' / ' + g.m + '분');
+        if (!g.p && !g.m) { const p = document.createElement('p'); p.className = 'text-xs text-slate-500'; p.textContent = '아래에서 오늘 목표를 정해 봐요.'; box.appendChild(p); }
+        else if (gs.done) { const p = document.createElement('p'); p.className = 'text-xs font-bold text-emerald-600'; p.textContent = '🎉 오늘 목표 달성!'; box.appendChild(p); }
+        // 이번 주 과목별
+        const all = jget('subj.v1', {}), ws = weekStartStr(), days = [], tot = {};
+        const base = new Date(ws + 'T00:00:00');
+        for (let i = 0; i < 7; i++) { const dt = new Date(base.getTime() + i * 86400000); const k = ymd(dt); let sum = 0; const o = all[k] || {}; Object.keys(o).forEach(function (n) { sum += o[n]; tot[n] = (tot[n] || 0) + o[n]; }); days.push({ k: k, lab: '월화수목금토일'[i], sum: sum }); }
+        const names = Object.keys(tot).sort(function (a, b) { return tot[b] - tot[a]; }), sumAll = names.reduce(function (a, n) { return a + tot[n]; }, 0), mx = names.length ? tot[names[0]] : 1;
+        $('wkTotal').textContent = sumAll ? '합계 ' + fmtDur(sumAll) : '';
+        const sb = $('wkSubj'); sb.textContent = '';
+        if (!names.length) { const p = document.createElement('p'); p.className = 'text-xs text-slate-500'; p.textContent = '아직 기록이 없어요. 과목을 고르고 ⏱ 공부를 시작해 봐요!'; sb.appendChild(p); }
+        names.forEach(function (n) {
+          const r = document.createElement('div'); r.className = 'flex items-center gap-2 text-xs';
+          r.innerHTML = '<span class="w-12 shrink-0 font-bold text-slate-700">' + n + '</span><div class="flex-1 h-4 rounded-full bg-indigo-50 overflow-hidden"><div class="h-full rounded-full" style="width:' + Math.max(4, Math.round(tot[n] / mx * 100)) + '%;background:linear-gradient(90deg,#192241,#3b4fa8)"></div></div><span class="w-16 text-right text-slate-500 tabular-nums">' + fmtDur(tot[n]) + '</span>';
+          sb.appendChild(r);
+        });
+        const dm = Math.max.apply(null, days.map(function (x) { return x.sum; }).concat([1])), db = $('wkDays'); db.textContent = '';
+        days.forEach(function (x) {
+          const c = document.createElement('div'); c.className = 'flex-1 flex flex-col items-center justify-end h-full';
+          c.innerHTML = '<div class="w-full rounded-t-md" style="height:' + (x.sum ? Math.max(6, Math.round(x.sum / dm * 100)) : 2) + '%;background:' + (x.k === ymd(new Date()) ? '#3b4fa8' : '#c7d2fe') + '"></div><span class="text-[10px] text-slate-500 mt-1">' + x.lab + '</span>';
+          db.appendChild(c);
+        });
+      };
+      (function () {
+        const $ = function (id) { return document.getElementById(id); };
+        subjPaint();
+        $('tmFocus').checked = focusOn();
+        $('tmFocus').addEventListener('change', function () { jset('focus.v1', this.checked); if (!this.checked) brkEnd(true); });
+        if (brkLeft() > 0) brkRun(); else if (jget('brk.v1', null)) jset('brk.v1', null);
+        $('exSave').addEventListener('click', function () { const d = $('exDate').value; if (!d) { showToast('날짜를 골라 주세요.', true); return; } jset('exam.v1', { name: $('exName').value.trim().slice(0, 12), date: d }); window.__studyPaint(); showToast('시험 날짜를 저장했어요 📅'); });
+        $('exClear').addEventListener('click', function () { jset('exam.v1', null); $('exName').value = ''; $('exDate').value = ''; window.__studyPaint(); });
+        $('gSave').addEventListener('click', function () { jset('goal.v1', { p: Math.max(0, Math.min(99, Math.floor(Number($('gProbs').value) || 0))), m: Math.max(0, Math.min(600, Math.floor(Number($('gMins').value) || 0))) }); window.__studyPaint(); goalCheck(); showToast('오늘 목표를 저장했어요 🎯'); });
       })();
 
       // 아래로 내리면 공부루와 말풍선이 작게 위에 붙어 다녀요
