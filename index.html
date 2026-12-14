@@ -143,7 +143,7 @@
         </div>
         <div class="self-start flex flex-col items-end gap-1">
           <button type="button" id="helpBtn" class="text-[11px] font-bold text-indigo-600 bg-white hover:bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-full whitespace-nowrap cursor-pointer">❓ 사용법</button>
-          <span class="text-[11px] font-bold text-indigo-600 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-full whitespace-nowrap">v6.5.0-public</span>
+          <span class="text-[11px] font-bold text-indigo-600 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-full whitespace-nowrap">v6.5.1-public</span>
         </div>
       </div>
       <div id="miniBar" class="no-print fixed top-0 inset-x-0 z-40 flex justify-center px-3 pt-2 pointer-events-none transition-all duration-200 opacity-0 -translate-y-3" aria-hidden="true">
@@ -203,6 +203,7 @@
               <div class="flex gap-2 flex-wrap">
                 <button type="button" id="bgPingBtn" class="text-xs font-semibold text-indigo-700 bg-white hover:bg-indigo-50 border border-indigo-200 px-3 py-1.5 rounded-full transition cursor-pointer">🔌 연결 확인</button>
                 <button type="button" id="bgSubBtn" class="text-xs font-semibold text-indigo-700 bg-white hover:bg-indigo-50 border border-indigo-200 px-3 py-1.5 rounded-full transition cursor-pointer">🔔 푸시 받기</button>
+                <button type="button" id="pushTestBtn" class="text-xs font-semibold text-indigo-700 bg-white hover:bg-indigo-50 border border-indigo-200 px-3 py-1.5 rounded-full transition cursor-pointer">🩺 알림 점검</button>
                 <button type="button" id="syncNowBtn" class="text-xs font-semibold text-indigo-700 bg-white hover:bg-indigo-50 border border-indigo-200 px-3 py-1.5 rounded-full transition cursor-pointer">🔄 동기화</button>
               </div>
               <p id="bgInfo" class="text-xs text-slate-600 leading-relaxed"></p>
@@ -1859,6 +1860,33 @@
           const r = await fetch(base + '/ping', { headers: { 'x-access-code': bgCode.value.trim() } });
           bgInfo.textContent = r.ok ? '서버에 연결됐어요 ✅' : (r.status === 401 ? '서버는 찾았는데 접속 비밀번호가 달라요 ❌' : '서버 응답이 이상해요 (HTTP ' + r.status + ')');
         } catch (e) { bgInfo.textContent = '서버에 연결하지 못했어요 ❌ (주소/CORS 설정을 확인해 주세요)'; }
+      });
+      document.getElementById('pushTestBtn').addEventListener('click', async function () {
+        const out = function (t) { bgInfo.textContent = t; };
+        try {
+          const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+          const standalone = window.navigator.standalone === true || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+          if (ios && !standalone) { out('① 홈 화면에 추가한 공부루 아이콘으로 연 게 아니에요 ❌ 아이패드는 사파리 탭에서는 푸시가 안 와요. 공유 버튼 → 홈 화면에 추가 → 그 아이콘으로 열어서 다시 점검해 주세요.'); return; }
+          if (!('Notification' in window) || !('PushManager' in window)) { out('① 이 화면에서는 푸시를 쓸 수 없어요 ❌ (홈 화면 앱으로 열어 주세요)'); return; }
+          if (Notification.permission !== 'granted') { out('② 알림이 허용돼 있지 않아요 ❌ (' + Notification.permission + '). 🔔 푸시 받기를 눌러 허용해 주세요. 거절했다면 설정 → 알림 → 공부루에서 켜야 해요.'); return; }
+          const raw = localStorage.getItem('bgSub');
+          if (!raw) { out('③ 이 기기의 알림 등록이 없어요 ❌ 🔔 푸시 받기를 먼저 눌러 주세요.'); return; }
+          const reg = await navigator.serviceWorker.getRegistration();
+          const cur = reg ? await reg.pushManager.getSubscription() : null;
+          if (!cur) { out('③ 알림 등록이 풀렸어요 ❌ 🔔 푸시 받기를 다시 눌러 주세요.'); try { localStorage.removeItem('bgSub'); } catch (e) {} return; }
+          if (!socReady()) { out('④ 접속 비밀번호가 없어요 ❌ 위 ☁️ 칸에 넣어 주세요.'); return; }
+          out('점검 중… (서버에 등록하고 시험 알림을 보내요)');
+          const m = await socEnsureMe();
+          try { localStorage.setItem('bgSub', JSON.stringify(cur.toJSON())); localStorage.removeItem('pushreg.v1'); } catch (e) {}
+          await socCall({ op: 'pushreg', pub: m.pub, secret: m.secret, sub: cur.toJSON() });
+          const r = await socCall({ op: 'pushtest', pub: m.pub, secret: m.secret });
+          if (!r.ok) { out('⑤ ' + (r.error || '서버 등록에 실패했어요') + ' ❌'); return; }
+          const st = r.status;
+          if (st >= 200 && st < 300) out('✅ 서버가 푸시 서버(' + r.host + ')에 알림을 보냈어요 (응답 ' + st + '). 몇 초 안에 "공부루 💬" 알림이 뜨는지 봐 주세요. 안 뜨면 아이패드의 설정 → 알림 → 공부루, 집중/방해금지 모드, 학교 관리 설정을 확인해야 해요.');
+          else if (st === 404 || st === 410) { out('⑥ 이 기기의 알림 등록이 만료됐어요 ❌ (응답 ' + st + '). 🔔 푸시 받기를 다시 눌러 주세요.'); try { localStorage.removeItem('bgSub'); localStorage.removeItem('pushreg.v1'); } catch (e) {} }
+          else if (st === 400 || st === 401 || st === 403) out('⑥ 푸시 서버가 서버의 열쇠(VAPID)를 받아 주지 않아요 ❌ (응답 ' + st + (r.text ? ' · ' + r.text : '') + '). Cloudflare 변수 VAPID_PUBLIC_KEY / VAPID_PRIVATE_JWK 가 짝이 맞는지 확인해야 해요. 이 문구를 저에게 알려 주세요.');
+          else out('⑥ 푸시 서버 응답이 이상해요 ❌ (응답 ' + st + (r.text ? ' · ' + r.text : '') + '). 이 문구를 저에게 알려 주세요.');
+        } catch (e) { out('점검 실패: ' + ((e && e.message) || e)); }
       });
       document.getElementById('bgSubBtn').addEventListener('click', async function () {
         const lines = [];
