@@ -143,7 +143,7 @@
         </div>
         <div class="self-start flex flex-col items-end gap-1">
           <button type="button" id="helpBtn" class="text-[11px] font-bold text-indigo-600 bg-white hover:bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-full whitespace-nowrap cursor-pointer">❓ 사용법</button>
-          <span class="text-[11px] font-bold text-indigo-600 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-full whitespace-nowrap">v6.6.2-public</span>
+          <span class="text-[11px] font-bold text-indigo-600 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-full whitespace-nowrap">v6.7.0-public</span>
         </div>
       </div>
       <div id="miniBar" class="no-print fixed top-0 inset-x-0 z-40 flex justify-center px-3 pt-2 pointer-events-none transition-all duration-200 opacity-0 -translate-y-3" aria-hidden="true">
@@ -220,7 +220,7 @@
           <span id="imageStatusHint" class="text-xs text-slate-500">파일 선택 · 드래그 · Ctrl+V (자동 최적화 적용)</span>
         </div>
 
-        <input type="file" id="imageFileInput" accept="image/*" class="sr-only" />
+        <input type="file" id="imageFileInput" accept="image/*,application/pdf" multiple class="sr-only" />
 
         <label
           id="uploadDropZone"
@@ -277,6 +277,10 @@
               </button>
             </div>
           </div>
+        </div>
+        <div id="batchWrap" class="mt-3">
+          <label class="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 cursor-pointer"><input type="checkbox" id="batchCheck" class="accent-indigo-600" /> 📚 문제가 여러 개예요 <span class="font-normal text-xs text-slate-500">(문제마다 따로 변형해요 · PDF, 사진 여러 장도 돼요)</span></label>
+          <div id="batchPanel" class="hidden mt-3 border border-indigo-100 bg-indigo-50/40 rounded-2xl p-4"></div>
         </div>
       </div>
 
@@ -796,6 +800,8 @@
 
       // 상태 변수
       let uploadedImageData = null;
+      let batchFiles = [];
+      let batchDetected = [];
       let previousQuestions = [];
       let problemsState = [];
       let globalSolutionsHidden = false;
@@ -1158,6 +1164,8 @@
 
       function clearUploadedImage() {
         uploadedImageData = null;
+        batchFiles = []; batchDetected = [];
+        try { const bc = document.getElementById('batchCheck'); bc.checked = false; const bp = document.getElementById('batchPanel'); bp.classList.add('hidden'); bp.textContent = ''; } catch (e) {}
         previousQuestions = [];
         imageFileInput.value = '';
         previewImg.src = '';
@@ -1168,7 +1176,8 @@
       }
 
       imageFileInput.addEventListener('change', function (e) {
-        if (e.target.files && e.target.files[0]) handleImageFile(e.target.files[0]);
+        const fl = Array.prototype.slice.call(e.target.files || []);
+        if (fl.length) handleFiles(fl);
       });
 
       removeImageBtn.addEventListener('click', function () {
@@ -1246,6 +1255,7 @@
         const sub = subjectSelect.value;
         const typeList = TYPE_OPTIONS[sub];
         englishTypeWrap.classList.toggle('hidden', !typeList || appMode !== 'variant');
+        try { document.getElementById('batchWrap').classList.toggle('hidden', appMode !== 'variant'); } catch (e) {}
         if (typeList) {
           englishTypeWrap.querySelector('label').textContent = sub + ' 문제 유형';
           englishTypeSelect.innerHTML = typeList.map(function (o) {
@@ -1919,7 +1929,9 @@
 
       async function callGeminiJson(apiKey, modelName, promptText, imageObj, temperature, timeoutMs, bg) {
         const parts = [];
-        if (imageObj && imageObj.base64Data) {
+        if (Array.isArray(imageObj)) {
+          imageObj.forEach(function (im) { if (im && im.base64Data) parts.push({ inlineData: { mimeType: im.mimeType, data: im.base64Data } }); });
+        } else if (imageObj && imageObj.base64Data) {
           parts.push({ inlineData: { mimeType: imageObj.mimeType, data: imageObj.base64Data } });
         }
         parts.push({ text: promptText });
@@ -2258,7 +2270,7 @@
         outputMetaText.textContent = `${subjectVal} · ${diffVal} · ${problemsState.length}문항`;
 
         problemsList.innerHTML = problemsState
-          .map(function (prob) {
+          .map(function (prob, pIdx) {
             const hiddenClass = prob.hidden ? 'hidden' : '';
             const btnLabel = prob.hidden ? '🦘 공부루의 정답·풀이 보기' : '🦘 정답·풀이 접기';
 
@@ -2320,7 +2332,9 @@
               })
               .join('');
 
-            return `
+            const grpHtml = prob.srcLabel && (pIdx === 0 || problemsState[pIdx - 1].srcLabel !== prob.srcLabel)
+              ? `<div class="mt-2 mb-1 text-sm font-extrabold text-indigo-700">📌 원본 ${escapeHtml(prob.srcLabel)} 변형</div>` : '';
+            return `${grpHtml}
               <article data-id="${escapeHtml(prob.id)}" class="problem-card bg-white border border-slate-200 rounded-2xl p-5 sm:p-6 shadow-xs transition">
                 <div class="flex items-center justify-between gap-2 pb-3 mb-3.5 border-b border-slate-100 flex-wrap">
                   <div class="flex items-center gap-2 flex-wrap">
@@ -2367,10 +2381,211 @@
         renderEquations(problemsList);
       }
 
+
+      // ============================================================
+      // 7-2. 문제 여러 개 한꺼번에 (PDF · 사진 여러 장 · 한 장에 여러 문제) — 변형 탭
+      // 문제를 먼저 찾아 목록을 보여 주고, 고른 문제마다 따로 요청해서 정확도를 높여요.
+      // ============================================================
+      const batchCheck = document.getElementById('batchCheck');
+      const batchPanel = document.getElementById('batchPanel');
+      const BATCH_MAX_SRC = 12, BATCH_MAX_TOTAL = 24, BATCH_MAX_BYTES = 14 * 1024 * 1024;
+      const PDF_ICON = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="160" height="200" viewBox="0 0 160 200"><rect x="10" y="10" width="140" height="180" rx="14" fill="#eef2ff" stroke="#6366f1" stroke-width="4"/><text x="80" y="115" font-size="44" font-weight="800" text-anchor="middle" fill="#4f46e5" font-family="sans-serif">PDF</text></svg>');
+      function batchMode() { return appMode === 'variant' && batchCheck.checked && batchFiles.length > 0; }
+      function readAsDataUrl(file) {
+        return new Promise(function (res, rej) { const r = new FileReader(); r.onload = function () { res(String(r.result || '')); }; r.onerror = function () { rej(new Error('파일을 읽지 못했어요.')); }; r.readAsDataURL(file); });
+      }
+      function compressAsync(dataUrl) { return new Promise(function (res) { compressImageDataUrl(dataUrl, res); }); }
+      async function handleFiles(files) {
+        const isPdf = function (f) { return f.type === 'application/pdf' || /\.pdf$/i.test(f.name || ''); };
+        const pdf = files.some(isPdf), multi = files.length > 1;
+        if ((pdf || multi) && appMode !== 'variant') {
+          showToast('PDF나 여러 장은 지금 🔄 변형 탭에서만 쓸 수 있어요. 해설 탭에는 첫 사진만 올릴게요.', true);
+          const first = files.filter(function (f) { return !isPdf(f); })[0]; if (first) handleImageFile(first); return;
+        }
+        if (!pdf && !multi && !batchCheck.checked) { handleImageFile(files[0]); return; }
+        if (files.length > 8) { showToast('한 번에 최대 8개 파일까지 올릴 수 있어요.', true); files = files.slice(0, 8); }
+        try {
+          const items = []; let total = 0;
+          for (let i = 0; i < files.length; i += 1) {
+            const f = files[i];
+            if (isPdf(f)) {
+              if (f.size > BATCH_MAX_BYTES) { showToast('PDF는 14MB 이하만 올릴 수 있어요. (' + (f.name || 'PDF') + ')', true); return; }
+              const du = await readAsDataUrl(f); const ix = du.indexOf(',');
+              items.push({ mimeType: 'application/pdf', base64Data: du.slice(ix + 1), name: f.name || 'PDF', isPdf: true, previewUrl: PDF_ICON }); total += f.size;
+            } else if (f.type && f.type.indexOf('image/') === 0) {
+              const du = await readAsDataUrl(f); const opt = await compressAsync(du);
+              if (!opt.base64Data || !opt.mimeType) { showToast('읽을 수 없는 이미지가 있어요: ' + (f.name || ''), true); return; }
+              items.push({ mimeType: opt.mimeType, base64Data: opt.base64Data, name: f.name || ('사진' + (i + 1)), isPdf: false, previewUrl: opt.previewUrl }); total += opt.base64Data.length * 0.75;
+            } else { showToast('이미지나 PDF만 올릴 수 있어요: ' + (f.name || ''), true); return; }
+          }
+          if (total > BATCH_MAX_BYTES) { showToast('파일이 너무 커요. 합쳐서 14MB 이하로 올려 주세요.', true); return; }
+          batchFiles = items; batchDetected = []; previousQuestions = [];
+          const firstImg = items.filter(function (x) { return !x.isPdf; })[0];
+          uploadedImageData = firstImg ? { mimeType: firstImg.mimeType, base64Data: firstImg.base64Data, name: firstImg.name } : null;
+          previewImg.src = items[0].previewUrl;
+          previewFileLabel.textContent = items.length > 1 ? '📎 파일 ' + items.length + '개 · ' + items.map(function (x) { return x.name; }).join(', ') : items[0].name;
+          imageStatusHint.textContent = '문제 여러 개 모드 (문제마다 따로 변형)';
+          uploadDropZone.classList.add('hidden'); imagePreviewPanel.classList.remove('hidden');
+          batchCheck.checked = true; batchPanel.classList.add('hidden'); batchPanel.textContent = '';
+          hideErrorBox(); showToast('파일 ' + items.length + '개를 올렸어요. 아래 버튼을 누르면 문제를 먼저 찾아 드려요.');
+        } catch (e) { showToast((e && e.message) || '파일을 불러오지 못했어요.', true); }
+      }
+      batchCheck.addEventListener('change', function () {
+        if (batchCheck.checked) {
+          if (!batchFiles.length && uploadedImageData) batchFiles = [{ mimeType: uploadedImageData.mimeType, base64Data: uploadedImageData.base64Data, name: uploadedImageData.name || '사진', isPdf: false }];
+          if (!batchFiles.length) showToast('먼저 문제 사진이나 PDF를 올려 주세요.');
+        } else {
+          if (batchFiles.length > 1 || (batchFiles[0] && batchFiles[0].isPdf)) { batchCheck.checked = true; showToast('PDF나 여러 장은 항상 여러 문제 방식이에요. 바꾸려면 이미지를 삭제하고 다시 올려 주세요.'); return; }
+          batchFiles = []; batchDetected = []; batchPanel.classList.add('hidden'); batchPanel.textContent = '';
+        }
+      });
+      function buildDetectPrompt() {
+        return [
+          '첨부된 자료(이미지 또는 PDF, 파일 순서대로 0번부터)에서 학생이 풀어야 하는 문제를 빠짐없이 찾아 순서대로 나열하세요.',
+          '인쇄된 문제 번호를 그대로 label로 쓰세요 (예: "3번", "서술형 2"). 번호가 없으면 "문제 1"처럼 순서를 붙이세요.',
+          '같은 지문·자료·보기를 공유하는 문항들은 하나의 묶음으로 합치고 label은 "5~7번"처럼 쓰세요.',
+          '표지, 해설, 정답표, 광고, 안내문은 제외하세요. 최대 20개까지만 나열하세요.',
+          'hint에는 그 문제 첫 부분 내용을 20자 이내로 적으세요 (PDF는 앞에 "p.2 "처럼 쪽 번호). fileIndex에는 그 문제가 있는 파일 번호(0부터)를 적으세요.',
+          '문제를 전혀 찾을 수 없을 때만 recognized를 false, problems를 []로 하세요.',
+          '마크다운 코드블록 없이 순수 JSON으로만 답하세요 (문자열 안 큰따옴표 금지):',
+          '{"recognized": true, "problems": [{"label": "1번", "hint": "첫 부분 20자", "fileIndex": 0}]}',
+        ].join('\n');
+      }
+      async function runBatchDetect(count) {
+        const apiKey = apiKeyInput.value.trim(); apiKeyInput.value = apiKey;
+        if (!apiKey) { showErrorBox('API 키가 입력되지 않았습니다.', '상단 API 키 입력란에 키를 입력하고 저장한 뒤 다시 시도해 주세요.'); showToast('API 키를 먼저 입력해 주세요.', true); return; }
+        activeAction = 'one'; setLoadingState(true);
+        try {
+          const parsed = await callGeminiJson(apiKey, modelSelect.value, buildDetectPrompt(), batchFiles, 0.2, REQUEST_TIMEOUT_MS, false);
+          const list = parsed && Array.isArray(parsed.problems) ? parsed.problems : [];
+          if (!parsed || parsed.recognized === false || !list.length) { showErrorBox('자료에서 문제를 찾지 못했어요.', '글씨가 잘 보이게 다시 찍거나, 문제가 있는 쪽만 올려 보세요.'); return; }
+          batchDetected = list.slice(0, 20).map(function (p, i) {
+            return { label: String(p.label || ('문제 ' + (i + 1))).slice(0, 14), hint: String(p.hint || '').slice(0, 30), fileIndex: Number.isInteger(p.fileIndex) ? p.fileIndex : 0, on: i < BATCH_MAX_SRC };
+          });
+          batchPanel.dataset.count = String(Math.max(1, Math.min(3, count)));
+          renderBatchPanel();
+          batchPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } catch (err) {
+          if (stopFlag) return;
+          showErrorBox((err && err.status ? '[HTTP ' + err.status + '] ' : '') + ((err && err.message) || '알 수 없는 오류'), explainError(err));
+        } finally { setLoadingState(false); }
+      }
+      function renderBatchPanel(prog) {
+        if (!batchDetected.length) { batchPanel.classList.add('hidden'); return; }
+        const cnt = Number(batchPanel.dataset.count || 1);
+        batchPanel.classList.remove('hidden');
+        batchPanel.innerHTML = '<p class="text-sm font-extrabold text-indigo-700">찾은 문제 ' + batchDetected.length + '개 — 변형할 문제를 골라요</p>' +
+          '<div id="batchList" class="mt-2 space-y-1.5"></div>' +
+          '<div class="mt-3 flex items-center gap-2 flex-wrap text-sm text-slate-700">문제당 변형 <select id="batchCnt" class="text-sm bg-white border border-slate-300 rounded-xl px-2 py-1.5"><option value="1">1개</option><option value="2">2개</option><option value="3">3개</option></select></div>' +
+          '<p id="batchEst" class="mt-2 text-xs text-slate-500"></p>' +
+          '<div class="mt-3 flex items-center gap-2 flex-wrap"><button type="button" id="batchGo" class="text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 px-5 py-2.5 rounded-xl cursor-pointer disabled:opacity-50">🦘 선택한 문제 변형 만들기</button><span id="batchProg" class="text-xs font-semibold text-indigo-700"></span></div>';
+        const box = document.getElementById('batchList');
+        batchDetected.forEach(function (p, i) {
+          const row = document.createElement('label'); row.className = 'flex items-start gap-2 bg-white border border-slate-200 rounded-xl px-3 py-2 cursor-pointer';
+          const cb = document.createElement('input'); cb.type = 'checkbox'; cb.checked = !!p.on; cb.className = 'mt-1 accent-indigo-600';
+          cb.addEventListener('change', function () { p.on = cb.checked; est(); });
+          const t = document.createElement('span'); t.className = 'text-sm'; t.innerHTML = '<b class="text-slate-900"></b> <span class="text-slate-500 text-xs"></span>';
+          t.firstChild.textContent = p.label; t.lastChild.textContent = p.hint; if (p.status) { const st = document.createElement('span'); st.className = 'ml-1 text-xs font-bold ' + (p.status === 'ok' ? 'text-emerald-600' : 'text-rose-600'); st.textContent = p.status === 'ok' ? '✅ 완료' : '⚠️ ' + (p.err || '실패'); t.appendChild(st); }
+          row.appendChild(cb); row.appendChild(t); box.appendChild(row);
+        });
+        const sel = document.getElementById('batchCnt'); sel.value = String(cnt);
+        function est() {
+          const n = batchDetected.filter(function (p) { return p.on; }).length, c = Number(sel.value), tot = n * c;
+          let msg = '선택 ' + n + '문제 × ' + c + '개 = AI 요청 ' + tot + '번이에요. 문제마다 따로 요청해서 정확도가 높은 대신 무료 한도를 그만큼 써요. 한도에 걸리면 거기서 멈춰요.';
+          if (n > BATCH_MAX_SRC) msg = '한 번에 최대 ' + BATCH_MAX_SRC + '문제까지 골라 주세요.'; else if (tot > BATCH_MAX_TOTAL) msg = '변형이 모두 ' + BATCH_MAX_TOTAL + '개를 넘지 않게 골라 주세요. (지금 ' + tot + '개)';
+          document.getElementById('batchEst').textContent = msg;
+          document.getElementById('batchGo').disabled = !n || n > BATCH_MAX_SRC || tot > BATCH_MAX_TOTAL;
+        }
+        sel.addEventListener('change', function () { batchPanel.dataset.count = sel.value; est(); }); est();
+        document.getElementById('batchGo').addEventListener('click', runBatchGenerate);
+        if (prog) document.getElementById('batchProg').textContent = prog;
+      }
+      async function runBatchGenerate() {
+        if (isGenerating) return;
+        const apiKey = apiKeyInput.value.trim(); if (!apiKey) { showToast('API 키를 먼저 입력해 주세요.', true); return; }
+        const targets = batchDetected.filter(function (p) { return p.on; }); if (!targets.length) return;
+        const perCount = Number((document.getElementById('batchCnt') || {}).value || 1);
+        const subject = subjectSelect.value, difficulty = difficultySelect.value, mode = modeSelect.value, scope = scopeInput.value.trim(), engType = englishTypeSelect.value;
+        const withFigures = includeFigureCheck.checked, doVerify = verifyCheck.checked, doCode = codeCheck.checked && (subject === '수학' || subject === '과학');
+        const chosenModel = modelSelect.value, temp = difficulty === '심화' ? 0.35 : 0.65;
+        const keepOld = problemsState.length > 0 && targets.some(function (p) { return p.status === 'fail'; }) && targets.every(function (p) { return p.status === 'fail'; });
+        activeAction = 'triple'; setLoadingState(true);
+        if (!keepOld) { problemsState = []; globalSolutionsHidden = false; toggleGlobalSolutionsBtn.textContent = '🦘 정답·풀이 접기'; recognizedSummaryBox.classList.add('hidden'); currentRecordId = null; }
+        const createdItems = []; let rateStop = false;
+        const prog = document.getElementById('batchProg'), goBtn = document.getElementById('batchGo'); if (goBtn) goBtn.disabled = true;
+        try {
+          for (let ti = 0; ti < targets.length && !stopFlag && !rateStop; ti += 1) {
+            const p = targets[ti]; previousQuestions = []; p.status = ''; p.err = ''; let okCount = 0;
+            for (let step = 1; step <= perCount && !stopFlag; step += 1) {
+              if (prog) prog.textContent = '⏳ ' + (ti + 1) + '/' + targets.length + ' · ' + p.label + ' 변형 ' + step + '/' + perCount;
+              generateTripleBtn.textContent = '문제 여러 개 만드는 중 (' + (ti + 1) + '/' + targets.length + ')...';
+              try {
+                const t0 = performance.now();
+                const base = buildVariantPrompt(subject, difficulty, mode, 1, scope, engType, withFigures);
+                const prompt = '[대상 문제 지정] 첨부된 자료에는 여러 문제가 있습니다. 그중 "' + p.label + '"' + (p.hint ? ' (' + p.hint + ')' : '') + '만 원본으로 삼아 변형 문제를 만드세요. 다른 번호의 문제는 무시하세요. 지문·보기가 여러 문항에 공유되면 그 지문·보기를 활용하세요.\n' + base;
+                const only = batchFiles[p.fileIndex];
+                const files = only && !only.isPdf && !batchFiles.some(function (f) { return f.isPdf; }) ? [only] : batchFiles;
+                const parsed = await callGeminiJson(apiKey, chosenModel, prompt, files, temp, REQUEST_TIMEOUT_MS, false);
+                if (parsed && parsed.recognized === false) throw new Error('이 문제를 읽지 못했어요.');
+                if (!parsed || !Array.isArray(parsed.problems) || !parsed.problems.length) throw new Error('생성된 문제가 비어 있어요.');
+                const elapsedSec = Math.round((performance.now() - t0) / 100) / 10;
+                const item = parsed.problems[0];
+                const steps = Array.isArray(item.solutionSteps) ? item.solutionSteps.map(function (x) { return fixNewlines(x).trim(); }).filter(Boolean) : [String(item.solution || '').trim()].filter(Boolean);
+                const qText = fixNewlines(item.question).trim();
+                previousQuestions.push(qText.slice(0, 220));
+                const np = {
+                  id: 'prob-' + Date.now() + '-' + ti + '-' + step + '-' + Math.random().toString(36).slice(2, 6), number: 0, srcLabel: p.label,
+                  topic: String(item.topic || '핵심 유형').trim(), question: qText,
+                  figureSvg: withFigures ? buildPolygonSvg(item) : '', graphSvg: withFigures ? buildGraphSvg(item) : '',
+                  solutionSteps: steps.length ? steps : ['풀이를 확인해 주세요.'], answer: wrapBareLatex(fixNewlines(item.answer).trim()),
+                  hidden: globalSolutionsHidden, elapsedSec: elapsedSec, modelUsed: chosenModel,
+                  verify: doVerify ? { status: 'pending' } : null, codeCheck: doCode ? { status: 'pending' } : null,
+                };
+                createdItems.push(np); okCount += 1;
+                problemsState = problemsState.concat([np]); problemsState.forEach(function (pr, i) { pr.number = i + 1; });
+                renderProblemsView(); snapshotToHistory(problemsState.length > 1);
+              } catch (err) {
+                if (stopFlag) break;
+                p.err = (err && err.message ? err.message : '실패').slice(0, 40);
+                if (err && (err.status === 429 || /한도|quota|RESOURCE_EXHAUSTED/i.test(String(err.message || '')))) { rateStop = true; p.err = '무료 한도'; }
+                break;
+              }
+            }
+            p.status = okCount >= perCount ? 'ok' : 'fail'; if (okCount && okCount < perCount && !p.err) p.err = okCount + '/' + perCount + '개만';
+          }
+          const failed = targets.filter(function (p) { return p.status === 'fail'; });
+          targets.forEach(function (p) { if (!p.status) { p.status = 'fail'; p.err = p.err || '안 했어요'; } });
+          batchDetected.forEach(function (p) { p.on = p.status === 'fail'; });
+          if (createdItems.length) {
+            showToast('공부루가 변형 문제 ' + createdItems.length + '개를 만들었어요! 🦘');
+            const before = madeThisSession; madeThisSession += createdItems.length;
+            try { statAddProbs(createdItems.length); } catch (e) {} addXp(createdItems.length);
+            if (before < 10 && madeThisSession >= 10) setTimeout(function () { showToast('10문제 돌파! 공부루가 박수 치는 중 👏'); }, 2800);
+          }
+          if (doCode && !stopFlag) await runCodeChecks(apiKey, chosenModel, createdItems);
+          if (doVerify && !stopFlag) {
+            for (let i = 0; i < createdItems.length; i += 1) {
+              if (stopFlag) break;
+              const tg = createdItems[i]; const vr = await verifyProblemOptional(apiKey, chosenModel, tg);
+              const live = problemsState.find(function (x) { return x.id === tg.id; }); if (live) { live.verify = vr; renderProblemsView(); snapshotToHistory(true); }
+            }
+          }
+          if (!stopFlag) notifyDone(true, failed.length || rateStop ? '일부만 완성됐어요' : '문제가 모두 완성됐어요!');
+          renderBatchPanel(rateStop ? '⚠️ 무료 한도에 걸려 멈췄어요. 잠시 뒤 아래에서 남은 것만 다시 만들 수 있어요.' : (targets.some(function (p) { return p.status === 'fail'; }) ? '⚠️ 못 만든 문제가 있어요. 체크된 것만 다시 만들 수 있어요.' : '✅ 모두 만들었어요!'));
+          if (createdItems.length) { const cards = problemsList.querySelectorAll('article.problem-card'); if (cards.length) cards[0].scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+        } catch (err) {
+          if (stopFlag) return;
+          showErrorBox((err && err.status ? '[HTTP ' + err.status + '] ' : '') + ((err && err.message) || '알 수 없는 오류'), explainError(err));
+        } finally { setLoadingState(false); }
+      }
       let madeThisSession = 0;
       async function runGeneration(count, append, action) {
         if (isGenerating) return;
         hideErrorBox();
+        if (batchMode()) {
+          if (action === 'more') { showToast('문제 여러 개 모드에서는 아래 목록에서 문제를 골라 다시 만들 수 있어요.', true); renderBatchPanel(); return; }
+          return runBatchDetect(Number(count) || 1);
+        }
 
         const apiKey = apiKeyInput.value.trim();
         apiKeyInput.value = apiKey;
@@ -3073,6 +3288,7 @@
         difficultySelect.parentElement.classList.toggle('hidden', solve);
         [modeSelect, scopeInput].forEach(function (el) { el.parentElement.classList.toggle('hidden', solve || wrong); });
         uploadWrap.classList.toggle('hidden', wrong);
+        try { document.getElementById('batchWrap').classList.toggle('hidden', m !== 'variant'); } catch (e) {}
         unitWrap.classList.toggle('hidden', !wrong);
         if (wrong) renderNotesInfo();
         passageBtn.classList.toggle('hidden', !solve);
